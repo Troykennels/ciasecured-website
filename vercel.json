@@ -1,6 +1,7 @@
 {
   "redirects": [
     { "source": "/business-hub", "destination": "https://hub.ciasecuredgrc.com/", "permanent": false },
-    { "source": "/business-hub/:path*", "destination": "https://hub.ciasecuredgrc.com/:path*", "permanent": false }
+    { "source": "/business-hub/", "destination": "https://hub.ciasecuredgrc.com/", "permanent": false },
+    { "source": "/business-hub/:path+", "destination": "https://hub.ciasecuredgrc.com/:path+", "permanent": false }
   ]
 }
