@@ -4,3 +4,4 @@ verification/
 .env.*
 *.private.*
 __pycache__/
+.vercel/

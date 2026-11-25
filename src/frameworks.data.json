@@ -1,0 +1,565 @@
+[
+ {
+  "key": "iso27001-2022",
+  "name": "ISO/IEC 27001",
+  "edition": "ISO/IEC 27001:2022",
+  "family": "cyber",
+  "coverage": "clause-guidance",
+  "label": "ISO/IEC 27001",
+  "group": "Security",
+  "href": "framework-iso27001-2022.html",
+  "family_label": "SECURITY",
+  "coverage_title": "Original implementation guidance",
+  "coverage_text": "The app provides original clause or control guidance to structure implementation work. Use the authoritative source for the requirements relevant to your engagement.",
+  "edition_note": "App library edition: ISO/IEC 27001:2022",
+  "questions": [
+   "Which services and systems need to be included?",
+   "What controls are already operating, and what evidence exists?",
+   "Who will make risk decisions and own the remaining actions?"
+  ],
+  "related": [
+   "framework-checkpoint-cis-v8.html",
+   "framework-checkpoint-pcidss.html",
+   "framework-checkpoint-sama-csf.html"
+  ],
+  "description": "ISO/IEC 27001 support with clearly stated app-library coverage."
+ },
+ {
+  "key": "checkpoint-ccpa",
+  "name": "California Consumer Privacy Act",
+  "edition": "California Consumer Privacy Act 2023",
+  "family": "privacy",
+  "coverage": "checkpoint",
+  "label": "CCPA",
+  "group": "Privacy",
+  "href": "framework-checkpoint-ccpa.html",
+  "family_label": "PRIVACY",
+  "coverage_title": "Practitioner checkpoints",
+  "coverage_text": "This area currently contains limited practitioner checkpoints in the app. These support scoping and focused review; they are not a complete catalogue of authoritative requirements.",
+  "edition_note": "App library edition: California Consumer Privacy Act 2023",
+  "questions": [
+   "What personal information is handled, and by whom?",
+   "Which locations, jurisdictions and service providers are involved?",
+   "Where are operational responsibilities and procedures unclear?"
+  ],
+  "related": [
+   "framework-checkpoint-dpdpa.html",
+   "framework-checkpoint-gdpr.html",
+   "framework-checkpoint-hipaa.html"
+  ],
+  "description": "California Consumer Privacy Act support with clearly stated app-library coverage."
+ },
+ {
+  "key": "checkpoint-cis-v8",
+  "name": "CIS Critical Security Controls",
+  "edition": "CIS Critical Security Controls v8",
+  "family": "cyber",
+  "coverage": "checkpoint",
+  "label": "CIS Controls",
+  "group": "Security",
+  "href": "framework-checkpoint-cis-v8.html",
+  "family_label": "SECURITY",
+  "coverage_title": "Practitioner checkpoints",
+  "coverage_text": "This area currently contains limited practitioner checkpoints in the app. These support scoping and focused review; they are not a complete catalogue of authoritative requirements.",
+  "edition_note": "App library edition: CIS Critical Security Controls v8",
+  "questions": [
+   "Which services and systems need to be included?",
+   "What controls are already operating, and what evidence exists?",
+   "Who will make risk decisions and own the remaining actions?"
+  ],
+  "related": [
+   "framework-iso27001-2022.html",
+   "framework-checkpoint-pcidss.html",
+   "framework-checkpoint-sama-csf.html"
+  ],
+  "description": "CIS Critical Security Controls support with clearly stated app-library coverage."
+ },
+ {
+  "key": "checkpoint-dpdpa",
+  "name": "Digital Personal Data Protection Act",
+  "edition": "Digital Personal Data Protection Act 2023",
+  "family": "privacy",
+  "coverage": "checkpoint",
+  "label": "India DPDPA",
+  "group": "Privacy",
+  "href": "framework-checkpoint-dpdpa.html",
+  "family_label": "PRIVACY",
+  "coverage_title": "Practitioner checkpoints",
+  "coverage_text": "This area currently contains limited practitioner checkpoints in the app. These support scoping and focused review; they are not a complete catalogue of authoritative requirements.",
+  "edition_note": "App library edition: Digital Personal Data Protection Act 2023",
+  "questions": [
+   "What personal information is handled, and by whom?",
+   "Which locations, jurisdictions and service providers are involved?",
+   "Where are operational responsibilities and procedures unclear?"
+  ],
+  "related": [
+   "framework-checkpoint-ccpa.html",
+   "framework-checkpoint-gdpr.html",
+   "framework-checkpoint-hipaa.html"
+  ],
+  "description": "Digital Personal Data Protection Act support with clearly stated app-library coverage."
+ },
+ {
+  "key": "checkpoint-gdpr",
+  "name": "General Data Protection Regulation",
+  "edition": "General Data Protection Regulation 2018",
+  "family": "privacy",
+  "coverage": "checkpoint",
+  "label": "GDPR",
+  "group": "Privacy",
+  "href": "framework-checkpoint-gdpr.html",
+  "family_label": "PRIVACY",
+  "coverage_title": "Practitioner checkpoints",
+  "coverage_text": "This area currently contains limited practitioner checkpoints in the app. These support scoping and focused review; they are not a complete catalogue of authoritative requirements.",
+  "edition_note": "App library edition: General Data Protection Regulation 2018",
+  "questions": [
+   "What personal information is handled, and by whom?",
+   "Which locations, jurisdictions and service providers are involved?",
+   "Where are operational responsibilities and procedures unclear?"
+  ],
+  "related": [
+   "framework-checkpoint-ccpa.html",
+   "framework-checkpoint-dpdpa.html",
+   "framework-checkpoint-hipaa.html"
+  ],
+  "description": "General Data Protection Regulation support with clearly stated app-library coverage."
+ },
+ {
+  "key": "checkpoint-hipaa",
+  "name": "Health Insurance Portability and Accountability Act",
+  "edition": "Health Insurance Portability and Accountability Act 1996+HITECH",
+  "family": "privacy",
+  "coverage": "checkpoint",
+  "label": "HIPAA",
+  "group": "Privacy",
+  "href": "framework-checkpoint-hipaa.html",
+  "family_label": "PRIVACY",
+  "coverage_title": "Practitioner checkpoints",
+  "coverage_text": "This area currently contains limited practitioner checkpoints in the app. These support scoping and focused review; they are not a complete catalogue of authoritative requirements.",
+  "edition_note": "App library edition: Health Insurance Portability and Accountability Act 1996 and HITECH",
+  "questions": [
+   "What personal information is handled, and by whom?",
+   "Which locations, jurisdictions and service providers are involved?",
+   "Where are operational responsibilities and procedures unclear?"
+  ],
+  "related": [
+   "framework-checkpoint-ccpa.html",
+   "framework-checkpoint-dpdpa.html",
+   "framework-checkpoint-gdpr.html"
+  ],
+  "description": "Health Insurance Portability and Accountability Act support with clearly stated app-library coverage."
+ },
+ {
+  "key": "checkpoint-ndpr",
+  "name": "Nigeria Data Protection Regulation",
+  "edition": "Nigeria Data Protection Regulation 2019",
+  "family": "privacy",
+  "coverage": "checkpoint",
+  "label": "NDPR",
+  "group": "Privacy",
+  "href": "framework-checkpoint-ndpr.html",
+  "family_label": "PRIVACY",
+  "coverage_title": "Practitioner checkpoints",
+  "coverage_text": "This area currently contains limited practitioner checkpoints in the app. These support scoping and focused review; they are not a complete catalogue of authoritative requirements.",
+  "edition_note": "App library edition: Nigeria Data Protection Regulation 2019",
+  "questions": [
+   "What personal information is handled, and by whom?",
+   "Which locations, jurisdictions and service providers are involved?",
+   "Where are operational responsibilities and procedures unclear?"
+  ],
+  "related": [
+   "framework-checkpoint-ccpa.html",
+   "framework-checkpoint-dpdpa.html",
+   "framework-checkpoint-gdpr.html"
+  ],
+  "description": "Nigeria Data Protection Regulation support with clearly stated app-library coverage."
+ },
+ {
+  "key": "checkpoint-pcidss",
+  "name": "Payment Card Industry Data Security Standard",
+  "edition": "Payment Card Industry Data Security Standard 4.0",
+  "family": "cyber",
+  "coverage": "checkpoint",
+  "label": "PCI DSS",
+  "group": "Security",
+  "href": "framework-checkpoint-pcidss.html",
+  "family_label": "SECURITY",
+  "coverage_title": "Practitioner checkpoints",
+  "coverage_text": "This area currently contains limited practitioner checkpoints in the app. These support scoping and focused review; they are not a complete catalogue of authoritative requirements.",
+  "edition_note": "App library edition: Payment Card Industry Data Security Standard 4.0",
+  "questions": [
+   "Which services and systems need to be included?",
+   "What controls are already operating, and what evidence exists?",
+   "Who will make risk decisions and own the remaining actions?"
+  ],
+  "related": [
+   "framework-iso27001-2022.html",
+   "framework-checkpoint-cis-v8.html",
+   "framework-checkpoint-sama-csf.html"
+  ],
+  "description": "Payment Card Industry Data Security Standard support with clearly stated app-library coverage."
+ },
+ {
+  "key": "checkpoint-popia",
+  "name": "Protection of Personal Information Act",
+  "edition": "Protection of Personal Information Act 2020",
+  "family": "privacy",
+  "coverage": "checkpoint",
+  "label": "POPIA",
+  "group": "Privacy",
+  "href": "framework-checkpoint-popia.html",
+  "family_label": "PRIVACY",
+  "coverage_title": "Practitioner checkpoints",
+  "coverage_text": "This area currently contains limited practitioner checkpoints in the app. These support scoping and focused review; they are not a complete catalogue of authoritative requirements.",
+  "edition_note": "App library edition: Protection of Personal Information Act 2020",
+  "questions": [
+   "What personal information is handled, and by whom?",
+   "Which locations, jurisdictions and service providers are involved?",
+   "Where are operational responsibilities and procedures unclear?"
+  ],
+  "related": [
+   "framework-checkpoint-ccpa.html",
+   "framework-checkpoint-dpdpa.html",
+   "framework-checkpoint-gdpr.html"
+  ],
+  "description": "Protection of Personal Information Act support with clearly stated app-library coverage."
+ },
+ {
+  "key": "checkpoint-sama-csf",
+  "name": "SAMA Cyber Security Framework",
+  "edition": "SAMA Cyber Security Framework 2017",
+  "family": "cyber",
+  "coverage": "checkpoint",
+  "label": "SAMA CSF",
+  "group": "Security",
+  "href": "framework-checkpoint-sama-csf.html",
+  "family_label": "SECURITY",
+  "coverage_title": "Practitioner checkpoints",
+  "coverage_text": "This area currently contains limited practitioner checkpoints in the app. These support scoping and focused review; they are not a complete catalogue of authoritative requirements.",
+  "edition_note": "App library edition: SAMA Cyber Security Framework 2017",
+  "questions": [
+   "Which services and systems need to be included?",
+   "What controls are already operating, and what evidence exists?",
+   "Who will make risk decisions and own the remaining actions?"
+  ],
+  "related": [
+   "framework-iso27001-2022.html",
+   "framework-checkpoint-cis-v8.html",
+   "framework-checkpoint-pcidss.html"
+  ],
+  "description": "SAMA Cyber Security Framework support with clearly stated app-library coverage."
+ },
+ {
+  "key": "checkpoint-soc2",
+  "name": "SOC 2 — Service Organization Control 2",
+  "edition": "SOC 2 — Service Organization Control 2 Type II",
+  "family": "cyber",
+  "coverage": "checkpoint",
+  "label": "SOC 2",
+  "group": "Security",
+  "href": "framework-checkpoint-soc2.html",
+  "family_label": "SECURITY",
+  "coverage_title": "Practitioner checkpoints",
+  "coverage_text": "This area currently contains limited practitioner checkpoints in the app. These support scoping and focused review; they are not a complete catalogue of authoritative requirements.",
+  "edition_note": "App library edition: SOC 2 — Service Organization Control 2 Type II",
+  "questions": [
+   "Which services and systems need to be included?",
+   "What controls are already operating, and what evidence exists?",
+   "Who will make risk decisions and own the remaining actions?"
+  ],
+  "related": [
+   "framework-iso27001-2022.html",
+   "framework-checkpoint-cis-v8.html",
+   "framework-checkpoint-pcidss.html"
+  ],
+  "description": "SOC 2 — Service Organization Control 2 support with clearly stated app-library coverage."
+ },
+ {
+  "key": "checkpoint-sox",
+  "name": "Sarbanes-Oxley Act — IT General Controls",
+  "edition": "Sarbanes-Oxley Act — IT General Controls 2002",
+  "family": "cyber",
+  "coverage": "checkpoint",
+  "label": "SOX ITGC",
+  "group": "Security",
+  "href": "framework-checkpoint-sox.html",
+  "family_label": "SECURITY",
+  "coverage_title": "Practitioner checkpoints",
+  "coverage_text": "This area currently contains limited practitioner checkpoints in the app. These support scoping and focused review; they are not a complete catalogue of authoritative requirements.",
+  "edition_note": "App library edition: Sarbanes-Oxley Act — IT General Controls 2002",
+  "questions": [
+   "Which services and systems need to be included?",
+   "What controls are already operating, and what evidence exists?",
+   "Who will make risk decisions and own the remaining actions?"
+  ],
+  "related": [
+   "framework-iso27001-2022.html",
+   "framework-checkpoint-cis-v8.html",
+   "framework-checkpoint-pcidss.html"
+  ],
+  "description": "Sarbanes-Oxley Act — IT General Controls support with clearly stated app-library coverage."
+ },
+ {
+  "key": "checkpoint-uae-pdpl",
+  "name": "UAE Personal Data Protection Law",
+  "edition": "UAE Personal Data Protection Law 2021",
+  "family": "privacy",
+  "coverage": "checkpoint",
+  "label": "UAE PDPL",
+  "group": "Privacy",
+  "href": "framework-checkpoint-uae-pdpl.html",
+  "family_label": "PRIVACY",
+  "coverage_title": "Practitioner checkpoints",
+  "coverage_text": "This area currently contains limited practitioner checkpoints in the app. These support scoping and focused review; they are not a complete catalogue of authoritative requirements.",
+  "edition_note": "App library edition: UAE Personal Data Protection Law 2021",
+  "questions": [
+   "What personal information is handled, and by whom?",
+   "Which locations, jurisdictions and service providers are involved?",
+   "Where are operational responsibilities and procedures unclear?"
+  ],
+  "related": [
+   "framework-checkpoint-ccpa.html",
+   "framework-checkpoint-dpdpa.html",
+   "framework-checkpoint-gdpr.html"
+  ],
+  "description": "UAE Personal Data Protection Law support with clearly stated app-library coverage."
+ },
+ {
+  "key": "checkpoint-uk-gdpr",
+  "name": "UK General Data Protection Regulation",
+  "edition": "UK General Data Protection Regulation 2021",
+  "family": "privacy",
+  "coverage": "checkpoint",
+  "label": "UK GDPR",
+  "group": "Privacy",
+  "href": "framework-checkpoint-uk-gdpr.html",
+  "family_label": "PRIVACY",
+  "coverage_title": "Practitioner checkpoints",
+  "coverage_text": "This area currently contains limited practitioner checkpoints in the app. These support scoping and focused review; they are not a complete catalogue of authoritative requirements.",
+  "edition_note": "App library edition: UK General Data Protection Regulation 2021",
+  "questions": [
+   "What personal information is handled, and by whom?",
+   "Which locations, jurisdictions and service providers are involved?",
+   "Where are operational responsibilities and procedures unclear?"
+  ],
+  "related": [
+   "framework-checkpoint-ccpa.html",
+   "framework-checkpoint-dpdpa.html",
+   "framework-checkpoint-gdpr.html"
+  ],
+  "description": "UK General Data Protection Regulation support with clearly stated app-library coverage."
+ },
+ {
+  "key": "iso22301-2019",
+  "name": "ISO 22301",
+  "edition": "ISO 22301:2019",
+  "family": "continuity",
+  "coverage": "clause-guidance",
+  "label": "ISO 22301",
+  "group": "Management systems",
+  "href": "framework-iso22301-2019.html",
+  "family_label": "MANAGEMENT SYSTEMS",
+  "coverage_title": "Original implementation guidance",
+  "coverage_text": "The app provides original clause or control guidance to structure implementation work. Use the authoritative source for the requirements relevant to your engagement.",
+  "edition_note": "App library edition: ISO 22301:2019",
+  "questions": [
+   "Which services need to continue during a disruption?",
+   "What recovery arrangements have already been tested?",
+   "Who owns the response, review and improvement actions?"
+  ],
+  "related": [],
+  "description": "ISO 22301 support with clearly stated app-library coverage."
+ },
+ {
+  "key": "iso27701-2025",
+  "name": "ISO/IEC 27701",
+  "edition": "ISO/IEC 27701:2025",
+  "family": "privacy",
+  "coverage": "checkpoint",
+  "label": "ISO/IEC 27701",
+  "group": "Privacy",
+  "href": "framework-iso27701-2025.html",
+  "family_label": "PRIVACY",
+  "coverage_title": "Practitioner checkpoints",
+  "coverage_text": "This area currently contains limited practitioner checkpoints in the app. These support scoping and focused review; they are not a complete catalogue of authoritative requirements.",
+  "edition_note": "App library edition: ISO/IEC 27701:2025",
+  "questions": [
+   "What personal information is handled, and by whom?",
+   "Which locations, jurisdictions and service providers are involved?",
+   "Where are operational responsibilities and procedures unclear?"
+  ],
+  "related": [
+   "framework-checkpoint-ccpa.html",
+   "framework-checkpoint-dpdpa.html",
+   "framework-checkpoint-gdpr.html"
+  ],
+  "description": "ISO/IEC 27701 support with clearly stated app-library coverage."
+ },
+ {
+  "key": "iso42001-2023",
+  "name": "ISO/IEC 42001",
+  "edition": "ISO/IEC 42001:2023",
+  "family": "ai",
+  "coverage": "clause-guidance",
+  "label": "ISO/IEC 42001",
+  "group": "Management systems",
+  "href": "framework-iso42001-2023.html",
+  "family_label": "MANAGEMENT SYSTEMS",
+  "coverage_title": "Original implementation guidance",
+  "coverage_text": "The app provides original clause or control guidance to structure implementation work. Use the authoritative source for the requirements relevant to your engagement.",
+  "edition_note": "App library edition: ISO/IEC 42001:2023",
+  "questions": [
+   "Which systems and use cases are within the proposed scope?",
+   "Who owns the decisions, oversight and review arrangements?",
+   "What existing policies and records can support the programme?"
+  ],
+  "related": [],
+  "description": "ISO/IEC 42001 support with clearly stated app-library coverage."
+ },
+ {
+  "key": "iso9001-2026",
+  "name": "ISO 9001",
+  "edition": "ISO 9001:2026",
+  "family": "quality",
+  "coverage": "checkpoint",
+  "label": "ISO 9001",
+  "group": "Management systems",
+  "href": "framework-iso9001-2026.html",
+  "family_label": "MANAGEMENT SYSTEMS",
+  "coverage_title": "Practitioner checkpoints",
+  "coverage_text": "This area currently contains limited practitioner checkpoints in the app. These support scoping and focused review; they are not a complete catalogue of authoritative requirements.",
+  "edition_note": "App library edition: ISO 9001:2026",
+  "questions": [
+   "Which products, services and processes are in scope?",
+   "How are customer requirements and process changes recorded?",
+   "What measures and review records are already available?"
+  ],
+  "related": [],
+  "description": "ISO 9001 support with clearly stated app-library coverage."
+ },
+ {
+  "key": "nist-csf-2",
+  "name": "NIST CSF",
+  "edition": "NIST CSF 2.0",
+  "family": "cyber",
+  "coverage": "full-source",
+  "label": "NIST CSF",
+  "group": "Security",
+  "href": "framework-nist-csf-2.html",
+  "family_label": "SECURITY",
+  "coverage_title": "Source catalogue",
+  "coverage_text": "The app includes a source catalogue for this framework. The applicable version, assessment scope and evidence requirements still need to be agreed.",
+  "edition_note": "App library edition: NIST CSF 2.0",
+  "questions": [
+   "Which services and systems need to be included?",
+   "What controls are already operating, and what evidence exists?",
+   "Who will make risk decisions and own the remaining actions?"
+  ],
+  "related": [
+   "framework-iso27001-2022.html",
+   "framework-checkpoint-cis-v8.html",
+   "framework-checkpoint-pcidss.html"
+  ],
+  "description": "NIST CSF support with clearly stated app-library coverage."
+ },
+ {
+  "key": "nist-ssdf-1.1",
+  "name": "NIST SSDF",
+  "edition": "NIST SP 800-218 SSDF 1.1",
+  "family": "cyber",
+  "coverage": "full-source",
+  "label": "NIST SSDF",
+  "group": "Security",
+  "href": "framework-nist-ssdf-1.1.html",
+  "family_label": "SECURITY",
+  "coverage_title": "Source catalogue",
+  "coverage_text": "The app includes a source catalogue for this framework. The applicable version, assessment scope and evidence requirements still need to be agreed.",
+  "edition_note": "App library edition: NIST SP 800-218 SSDF 1.1",
+  "questions": [
+   "Which services and systems need to be included?",
+   "What controls are already operating, and what evidence exists?",
+   "Who will make risk decisions and own the remaining actions?"
+  ],
+  "related": [
+   "framework-iso27001-2022.html",
+   "framework-checkpoint-cis-v8.html",
+   "framework-checkpoint-pcidss.html"
+  ],
+  "description": "NIST SSDF support with clearly stated app-library coverage."
+ },
+ {
+  "key": "nist800171-r3",
+  "name": "NIST SP 800-171",
+  "edition": "NIST SP 800-171 Rev. 3",
+  "family": "cyber",
+  "coverage": "full-source",
+  "label": "NIST SP 800-171",
+  "group": "Security",
+  "href": "framework-nist800171-r3.html",
+  "family_label": "SECURITY",
+  "coverage_title": "Source catalogue",
+  "coverage_text": "The app includes a source catalogue for this framework. The applicable version, assessment scope and evidence requirements still need to be agreed.",
+  "edition_note": "App library edition: NIST SP 800-171 Rev. 3",
+  "questions": [
+   "Which services and systems need to be included?",
+   "What controls are already operating, and what evidence exists?",
+   "Who will make risk decisions and own the remaining actions?"
+  ],
+  "related": [
+   "framework-iso27001-2022.html",
+   "framework-checkpoint-cis-v8.html",
+   "framework-checkpoint-pcidss.html"
+  ],
+  "description": "NIST SP 800-171 support with clearly stated app-library coverage."
+ },
+ {
+  "key": "nist80053-r5",
+  "name": "NIST SP 800-53",
+  "edition": "NIST SP 800-53 Rev. 5",
+  "family": "cyber",
+  "coverage": "full-source",
+  "label": "NIST SP 800-53",
+  "group": "Security",
+  "href": "framework-nist80053-r5.html",
+  "family_label": "SECURITY",
+  "coverage_title": "Source catalogue",
+  "coverage_text": "The app includes a source catalogue for this framework. The applicable version, assessment scope and evidence requirements still need to be agreed.",
+  "edition_note": "App library edition: NIST SP 800-53 Rev. 5",
+  "questions": [
+   "Which services and systems need to be included?",
+   "What controls are already operating, and what evidence exists?",
+   "Who will make risk decisions and own the remaining actions?"
+  ],
+  "related": [
+   "framework-iso27001-2022.html",
+   "framework-checkpoint-cis-v8.html",
+   "framework-checkpoint-pcidss.html"
+  ],
+  "description": "NIST SP 800-53 support with clearly stated app-library coverage."
+ },
+ {
+  "key": "owasp-asvs-5",
+  "name": "OWASP ASVS",
+  "edition": "OWASP ASVS 5.0.0",
+  "family": "cyber",
+  "coverage": "full-source",
+  "label": "OWASP ASVS",
+  "group": "Security",
+  "href": "framework-owasp-asvs-5.html",
+  "family_label": "SECURITY",
+  "coverage_title": "Source catalogue",
+  "coverage_text": "The app includes a source catalogue for this framework. The applicable version, assessment scope and evidence requirements still need to be agreed.",
+  "edition_note": "App library edition: OWASP ASVS 5.0.0",
+  "questions": [
+   "Which services and systems need to be included?",
+   "What controls are already operating, and what evidence exists?",
+   "Who will make risk decisions and own the remaining actions?"
+  ],
+  "related": [
+   "framework-iso27001-2022.html",
+   "framework-checkpoint-cis-v8.html",
+   "framework-checkpoint-pcidss.html"
+  ],
+  "description": "OWASP ASVS support with clearly stated app-library coverage."
+ }
+]

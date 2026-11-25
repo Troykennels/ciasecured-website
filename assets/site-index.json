@@ -1,197 +1,197 @@
 [
   {
-    "title": "Practical implementation with clear accountability",
-    "description": "UK-based implementation support for organisations working internationally.",
-    "url": "about.html"
+    "title": "Services",
+    "description": "Audit and compliance, third-party risk, governance and risk, security implementation, privacy programmes and assurance preparation.",
+    "url": "services.html"
   },
   {
-    "title": "Assurance preparation",
-    "description": "Organise implementation records and outstanding actions for an informed review and handover.",
-    "url": "assurance-preparation.html"
+    "title": "Frameworks",
+    "description": "All 23 frameworks and regulations in the CIASecured library, with the coverage of each stated plainly.",
+    "url": "solutions.html"
   },
   {
-    "title": "From the agreed scope to a reviewable implementation record",
-    "description": "Bring assessment criteria, responsibilities, implementation work and supporting evidence into a connected delivery process.",
+    "title": "Audit & compliance",
+    "description": "From a gap assessment to evidence an auditor can follow. We assess you against the framework you need, help you close the gaps and organise the evidence so the auditor can follow it.",
     "url": "audit-compliance.html"
   },
   {
-    "title": "Let’s discuss your next project",
+    "title": "Third-party risk management",
+    "description": "Know which suppliers matter and what to check with each. Most security questionnaires now ask how you manage your own suppliers.",
+    "url": "third-party-risk-management.html"
+  },
+  {
+    "title": "Pricing",
+    "description": "How CIASecured prices security and compliance work: a written proposal with a fixed scope, deliverables and fee after a first conversation.",
+    "url": "pricing.html"
+  },
+  {
+    "title": "Contact",
     "description": "Contact CIASecured by email or WhatsApp, or prepare a project enquiry.",
     "url": "contact.html"
   },
   {
-    "title": "CCPA implementation support",
-    "description": "California Consumer Privacy Act support with clearly stated app-library coverage.",
-    "url": "framework-checkpoint-ccpa.html"
-  },
-  {
-    "title": "CIS Controls implementation support",
-    "description": "CIS Critical Security Controls support with clearly stated app-library coverage.",
-    "url": "framework-checkpoint-cis-v8.html"
-  },
-  {
-    "title": "India DPDPA implementation support",
-    "description": "Digital Personal Data Protection Act support with clearly stated app-library coverage.",
-    "url": "framework-checkpoint-dpdpa.html"
-  },
-  {
-    "title": "GDPR implementation support",
-    "description": "General Data Protection Regulation support with clearly stated app-library coverage.",
-    "url": "framework-checkpoint-gdpr.html"
-  },
-  {
-    "title": "HIPAA implementation support",
-    "description": "Health Insurance Portability and Accountability Act support with clearly stated app-library coverage.",
-    "url": "framework-checkpoint-hipaa.html"
-  },
-  {
-    "title": "NDPR implementation support",
-    "description": "Nigeria Data Protection Regulation support with clearly stated app-library coverage.",
-    "url": "framework-checkpoint-ndpr.html"
-  },
-  {
-    "title": "PCI DSS implementation support",
-    "description": "Payment Card Industry Data Security Standard support with clearly stated app-library coverage.",
-    "url": "framework-checkpoint-pcidss.html"
-  },
-  {
-    "title": "POPIA implementation support",
-    "description": "Protection of Personal Information Act support with clearly stated app-library coverage.",
-    "url": "framework-checkpoint-popia.html"
-  },
-  {
-    "title": "SAMA CSF implementation support",
-    "description": "SAMA Cyber Security Framework support with clearly stated app-library coverage.",
-    "url": "framework-checkpoint-sama-csf.html"
-  },
-  {
-    "title": "SOC 2 implementation support",
-    "description": "SOC 2 — Service Organization Control 2 support with clearly stated app-library coverage.",
-    "url": "framework-checkpoint-soc2.html"
-  },
-  {
-    "title": "SOX ITGC implementation support",
-    "description": "Sarbanes-Oxley Act — IT General Controls support with clearly stated app-library coverage.",
-    "url": "framework-checkpoint-sox.html"
-  },
-  {
-    "title": "UAE PDPL implementation support",
-    "description": "UAE Personal Data Protection Law support with clearly stated app-library coverage.",
-    "url": "framework-checkpoint-uae-pdpl.html"
-  },
-  {
-    "title": "UK GDPR implementation support",
-    "description": "UK General Data Protection Regulation support with clearly stated app-library coverage.",
-    "url": "framework-checkpoint-uk-gdpr.html"
-  },
-  {
-    "title": "ISO 22301 implementation support",
-    "description": "ISO 22301 support with clearly stated app-library coverage.",
-    "url": "framework-iso22301-2019.html"
-  },
-  {
-    "title": "ISO/IEC 27001 implementation support",
-    "description": "ISO/IEC 27001 support with clearly stated app-library coverage.",
-    "url": "framework-iso27001-2022.html"
-  },
-  {
-    "title": "ISO/IEC 27701 implementation support",
-    "description": "ISO/IEC 27701 support with clearly stated app-library coverage.",
-    "url": "framework-iso27701-2025.html"
-  },
-  {
-    "title": "ISO/IEC 42001 implementation support",
-    "description": "ISO/IEC 42001 support with clearly stated app-library coverage.",
-    "url": "framework-iso42001-2023.html"
-  },
-  {
-    "title": "ISO 9001 implementation support",
-    "description": "ISO 9001 support with clearly stated app-library coverage.",
-    "url": "framework-iso9001-2026.html"
-  },
-  {
-    "title": "NIST CSF implementation support",
-    "description": "NIST CSF support with clearly stated app-library coverage.",
-    "url": "framework-nist-csf-2.html"
-  },
-  {
-    "title": "NIST SSDF implementation support",
-    "description": "NIST SSDF support with clearly stated app-library coverage.",
-    "url": "framework-nist-ssdf-1.1.html"
-  },
-  {
-    "title": "NIST SP 800-171 implementation support",
-    "description": "NIST SP 800-171 support with clearly stated app-library coverage.",
-    "url": "framework-nist800171-r3.html"
-  },
-  {
-    "title": "NIST SP 800-53 implementation support",
-    "description": "NIST SP 800-53 support with clearly stated app-library coverage.",
-    "url": "framework-nist80053-r5.html"
-  },
-  {
-    "title": "OWASP ASVS implementation support",
-    "description": "OWASP ASVS support with clearly stated app-library coverage.",
-    "url": "framework-owasp-asvs-5.html"
-  },
-  {
-    "title": "Governance & risk",
-    "description": "Establish the scope, risk priorities and accountable owners for the programme.",
-    "url": "governance-risk.html"
-  },
-  {
-    "title": "Get your compliance work moving",
-    "description": "UK-based security and compliance implementation, with international delivery, connected assessments and practical evidence.",
+    "title": "Security and privacy compliance consultancy",
+    "description": "UK consultancy helping organisations prepare for ISO/IEC 27001, SOC 2, GDPR and other security and privacy requirements, working alongside their own teams.",
     "url": "index.html"
   },
   {
-    "title": "From discovery to a usable handover",
-    "description": "CIASecured delivery from discovery and planning to implementation, review and handover.",
-    "url": "our-approach.html"
-  },
-  {
-    "title": "Let’s put our expertise together",
-    "description": "Explore service provider, technology and independent assurance collaborations with CIASecured.",
-    "url": "partnerships.html"
-  },
-  {
-    "title": "Tell us what you need help with",
-    "description": "Discuss scope and request a tailored CIASecured implementation proposal.",
-    "url": "pricing.html"
-  },
-  {
-    "title": "Privacy programmes",
-    "description": "Bring information-handling responsibilities into practical policies, procedures and review arrangements.",
-    "url": "privacy-programmes.html"
+    "title": "Governance & risk",
+    "description": "Scope, a way to measure risk, and who decides what. Before any controls are built, someone has to agree the boundaries, how risk will be measured and who signs things off.",
+    "url": "governance-risk.html"
   },
   {
     "title": "Security implementation",
-    "description": "Connect security requirements to the controls, procedures and implementation work your organisation needs.",
+    "description": "Controls and procedures your team can keep running. We turn requirements into practical changes: access reviews, change management, backups, logging and incident handling.",
     "url": "security-implementation.html"
   },
   {
-    "title": "The right support for your programme",
-    "description": "Governance, security implementation, privacy programmes and assurance preparation.",
-    "url": "services.html"
+    "title": "Privacy programmes",
+    "description": "GDPR, UK GDPR and other privacy laws, put into practice. We map what personal data you hold, where it goes and why, then put in place the records, notices and procedures that GDPR, UK GDPR and similar laws expect.",
+    "url": "privacy-programmes.html"
   },
   {
-    "title": "Find the right starting point for your requirements",
-    "description": "Explore all 23 frameworks and regulatory areas represented in the CIASecured application.",
-    "url": "solutions.html"
+    "title": "Assurance preparation",
+    "description": "Evidence organised before the auditor arrives. If most of the work is done but the proof is scattered, we gather it, check it against each requirement and tell you plainly what is ready and what is not..",
+    "url": "assurance-preparation.html"
   },
   {
-    "title": "Requirements in context",
-    "description": "Framework areas in the CIASecured application.",
+    "title": "How we work",
+    "description": "How a CIASecured project runs: scope, assess, treat, document and verify, with what we do and what we need from you at each stage.",
+    "url": "our-approach.html"
+  },
+  {
+    "title": "About",
+    "description": "CIASecured is a UK consultancy helping organisations meet security, privacy and assurance requirements, working with their own teams.",
+    "url": "about.html"
+  },
+  {
+    "title": "Partnerships",
+    "description": "Partnerships with managed service providers, technology vendors and independent assessors.",
+    "url": "partnerships.html"
+  },
+  {
+    "title": "Standards and regulations",
+    "description": "All 23 frameworks and regulations in the CIASecured library, with the coverage of each stated plainly.",
     "url": "standards.html"
   },
   {
-    "title": "Understand the suppliers behind your service",
-    "description": "Identify the third parties in scope and establish how supplier risks, due diligence and outstanding actions should be managed.",
-    "url": "third-party-risk-management.html"
+    "title": "ISO/IEC 27001",
+    "description": "ISO/IEC 27001: what it involves, who needs it and how CIASecured helps. Often asked for by enterprise customers, public-sector buyers and partners outside the US.",
+    "url": "framework-iso27001-2022.html"
+  },
+  {
+    "title": "CCPA",
+    "description": "CCPA (California Consumer Privacy Act): what it involves, who needs it and how CIASecured helps. Relevant if you sell to, or hold data about, people in California.",
+    "url": "framework-checkpoint-ccpa.html"
+  },
+  {
+    "title": "CIS Controls",
+    "description": "CIS Controls (CIS Critical Security Controls): what it involves, who needs it and how CIASecured helps. A practical starting point if you have no formal standard yet, and a common reference in insurance and customer questionnaires.",
+    "url": "framework-checkpoint-cis-v8.html"
+  },
+  {
+    "title": "India DPDPA",
+    "description": "India DPDPA (Digital Personal Data Protection Act): what it involves, who needs it and how CIASecured helps. Relevant if you process personal data of people in India.",
+    "url": "framework-checkpoint-dpdpa.html"
+  },
+  {
+    "title": "GDPR",
+    "description": "GDPR (General Data Protection Regulation): what it involves, who needs it and how CIASecured helps. Relevant if you have customers, staff or users in the EU.",
+    "url": "framework-checkpoint-gdpr.html"
+  },
+  {
+    "title": "HIPAA",
+    "description": "HIPAA (Health Insurance Portability and Accountability Act): what it involves, who needs it and how CIASecured helps. Healthcare providers, health plans and suppliers that handle US patient data.",
+    "url": "framework-checkpoint-hipaa.html"
+  },
+  {
+    "title": "NDPR",
+    "description": "NDPR (Nigeria Data Protection Regulation): what it involves, who needs it and how CIASecured helps. Relevant if you process personal data of people in Nigeria.",
+    "url": "framework-checkpoint-ndpr.html"
+  },
+  {
+    "title": "PCI DSS",
+    "description": "PCI DSS (Payment Card Industry Data Security Standard): what it involves, who needs it and how CIASecured helps. Merchants and service providers that handle card payments.",
+    "url": "framework-checkpoint-pcidss.html"
+  },
+  {
+    "title": "POPIA",
+    "description": "POPIA (Protection of Personal Information Act): what it involves, who needs it and how CIASecured helps. Relevant if you process personal information in South Africa.",
+    "url": "framework-checkpoint-popia.html"
+  },
+  {
+    "title": "SAMA CSF",
+    "description": "SAMA CSF (SAMA Cyber Security Framework): what it involves, who needs it and how CIASecured helps. SAMA-regulated organisations in Saudi Arabia, and the suppliers they depend on.",
+    "url": "framework-checkpoint-sama-csf.html"
+  },
+  {
+    "title": "SOC 2",
+    "description": "SOC 2 (SOC 2 — Service Organization Control 2): what it involves, who needs it and how CIASecured helps. Usually requested by US customers of software and service providers.",
+    "url": "framework-checkpoint-soc2.html"
+  },
+  {
+    "title": "SOX ITGC",
+    "description": "SOX ITGC (Sarbanes-Oxley Act — IT General Controls): what it involves, who needs it and how CIASecured helps. US-listed companies, their subsidiaries and the service organisations that support them.",
+    "url": "framework-checkpoint-sox.html"
+  },
+  {
+    "title": "UAE PDPL",
+    "description": "UAE PDPL (UAE Personal Data Protection Law): what it involves, who needs it and how CIASecured helps. Organisations processing personal data in the United Arab Emirates.",
+    "url": "framework-checkpoint-uae-pdpl.html"
+  },
+  {
+    "title": "UK GDPR",
+    "description": "UK GDPR (UK General Data Protection Regulation): what it involves, who needs it and how CIASecured helps. Any organisation processing personal data of people in the UK.",
+    "url": "framework-checkpoint-uk-gdpr.html"
+  },
+  {
+    "title": "ISO 22301",
+    "description": "ISO 22301: what it involves, who needs it and how CIASecured helps. Organisations whose customers or regulators expect proof that critical services survive disruption.",
+    "url": "framework-iso22301-2019.html"
+  },
+  {
+    "title": "ISO/IEC 27701",
+    "description": "ISO/IEC 27701: what it involves, who needs it and how CIASecured helps. Organisations with an ISO/IEC 27001 programme that also need to show how they manage privacy.",
+    "url": "framework-iso27701-2025.html"
+  },
+  {
+    "title": "ISO/IEC 42001",
+    "description": "ISO/IEC 42001: what it involves, who needs it and how CIASecured helps. Organisations that develop, provide or rely heavily on AI systems.",
+    "url": "framework-iso42001-2023.html"
+  },
+  {
+    "title": "ISO 9001",
+    "description": "ISO 9001: what it involves, who needs it and how CIASecured helps. Organisations whose customers or tenders ask for a certified quality system.",
+    "url": "framework-iso9001-2026.html"
+  },
+  {
+    "title": "NIST CSF",
+    "description": "NIST CSF: what it involves, who needs it and how CIASecured helps. Any sector. Often used to report security to boards and to US partners.",
+    "url": "framework-nist-csf-2.html"
+  },
+  {
+    "title": "NIST SSDF",
+    "description": "NIST SSDF: what it involves, who needs it and how CIASecured helps. Software producers, especially those selling to the US federal government.",
+    "url": "framework-nist-ssdf-1.1.html"
+  },
+  {
+    "title": "NIST SP 800-171",
+    "description": "NIST SP 800-171: what it involves, who needs it and how CIASecured helps. US government and defence suppliers that handle Controlled Unclassified Information.",
+    "url": "framework-nist800171-r3.html"
+  },
+  {
+    "title": "NIST SP 800-53",
+    "description": "NIST SP 800-53: what it involves, who needs it and how CIASecured helps. US federal systems and their contractors, and anyone who wants a detailed control catalogue.",
+    "url": "framework-nist80053-r5.html"
+  },
+  {
+    "title": "OWASP ASVS",
+    "description": "OWASP ASVS: what it involves, who needs it and how CIASecured helps. Teams building or buying web applications that need a testable security standard.",
+    "url": "framework-owasp-asvs-5.html"
   },
   {
     "title": "How this website handles enquiries",
-    "description": "How this website handles enquiries",
+    "description": "What happens to the details you type into this website, and how to contact us about them.",
     "url": "website-information.html"
   }
 ]

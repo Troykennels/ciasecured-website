@@ -1,0 +1,5 @@
+src
+verification
+*.log
+*.md
+!assets/*.md

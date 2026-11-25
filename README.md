@@ -1,32 +1,31 @@
 # CIASecured company website
 
-[Open the website](https://ciasecured-website.vercel.app/) (hosted on Vercel; the old GitHub Pages address redirects here)
+Live at https://ciasecuredgrc.com (Vercel project `ciasecured-website`).
+A static site: plain HTML, one stylesheet (`site.css`) and one script (`site.js`).
+No third-party scripts, analytics or external fonts.
 
-A standalone public company website, separate from the existing client app.
-Open index.html or serve the folder with any static HTTP server. No build step
-or package installation is needed.
+## Editing
 
-40 pages cover two product areas, 23 framework solutions, a searchable directory,
-partnerships, pricing, company information, services and project enquiries.
-Primary styles and interactions: redesign.css, editorial.css, interactions.js
-enhancements.js and the homepage carousel.js. refinements.css applies the shared
-type scale and page improvements. Older style
-and script files remain in source but are not loaded by the current pages.
+The 40 pages are generated. Do not edit the `.html` files by hand; change the
+source and rebuild:
 
-BUILD-BRIEF.md records the working prompts; DESIGN.md describes the design and
-interactions. assets/APP-SCREENSHOTS.md records actual app capture provenance;
-assets/PHOTO-CREDITS.md records photo sources and licence details.
+    node src/build.mjs
 
-Forms prepare reviewed email and WhatsApp drafts, with an optional clipboard
-copy. Visitors choose how to send; there is no automatic submission or server-side
-enquiry storage. Public
-contacts supplied by the owner: famojuroadeyemi@gmail.com and WhatsApp
-+44 7900 046798. The WhatsApp button is available on all pages. Search covers services and framework
-pages, and framework enquiries retain the selected area.
+- `src/content.mjs` holds the copy: services, the five delivery stages,
+  framework descriptions, coverage wording and FAQs.
+- `src/build.mjs` holds the shared header, footer and the page templates, and
+  writes every page plus `assets/site-index.json` (site search).
+- `src/frameworks.data.json` holds the 23 frameworks from the app library:
+  names, editions, groups, coverage type, opening questions and related links.
 
-Do not publish application databases, credentials or client records here.
-Screenshots use an isolated sample workspace, not real client data.
-Typography: locally hosted Source Serif 4 and Source Sans 3; see assets/FONT-CREDITS.md. No third-party scripts or external
-fonts are loaded.
+File names are unchanged from the previous site, so existing links still work.
+`vercel.json` forwards /business-hub to https://hub.ciasecuredgrc.com.
 
-RESEARCH-AND-REVIEW.md records the international references and review outcomes.
+## Facts the site relies on
+
+Contact: famojuroadeyemi@gmail.com, WhatsApp +44 7900 046798.
+Client workspace: https://hub.ciasecuredgrc.com/.
+Enquiry forms prepare an email or WhatsApp draft the visitor sends; nothing is
+submitted to or stored by the website. App screenshots use sample data only
+(see assets/APP-SCREENSHOTS.md). Fonts: IBM Plex, OFL (assets/FONT-CREDITS.md).
+Do not add client names, testimonials or figures that cannot be backed up.

@@ -6,6 +6,6 @@ and explicitly fictional organisation. No live account, production database,
 real client information or credentials were used. Each image carries a sample label.
 The sample values demonstrate the interface, not actual business results.
 
-frameworks.json contains public catalogue names, edition labels, categories and
+src/frameworks.data.json (used to build the framework pages) contains public catalogue names, edition labels, categories and
 coverage classifications from the app content packs. All 23 available areas are
 included. Planned ISO/IEC 27090 guidance is labelled unavailable on the directory.
