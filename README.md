@@ -27,5 +27,6 @@ Contact: famojuroadeyemi@gmail.com, WhatsApp +44 7900 046798.
 Client workspace: https://hub.ciasecuredgrc.com/.
 Enquiry forms prepare an email or WhatsApp draft the visitor sends; nothing is
 submitted to or stored by the website. App screenshots use sample data only
-(see assets/APP-SCREENSHOTS.md). Fonts: IBM Plex, OFL (assets/FONT-CREDITS.md).
+(see assets/APP-SCREENSHOTS.md). Photographs: Pexels licence (assets/photos/CREDITS.md).
+Fonts: IBM Plex, OFL (assets/FONT-CREDITS.md).
 Do not add client names, testimonials or figures that cannot be backed up.

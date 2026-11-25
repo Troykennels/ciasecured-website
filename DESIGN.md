@@ -29,3 +29,22 @@ What replaced it:
 Accessibility: skip link, keyboard dropdowns (arrow down opens, Escape
 closes), tabs with arrow keys, native dialogs, visible focus, labelled
 fields, reduced-motion support, no horizontal scrolling at 390px.
+
+## Revision of 25 November 2026: colour and photography
+
+The owner found the paper-and-ink version too plain ("not retentive, no
+background colour, no tech pictures") and asked for no navy. Changes:
+
+- Colour: deep forest green (#0f3b30, #0a2a22) for the header, hero, dark
+  photo bands and footer; warm amber (#e0a23a) for primary buttons and
+  highlights; ivory (#f8f5ee), stone (#efe9de) and white for light sections,
+  so every section has its own background.
+- Photography: the five original photos are back, plus eleven more
+  (assets/photos, credits in assets/photos/CREDITS.md). The homepage hero is
+  a slow cross-fading slideshow of the original three; every inner page has a
+  photo header; services, reasons and partnerships use photo cards; the
+  stages, frameworks and closing bands sit on darkened photos.
+- Engagement: facts strip (23 frameworks, 5 stages, 1 shared workspace, UK
+  based), hover lift on cards, gentle reveal as sections scroll in. Motion is
+  off for visitors who ask for reduced motion, and nothing is ever hidden if
+  the script fails (only sections below the screen are held back).

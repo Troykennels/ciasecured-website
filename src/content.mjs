@@ -47,6 +47,7 @@ export const NOT_INCLUDED = 'Certification or attestation by an independent body
 export const SERVICES = [
   {
     slug: 'audit-compliance',
+    photo: 'analyst-monitors',
     title: 'Audit & compliance',
     short: 'From a gap assessment to evidence an auditor can follow.',
     h1: 'Get ready for an audit, and know where you stand before it starts',
@@ -73,6 +74,7 @@ export const SERVICES = [
   },
   {
     slug: 'third-party-risk-management',
+    photo: 'agreement',
     title: 'Third-party risk management',
     short: 'Know which suppliers matter and what to check with each.',
     h1: 'Know which suppliers you depend on, and what could go wrong with each',
@@ -99,6 +101,7 @@ export const SERVICES = [
   },
   {
     slug: 'governance-risk',
+    photo: 'team-review',
     title: 'Governance & risk',
     short: 'Scope, a way to measure risk, and who decides what.',
     h1: 'Decide what is in scope, what the risks are and who owns them',
@@ -124,6 +127,7 @@ export const SERVICES = [
   },
   {
     slug: 'security-implementation',
+    photo: 'datacentre-engineer',
     title: 'Security implementation',
     short: 'Controls and procedures your team can keep running.',
     h1: 'Put the right controls in place, in a way your team can keep running',
@@ -149,6 +153,7 @@ export const SERVICES = [
   },
   {
     slug: 'privacy-programmes',
+    photo: 'laptop-collaboration',
     title: 'Privacy programmes',
     short: 'GDPR, UK GDPR and other privacy laws, put into practice.',
     h1: 'Handle personal data properly, in every country you operate in',
@@ -173,6 +178,7 @@ export const SERVICES = [
   },
   {
     slug: 'assurance-preparation',
+    photo: 'compliance-meeting',
     title: 'Assurance preparation',
     short: 'Evidence organised before the auditor arrives.',
     h1: 'Organise the evidence before the auditor asks for it',

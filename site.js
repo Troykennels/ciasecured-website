@@ -262,6 +262,39 @@
     if (email || interest) history.replaceState(null, "", location.pathname + location.search + "#enquiry");
   }
 
+  /* ---------- Home hero slideshow ---------- */
+  const slides = $$(".hero-slides img");
+  const dots = $$(".hero-dots button");
+  if (slides.length > 1) {
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let current = 0;
+    let timer = null;
+    const show = (i) => {
+      current = (i + slides.length) % slides.length;
+      slides.forEach((img, n) => img.classList.toggle("active", n === current));
+      dots.forEach((d, n) => d.setAttribute("aria-pressed", String(n === current)));
+    };
+    const stop = () => { clearInterval(timer); timer = null; };
+    const start = () => { if (!still && !timer && !document.hidden) timer = setInterval(() => show(current + 1), 7000); };
+    dots.forEach((d, n) => d.addEventListener("click", () => { stop(); show(n); start(); }));
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+    start();
+  }
+
+  /* ---------- Reveal sections as they scroll into view ---------- */
+  const reveal = $$("[data-reveal]");
+  if (reveal.length && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.remove("pending");
+      io.unobserve(e.target);
+    }), { rootMargin: "0px 0px -8% 0px" });
+    reveal.forEach((el) => {
+      // Only hide what is still below the screen, so nothing visible ever flickers.
+      if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("pending"); io.observe(el); }
+    });
+  }
+
   /* ---------- Site search ---------- */
   const searchDialog = $("#site-search-dialog");
   if (searchDialog) {
