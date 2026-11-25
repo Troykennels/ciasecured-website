@@ -112,18 +112,51 @@ function dialogs(withScreens) {
 </dialog>`;
 }
 
+// The public address. Canonical links, share previews and the sitemap use it,
+// so www., *.vercel.app and preview copies never compete with the real site.
+const SITE_URL = 'https://ciasecuredgrc.com/';
+const urlFor = (file) => (file === 'index.html' ? SITE_URL : SITE_URL + file);
+const SHARE_IMAGE = SITE_URL + 'assets/og-image.png';
+const ORGANISATION = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'CIASecured',
+  url: SITE_URL,
+  logo: SITE_URL + 'assets/favicon.svg',
+  image: SHARE_IMAGE,
+  description: 'UK consultancy helping organisations prepare for ISO/IEC 27001, SOC 2, GDPR and other security and privacy requirements.',
+  email: SITE.email,
+  telephone: '+' + SITE.whatsapp,
+  address: { '@type': 'PostalAddress', addressCountry: 'GB' },
+};
+
 const pages = [];
 function page({ file, title, description, current, body, interest, closingBand = true, screens = false, canonical, index = true }) {
+  const url = urlFor(canonical || file);
+  const share = index ? `<link rel="canonical" href="${url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CIASecured">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SHARE_IMAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CIASecured: security and privacy compliance consultancy">
+<meta name="twitter:card" content="summary_large_image">
+` : '';
+  const orgData = file === 'index.html' ? `<script type="application/ld+json">${JSON.stringify(ORGANISATION)}</script>\n` : '';
   const html = `<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f3ed">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="${index ? 'index,follow' : 'noindex,follow'}">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-${canonical ? `<link rel="canonical" href="${canonical}">\n` : ''}<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+${share}${orgData}<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
@@ -627,4 +660,23 @@ const order = ['services.html', 'solutions.html', 'audit-compliance.html', 'thir
 const searchIndex = pages.filter((p) => p.index).map((p) => ({ title: p.title.replace(/ \| CIASecured$/, '').replace(/^CIASecured \| /, ''), description: p.description, url: p.file }))
   .sort((a, b) => ((order.indexOf(a.url) + 1 || 99) - (order.indexOf(b.url) + 1 || 99)));
 writeFileSync(join(ROOT, 'assets', 'site-index.json'), JSON.stringify(searchIndex, null, 2) + '\n', 'utf8');
+
+// Search engines: every public page except duplicates (standards.html points
+// at solutions.html) and the 404 page.
+const today = new Date().toISOString().slice(0, 10);
+const canonicalOf = (p) => (p.html.match(/rel="canonical" href="([^"]+)"/) || [])[1];
+const listed = pages.filter((p) => p.index && canonicalOf(p) === urlFor(p.file));
+const priority = (f) => (f === 'index.html' ? '1.0' : SERVICES.some((s) => `${s.slug}.html` === f) || ['services.html', 'solutions.html', 'contact.html', 'pricing.html'].includes(f) ? '0.8' : '0.6');
+writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${listed.map((p) => `  <url><loc>${urlFor(p.file)}</loc><lastmod>${today}</lastmod><priority>${priority(p.file)}</priority></url>`).join('\n')}
+</urlset>
+`, 'utf8');
+writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *
+Allow: /
+Disallow: /business-hub
+
+Sitemap: ${SITE_URL}sitemap.xml
+`, 'utf8');
+console.log(`Sitemap lists ${listed.length} pages.`);
 console.log(`Built ${pages.length} pages; search index has ${searchIndex.length} entries.`);

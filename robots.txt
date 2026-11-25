@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /business-hub
+
+Sitemap: https://ciasecuredgrc.com/sitemap.xml
