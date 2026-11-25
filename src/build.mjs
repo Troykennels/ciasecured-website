@@ -65,7 +65,7 @@ function header(current) {
 <div class="nav-tools">
 <button class="quiet" type="button" data-site-search hidden>Search</button>
 <a class="quiet" href="${SITE.portal}" target="_blank" rel="noopener">Client sign-in</a>
-<a class="btn btn-amber btn-small" href="contact.html"${here('contact.html')}>Get in touch</a>
+<a class="btn btn-light btn-small" href="contact.html"${here('contact.html')}>Get in touch</a>
 </div>
 </nav>
 </div>
@@ -77,12 +77,12 @@ function closing(interest) {
   return `<section class="closing photo-bg" aria-labelledby="closing-title">
 <div class="bg"><img src="${photo('network-detail')}" alt="" loading="lazy"></div>
 <div class="wrap closing-grid">
-<div data-reveal>
+<div>
 <h2 id="closing-title">Tell us where you are, and where you need to get to.</h2>
 <p>A few lines is enough to start. If it is easier to talk it through, send us a WhatsApp message.</p>
-<div class="actions"><a class="btn btn-amber" href="${href}">Write an enquiry</a><a class="btn btn-line" href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">Message on WhatsApp</a></div>
+<div class="actions"><a class="btn btn-light" href="${href}">Write an enquiry</a><a class="btn btn-line" href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">Message on WhatsApp</a></div>
 </div>
-<div class="contact-card" data-reveal>
+<div class="contact-card">
 <ul class="contact-lines">
 <li><span>Email</span><a href="mailto:${SITE.email}">${SITE.email}</a></li>
 <li><span>WhatsApp</span><a href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">${SITE.whatsappDisplay}</a></li>
@@ -170,7 +170,7 @@ function page({ file, title, description, current, body, interest, closingBand =
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0a2a22">
+<meta name="theme-color" content="#15191c">
 <meta name="robots" content="${index ? 'index,follow' : 'noindex,follow'}">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
@@ -219,12 +219,12 @@ function screenFigure({ src, title, caption }) {
 </figure>`;
 }
 
-const serviceCard = (s) => `<a class="photo-card" href="${s.slug}.html" data-reveal>
+const serviceCard = (s) => `<a class="photo-card" href="${s.slug}.html">
 <div class="img"><img src="${photo(s.photo)}" alt="" loading="lazy" width="640" height="400"></div>
 <div class="body"><h3>${esc(s.title)}</h3><p>${esc(s.short)}</p><span class="more">Read more</span></div>
 </a>`;
 
-const stageRows = () => `<div class="stage-rows">${STAGES.map((s, i) => `<div class="stage-row" data-reveal>
+const stageRows = () => `<div class="stage-rows">${STAGES.map((s, i) => `<div class="stage-row">
 <h3><span class="num">${i + 1}</span>${s.name}</h3>
 <dl><div><dt>What we do</dt><dd>${esc(s.we)}</dd></div><div><dt>What we need from you</dt><dd>${esc(s.you)}</dd></div><div><dt>You come away with</dt><dd>${esc(s.leave)}</dd></div></dl>
 </div>`).join('')}</div>`;
@@ -251,7 +251,7 @@ function enquiryForm({ kind, heading, intro, partnership = false }) {
 ${partnerSelect}
 <div class="field"><label for="info">What are you working on? <span class="opt">(optional)</span></label><textarea id="info" name="info" maxlength="2000" placeholder="For example: a customer wants ISO 27001 by next spring, we have some policies but no risk assessment."></textarea></div>
 <p class="form-privacy">Please leave out passwords, confidential documents and sensitive personal details. <a href="website-information.html">How this form works</a></p>
-<button class="btn btn-amber" type="submit">Prepare my message</button>
+<button class="btn" type="submit">Prepare my message</button>
 </form>
 <div class="enquiry-review" tabindex="-1" hidden>
 <h3>Your message is ready to send</h3>
@@ -278,8 +278,8 @@ const SCREENS = [
   { src: 'assets/app-frameworks.jpg', title: 'Framework library', note: 'Versioned criteria for each framework', caption: 'The framework library, with the coverage of each framework stated plainly. Sample data.' },
 ];
 const HERO_SLIDES = [
-  ['compliance-meeting', 'Two professionals reviewing documents'],
-  ['implementation-engineer', 'An engineer working at a laptop'],
+  ['technology-infrastructure', 'Server racks in a data centre'],
+  ['datacentre-engineer', 'An engineer with a laptop in a data centre'],
   ['landing-technology', 'Computer hardware lit in blue'],
 ];
 const REASONS = [
@@ -299,10 +299,10 @@ page({
 <div class="wrap">
 <div class="hero-grid">
 <div>
-<p class="kicker">Security and privacy compliance, UK</p>
+
 <h1>We help your team get ready for ISO 27001, SOC 2 and GDPR, and stay ready afterwards.</h1>
 <p class="lead">CIASecured is a UK consultancy working with organisations at home and abroad. We find out where you stand, fix the gaps alongside the people who run your systems, and leave you with records an auditor can follow.</p>
-<div class="actions"><a class="btn btn-amber" href="contact.html">Tell us what you are working on</a><a class="btn btn-line" href="#how">How a project runs</a></div>
+<div class="actions"><a class="btn btn-light" href="contact.html">Tell us what you are working on</a><a class="btn btn-line" href="#how">How a project runs</a></div>
 <p class="hero-note">Already working with us? <a href="${SITE.portal}" target="_blank" rel="noopener">Sign in to your workspace</a></p>
 </div>
 <article class="sheet deliverables" aria-labelledby="deliverables-title">
@@ -325,30 +325,24 @@ page({
 
 <section class="section bg-ivory" aria-labelledby="reasons-title">
 <div class="wrap">
-<div class="head split" data-reveal><div><p class="kicker">Why people call us</p><h2 id="reasons-title">Usually, something has a deadline</h2></div><p>Most of our clients come to us with one of these. If yours is different, tell us anyway.</p></div>
-<div class="reason-grid">${REASONS.map(([p, tag, text]) => `<article class="reason" data-reveal><img src="${photo(p)}" alt="" loading="lazy"><p class="tag-line">${tag}</p><p>${text}</p></article>`).join('')}</div>
-<div class="facts" style="margin-top:28px" data-reveal>
-<div class="fact"><strong>23</strong><span>frameworks and regulations in our library</span></div>
-<div class="fact"><strong>5</strong><span>clear stages in every project</span></div>
-<div class="fact"><strong>1</strong><span>shared workspace you can sign in to</span></div>
-<div class="fact"><strong>UK</strong><span>based, working internationally</span></div>
-</div>
+<div class="head split"><div><h2 id="reasons-title">Why people get in touch</h2></div><p>Most of our clients come to us with one of these. If yours is different, tell us anyway.</p></div>
+<div class="reason-grid">${REASONS.map(([p, tag, text]) => `<article class="reason"><img src="${photo(p)}" alt="" loading="lazy"><p class="tag-line">${tag}</p><p>${text}</p></article>`).join('')}</div>
 </div>
 </section>
 
 <section class="section dark photo-bg soft" id="how" aria-labelledby="how-title">
 <div class="bg"><img src="${photo('team-table')}" alt="" loading="lazy"></div>
 <div class="wrap">
-<div class="head split" data-reveal><div><p class="kicker">How a project runs</p><h2 id="how-title">Five stages, from first call to handover</h2></div><p>The same stages you will see in your workspace. How long each takes depends on your size and what already exists, so we plan it with you.</p></div>
-<div class="stage-grid">${STAGES.map((s, i) => `<article class="stage-card" data-reveal><span class="num">${i + 1}</span><h3>${s.name}</h3><dl><dt>What we do</dt><dd>${esc(s.we)}</dd><dt>What we need from you</dt><dd>${esc(s.you)}</dd></dl></article>`).join('')}</div>
+<div class="head split"><div><h2 id="how-title">How a project runs</h2></div><p>The same stages you will see in your workspace. How long each takes depends on your size and what already exists, so we plan it with you.</p></div>
+<div class="stage-grid">${STAGES.map((s, i) => `<article class="stage-card"><span class="num">${i + 1}</span><h3>${s.name}</h3><dl><dt>What we do</dt><dd>${esc(s.we)}</dd><dt>What we need from you</dt><dd>${esc(s.you)}</dd></dl></article>`).join('')}</div>
 <p class="note"><a class="link" href="our-approach.html">More on how we work</a></p>
 </div>
 </section>
 
 <section class="section bg-stone" aria-labelledby="workspace-title">
 <div class="wrap">
-<div class="head split" data-reveal><div><p class="kicker">Inside the workspace</p><h2 id="workspace-title">You see the same workspace we do</h2></div><p>Every client gets their own sign-in. You can see the assessment, who owns each action, which documents are waiting for your approval and what evidence is in place. These are screens from the real application, filled with sample data.</p></div>
-<div class="workspace-grid" data-reveal>
+<div class="head split"><div><h2 id="workspace-title">You see the same workspace we do</h2></div><p>Every client gets their own sign-in. You can see the assessment, who owns each action, which documents are waiting for your approval and what evidence is in place. These are screens from the real application, filled with sample data.</p></div>
+<div class="workspace-grid">
 <div class="tabs" role="tablist" aria-label="Screens from the CIASecured workspace" aria-orientation="vertical">
 ${SCREENS.map((s, i) => `<button role="tab" type="button" id="tab-${i}" aria-controls="showcase-panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-showcase="${s.src}" data-title="${esc(s.title)}" data-caption="${esc(s.caption)}">${esc(s.title)}<small>${esc(s.note)}</small></button>`).join('\n')}
 </div>
@@ -365,7 +359,7 @@ ${SCREENS.map((s, i) => `<button role="tab" type="button" id="tab-${i}" aria-con
 
 <section class="section bg-white" aria-labelledby="services-title">
 <div class="wrap">
-<div class="head split" data-reveal><div><p class="kicker">Services</p><h2 id="services-title">What we can help with</h2></div><p>Most projects combine two or three of these. If you are not sure which you need, describe the problem and we will suggest where to start.</p></div>
+<div class="head split"><div><h2 id="services-title">What we can help with</h2></div><p>Most projects combine two or three of these. If you are not sure which you need, describe the problem and we will suggest where to start.</p></div>
 <div class="card-grid three">${SERVICES.map(serviceCard).join('')}</div>
 </div>
 </section>
@@ -373,18 +367,18 @@ ${SCREENS.map((s, i) => `<button role="tab" type="button" id="tab-${i}" aria-con
 <section class="section dark photo-bg soft" aria-labelledby="fw-title">
 <div class="bg"><img src="${photo('fibre-cables')}" alt="" loading="lazy"></div>
 <div class="wrap">
-<div class="head split" data-reveal><div><p class="kicker">Frameworks</p><h2 id="fw-title">Twenty-three frameworks, explained plainly</h2></div><p>Some we cover in depth in our workspace; for others we use a shorter practitioner checklist. Each page tells you which, and what the framework actually involves.</p></div>
+<div class="head split"><div><h2 id="fw-title">Frameworks we work with</h2></div><p>Some we cover in depth in our workspace; for others we use a shorter practitioner checklist. Each page tells you which, and what the framework actually involves.</p></div>
 <div class="fw-groups">
-${GROUPS.map((g) => { const list = FW.filter((f) => f.group === g); return `<div class="fw-group" data-reveal><h3>${g}<span class="ref">${list.length}</span></h3><ul>${list.map((f) => `<li><a href="${f.href}"><span>${esc(f.label)}</span><span class="ref">${esc(shortEdition(f))}</span></a></li>`).join('')}</ul></div>`; }).join('\n')}
+${GROUPS.map((g) => { const list = FW.filter((f) => f.group === g); return `<div class="fw-group"><h3>${g}<span class="ref">${list.length}</span></h3><ul>${list.map((f) => `<li><a href="${f.href}"><span>${esc(f.label)}</span><span class="ref">${esc(shortEdition(f))}</span></a></li>`).join('')}</ul></div>`; }).join('\n')}
 </div>
-<div class="actions"><a class="btn btn-amber" href="solutions.html">Search all 23 frameworks</a></div>
+<div class="actions"><a class="btn btn-light" href="solutions.html">Search all 23 frameworks</a></div>
 </div>
 </section>
 
 <section class="section bg-ivory" aria-labelledby="faq-title">
 <div class="wrap faq-grid">
-<div data-reveal><p class="kicker">Before you start</p><h2 id="faq-title">Questions people ask first</h2><p class="muted" style="margin-top:16px">Anything else, just ask. <a class="link" href="contact.html">Get in touch</a></p></div>
-<div data-reveal>${faqBlock(HOME_FAQ)}</div>
+<div><h2 id="faq-title">Common questions</h2><p class="muted" style="margin-top:16px">Anything else, just ask. <a class="link" href="contact.html">Get in touch</a></p></div>
+<div>${faqBlock(HOME_FAQ)}</div>
 </div>
 </section>`,
 });
@@ -395,7 +389,7 @@ page({
   title: 'Services | CIASecured',
   description: 'Audit and compliance, third-party risk, governance and risk, security implementation, privacy programmes and assurance preparation.',
   interest: 'Services',
-  body: `${pageHead({ bg: 'technology-infrastructure', crumbItems: [['services.html', 'Services']], h1: 'Services', lead: 'Six kinds of work, usually combined. Each one is scoped to what you already have, so you only pay for what is missing.', actions: `<a class="btn btn-amber" href="contact.html">Describe your situation</a><a class="btn btn-line" href="our-approach.html">How a project runs</a>` })}
+  body: `${pageHead({ bg: 'technology-infrastructure', crumbItems: [['services.html', 'Services']], h1: 'Services', lead: 'Six kinds of work, usually combined. Each one is scoped to what you already have, so you only pay for what is missing.', actions: `<a class="btn btn-light" href="contact.html">Describe your situation</a><a class="btn btn-line" href="our-approach.html">How a project runs</a>` })}
 <section class="section bg-ivory"><div class="wrap">
 <div class="card-grid three">${SERVICES.map(serviceCard).join('')}</div>
 <p class="callout" style="margin-top:36px"><strong>Not included unless agreed.</strong> ${esc(NOT_INCLUDED)}</p>
@@ -412,21 +406,21 @@ for (const s of SERVICES) {
     interest: s.title,
     screens: !!s.screen,
     body: `${pageHead({ bg: s.photo, crumbItems: [['services.html', 'Services'], [`${s.slug}.html`, s.title]], h1: s.h1, lead: s.lead,
-      actions: `<a class="btn btn-amber" href="${interestHref(s.title)}">Talk to us about this</a><a class="btn btn-line" href="pricing.html">How we price</a>`,
+      actions: `<a class="btn btn-light" href="${interestHref(s.title)}">Talk to us about this</a><a class="btn btn-line" href="pricing.html">How we price</a>`,
       aside: asideBox('Usually needed when', s.when) })}
 <section class="section bg-ivory"><div class="wrap cols-2">
-<div data-reveal><p class="kicker">What we do</p><h2>The work, step by step</h2><p class="muted" style="margin-top:14px">The same five stages run underneath every project. These are the parts that matter most for ${esc(s.title.toLowerCase())}.</p></div>
-<ol class="steps" data-reveal>${s.steps.map(([h, p]) => `<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
+<div><h2>The work, step by step</h2><p class="muted" style="margin-top:14px">The same five stages run underneath every project. These are the parts that matter most for ${esc(s.title.toLowerCase())}.</p></div>
+<ol class="steps">${s.steps.map(([h, p]) => `<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
 </div></section>
 <section class="section bg-white"><div class="wrap cols-even">
-<div class="rounded-photo" data-reveal><img src="${photo(s.photo)}" alt="" loading="lazy"></div>
-<div data-reveal><p class="kicker">What you get</p><h2>What you will have at the end</h2><p class="muted" style="margin:14px 0 22px">We confirm the exact list in the proposal, before any work starts.</p>
+<div class="rounded-photo"><img src="${photo(s.photo)}" alt="" loading="lazy"></div>
+<div><h2>What you will have at the end</h2><p class="muted" style="margin:14px 0 22px">We confirm the exact list in the proposal, before any work starts.</p>
 <ul class="tick-list">${s.outputs.map(([h, p]) => `<li><strong>${esc(h)}</strong><span>${esc(p)}</span></li>`).join('')}</ul></div>
 </div></section>
-${s.screen ? `<section class="section bg-stone"><div class="wrap" data-reveal>${screenFigure(s.screen)}</div></section>` : ''}
+${s.screen ? `<section class="section bg-stone"><div class="wrap">${screenFigure(s.screen)}</div></section>` : ''}
 <section class="section bg-ivory"><div class="wrap">
-<p class="callout" data-reveal><strong>Not included unless agreed.</strong> ${esc(NOT_INCLUDED)}</p>
-<div class="head" style="margin-top:56px" data-reveal><p class="kicker">Related</p><h2>Often combined with</h2></div>
+<p class="callout"><strong>Not included unless agreed.</strong> ${esc(NOT_INCLUDED)}</p>
+<div class="head" style="margin-top:56px"><h2>Often combined with</h2></div>
 <div class="card-grid three">${related.map(serviceCard).join('')}</div>
 </div></section>`,
   });
@@ -439,19 +433,19 @@ page({
   description: 'How a CIASecured project runs: scope, assess, treat, document and verify, with what we do and what we need from you at each stage.',
   interest: 'How we work',
   screens: true,
-  body: `${pageHead({ bg: 'implementation-engineer', crumbItems: [['our-approach.html', 'How we work']], h1: 'How a project runs, from the first call to handover', lead: 'The same five stages for every framework. Here is what happens in each one, what we need from you, and what you will have at the end.', actions: `<a class="btn btn-amber" href="contact.html">Start with a conversation</a><a class="btn btn-line" href="pricing.html">How we price</a>` })}
+  body: `${pageHead({ bg: 'implementation-engineer', crumbItems: [['our-approach.html', 'How we work']], h1: 'How a project runs, from the first call to handover', lead: 'The same five stages for every framework. Here is what happens in each one, what we need from you, and what you will have at the end.', actions: `<a class="btn btn-light" href="contact.html">Start with a conversation</a><a class="btn btn-line" href="pricing.html">How we price</a>` })}
 <section class="section bg-ivory"><div class="wrap">${stageRows()}</div></section>
 <section class="section bg-white"><div class="wrap cols-even">
-<div data-reveal><p class="kicker">Principles</p><h2>Things we hold to</h2>
+<div><h2>Things we hold to</h2>
 <ul class="tick-list" style="margin-top:26px">
 <li><strong>We start from what you already have.</strong><span>Existing policies, tools and habits are kept where they work. You should not pay twice for the same thing.</span></li>
 <li><strong>Every action has one owner.</strong><span>Each action has a name and a date next to it.</span></li>
 <li><strong>Documents describe how you really work.</strong><span>If a procedure does not match practice, an auditor will notice, and so will your staff.</span></li>
 <li><strong>You can run it without us afterwards.</strong><span>The handover covers what is done, what is open and who looks after it next.</span></li>
 </ul></div>
-<div class="rounded-photo" data-reveal><img src="${photo('team-table')}" alt="" loading="lazy"></div>
+<div class="rounded-photo"><img src="${photo('team-table')}" alt="" loading="lazy"></div>
 </div></section>
-<section class="section bg-stone"><div class="wrap" data-reveal>${screenFigure({ src: 'assets/app-implementation.jpg', title: 'Implementation workspace', caption: 'The five stages as they appear in the CIASecured workspace, with deliverables waiting to be started. Sample data.' })}</div></section>`,
+<section class="section bg-stone"><div class="wrap">${screenFigure({ src: 'assets/app-implementation.jpg', title: 'Implementation workspace', caption: 'The five stages as they appear in the CIASecured workspace, with deliverables waiting to be started. Sample data.' })}</div></section>`,
 });
 
 /* ---------------- About ---------------- */
@@ -462,25 +456,25 @@ page({
   interest: 'About CIASecured',
   body: `${pageHead({ bg: 'team-table', crumbItems: [['about.html', 'About']], h1: 'About CIASecured', lead: 'We are a UK-based consultancy. We help organisations meet security, privacy and assurance requirements, and we work with clients in the UK and internationally.' })}
 <section class="section bg-ivory"><div class="wrap cols-even">
-<div data-reveal><p class="kicker">Why we work this way</p><h2>Compliance should describe how your business really runs</h2>
+<div><h2>Compliance should describe how your business really runs</h2>
 <div class="copy" style="margin-top:22px">
 <p>Plenty of organisations end up with a folder of policies nobody follows and a certificate that is hard to keep. We think the people who will look after the work should help build it.</p>
 <p>So we work with your team rather than around it. We start from what you already have, agree who owns each piece of work and hand over records you can keep using after we have gone.</p>
 <p>We also built our own delivery workspace. Clients see the same assessment, actions and documents that we do, so a status update never comes as a surprise.</p>
 </div></div>
-<div class="rounded-photo" data-reveal><img src="${photo('compliance-meeting')}" alt="" loading="lazy"></div>
+<div class="rounded-photo"><img src="${photo('compliance-meeting')}" alt="" loading="lazy"></div>
 </div></section>
 <section class="section dark photo-bg soft"><div class="bg"><img src="${photo('datacentre-aisle')}" alt="" loading="lazy"></div><div class="wrap">
-<div class="head" data-reveal><p class="kicker">Clear boundaries</p><h2>What we do not do</h2></div>
+<div class="head"><h2>What we do not do</h2></div>
 <div class="pricing-grid">
-<article class="stage-card" data-reveal><h3>We do not certify or attest</h3><p style="margin-top:10px">Independent bodies do that. Keeping the roles separate is what gives your certificate or report its value.</p></article>
-<article class="stage-card" data-reveal><h3>We do not give legal advice</h3><p style="margin-top:10px">Where a question needs a lawyer, we will tell you, and work alongside your legal adviser if you have one.</p></article>
-<article class="stage-card" data-reveal><h3>We do not sell fixed packages</h3><p style="margin-top:10px">Every proposal is scoped to your situation. <a class="link" href="pricing.html">How we price</a></p></article>
+<article class="stage-card"><h3>We do not certify or attest</h3><p style="margin-top:10px">Independent bodies do that. Keeping the roles separate is what gives your certificate or report its value.</p></article>
+<article class="stage-card"><h3>We do not give legal advice</h3><p style="margin-top:10px">Where a question needs a lawyer, we will tell you, and work alongside your legal adviser if you have one.</p></article>
+<article class="stage-card"><h3>We do not sell fixed packages</h3><p style="margin-top:10px">Every proposal is scoped to your situation. <a class="link" href="pricing.html">How we price</a></p></article>
 </div>
 </div></section>
 <section class="section bg-white"><div class="wrap cols-even">
-<div class="rounded-photo" data-reveal><img src="${photo('agreement')}" alt="" loading="lazy"></div>
-<div data-reveal><p class="kicker">Partnerships</p><h2>Working with other firms</h2><p class="muted" style="margin:16px 0 26px">We partner with managed service providers, technology vendors and independent assessors where our work complements theirs.</p><a class="btn" href="partnerships.html">About partnerships</a></div>
+<div class="rounded-photo"><img src="${photo('agreement')}" alt="" loading="lazy"></div>
+<div><h2>Working with other firms</h2><p class="muted" style="margin:16px 0 26px">We partner with managed service providers, technology vendors and independent assessors where our work complements theirs.</p><a class="btn" href="partnerships.html">About partnerships</a></div>
 </div></section>`,
 });
 
@@ -495,20 +489,20 @@ page({
   title: 'Pricing | CIASecured',
   description: 'How CIASecured prices security and compliance work: a written proposal with a fixed scope, deliverables and fee after a first conversation.',
   closingBand: false,
-  body: `${pageHead({ bg: 'team-review', crumbItems: [['pricing.html', 'Pricing']], h1: 'Pricing', lead: 'We do not publish package prices, because two projects for the same framework rarely need the same work. After a first conversation we send a written proposal with a fixed scope, deliverables and fee.', actions: `<a class="btn btn-amber" href="#enquiry">Ask for a proposal</a>`, aside: asideBox('What affects the fee', ['How many services, sites and systems are in scope', 'What is already in place', 'How much your own team does', 'Whether you want support afterwards']) })}
+  body: `${pageHead({ bg: 'team-review', crumbItems: [['pricing.html', 'Pricing']], h1: 'Pricing', lead: 'We do not publish package prices, because two projects for the same framework rarely need the same work. After a first conversation we send a written proposal with a fixed scope, deliverables and fee.', actions: `<a class="btn btn-light" href="#enquiry">Ask for a proposal</a>`, aside: asideBox('What affects the fee', ['How many services, sites and systems are in scope', 'What is already in place', 'How much your own team does', 'Whether you want support afterwards']) })}
 <section class="section bg-ivory"><div class="wrap">
-<div class="head split" data-reveal><div><p class="kicker">Engagements</p><h2>Three ways to work with us</h2></div><p>Most clients start with an assessment. The fee for each is quoted after we understand your scope.</p></div>
-<div class="pricing-grid">${OFFERS.map((o) => `<article class="offer${o.featured ? ' featured' : ''}" data-reveal>
+<div class="head split"><div><h2>Three ways to work with us</h2></div><p>Most clients start with an assessment. The fee for each is quoted after we understand your scope.</p></div>
+<div class="pricing-grid">${OFFERS.map((o) => `<article class="offer${o.featured ? ' featured' : ''}">
 <div><h3>${o.name}</h3><p class="muted">${o.line}</p></div>
 <ul class="check-list">${o.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
-<button class="btn${o.featured ? ' btn-amber' : ' btn-line'}" type="button" data-plan="${esc(o.plan)}">Ask about ${o.name.toLowerCase()}</button>
+<button class="btn${o.featured ? ' btn-light' : ' btn-line'}" type="button" data-plan="${esc(o.plan)}">Ask about ${o.name.toLowerCase()}</button>
 </article>`).join('')}</div>
 </div></section>
 <section class="section bg-stone"><div class="wrap form-layout">
-<div class="stack" data-reveal><p class="kicker">Proposal</p><h2>Ask for a proposal</h2><p class="muted">Tell us a little about your organisation and what you need. We will come back to arrange a conversation, then send a written proposal.</p>${directContacts}</div>
+<div class="stack"><h2>Ask for a proposal</h2><p class="muted">Tell us a little about your organisation and what you need. We will come back to arrange a conversation, then send a written proposal.</p>${directContacts}</div>
 ${enquiryForm({ kind: 'pricing', heading: 'Your details', intro: 'The form prepares a message for you to send by email or WhatsApp. Nothing is stored on this website.' })}
 </div></section>
-<section class="section bg-ivory"><div class="wrap faq-grid"><div data-reveal><p class="kicker">Fees</p><h2>Questions about fees</h2></div><div data-reveal>${faqBlock(PRICING_FAQ)}</div></div></section>`,
+<section class="section bg-ivory"><div class="wrap faq-grid"><div><h2>Questions about fees</h2></div><div>${faqBlock(PRICING_FAQ)}</div></div></section>`,
 });
 
 /* ---------------- Contact ---------------- */
@@ -541,12 +535,12 @@ page({
   closingBand: false,
   body: `${pageHead({ bg: 'agreement', crumbItems: [['about.html', 'About'], ['partnerships.html', 'Partnerships']], h1: 'Working with other firms', lead: 'We partner with firms whose work complements ours. If that sounds like you, tell us how you work and what your clients need.' })}
 <section class="section bg-ivory"><div class="wrap">
-<div class="card-grid three">${PARTNERS.map(([h, p, v, img]) => `<article class="photo-card" data-reveal><div class="img"><img src="${photo(img)}" alt="" loading="lazy"></div><div class="body"><h3>${h}</h3><p>${p}</p><button class="btn btn-line" type="button" data-partner="${v}" style="align-self:flex-start;margin-top:auto">Start a conversation</button></div></article>`).join('')}</div>
+<div class="card-grid three">${PARTNERS.map(([h, p, v, img]) => `<article class="photo-card"><div class="img"><img src="${photo(img)}" alt="" loading="lazy"></div><div class="body"><h3>${h}</h3><p>${p}</p><button class="btn btn-line" type="button" data-partner="${v}" style="align-self:flex-start;margin-top:auto">Start a conversation</button></div></article>`).join('')}</div>
 <p class="note">Any assurance work stays subject to the relevant independence rules and the roles we agree.</p>
 </div></section>
 <section class="section bg-white"><div class="wrap cols-2">
-<div data-reveal><p class="kicker">Process</p><h2>How a partnership works</h2></div>
-<ol class="steps" data-reveal>
+<div><h2>How a partnership works</h2></div>
+<ol class="steps">
 <li><h3>Talk it through</h3><p>Your expertise, your clients' needs and where we would fit.</p></li>
 <li><h3>Agree the roles</h3><p>Scope, communication, commercial terms and any independence boundaries, in writing.</p></li>
 <li><h3>Deliver</h3><p>Ownership and client communication stay clear throughout each engagement.</p></li>
@@ -554,7 +548,7 @@ page({
 </ol>
 </div></section>
 <section class="section bg-stone"><div class="wrap form-layout">
-<div class="stack" data-reveal><p class="kicker">Get in touch</p><h2>Tell us about your firm</h2><p class="muted">A short description is enough. We will reply to arrange a conversation.</p>${directContacts}</div>
+<div class="stack"><h2>Tell us about your firm</h2><p class="muted">A short description is enough. We will reply to arrange a conversation.</p>${directContacts}</div>
 ${enquiryForm({ kind: 'partnership', heading: 'Partnership enquiry', intro: 'The form prepares a message for you to send by email or WhatsApp. Nothing is stored on this website.', partnership: true })}
 </div></section>`,
 });
@@ -577,8 +571,8 @@ function directory({ file, title, h1, lead, crumb, canonical }) {
 <p class="empty-state" id="framework-empty" hidden>No framework matches that. Try another name, or choose All areas.</p>
 </div></section>
 <section class="section bg-white"><div class="wrap cols-2">
-<div data-reveal><p class="kicker">Coverage</p><h2>What the coverage labels mean</h2></div>
-<div data-reveal><ul class="tick-list">${Object.values(COVERAGE).map((c) => `<li><strong>${c.tag}</strong><span>${esc(c.text)}</span></li>`).join('')}</ul>
+<div><h2>What the coverage labels mean</h2></div>
+<div><ul class="tick-list">${Object.values(COVERAGE).map((c) => `<li><strong>${c.tag}</strong><span>${esc(c.text)}</span></li>`).join('')}</ul>
 <p class="note">Being in our library does not mean full assessment coverage, accreditation or a certification guarantee. ISO/IEC 27090 is planned and not yet available.</p></div>
 </div></section>`,
   });
@@ -602,24 +596,24 @@ for (const f of FW) {
     interest: f.label,
     body: `${pageHead({ bg: GROUP_PHOTO[f.group], crumbItems: [['solutions.html', 'Frameworks'], [f.href, f.label]], h1: f.label, lead: nameLine,
       extra: `<p class="ref-line"><span class="ref">Edition in our library: ${esc(f.edition)}</span> ${tag}</p>`,
-      actions: `<a class="btn btn-amber" href="${interestHref(f.label)}">Talk to us about ${esc(f.label)}</a><a class="btn btn-line" href="solutions.html">All frameworks</a>`,
+      actions: `<a class="btn btn-light" href="${interestHref(f.label)}">Talk to us about ${esc(f.label)}</a><a class="btn btn-line" href="solutions.html">All frameworks</a>`,
       aside: asideBox('Questions we will ask first', f.questions) })}
 <section class="section bg-ivory"><div class="wrap cols-2">
-<div data-reveal><p class="kicker">${esc(f.group)}</p><h2>What it involves</h2></div>
-<div class="copy measure" data-reveal><p class="lead" style="font-size:1.1875rem">${esc(copy.about)}</p><p class="callout" style="margin-top:22px"><strong>Who usually needs it.</strong> ${esc(copy.who)}</p></div>
+<div><h2>What it involves</h2></div>
+<div class="copy measure"><p class="lead" style="font-size:1.1875rem">${esc(copy.about)}</p><p class="callout" style="margin-top:22px"><strong>Who usually needs it.</strong> ${esc(copy.who)}</p></div>
 </div></section>
 <section class="section bg-white"><div class="wrap cols-2">
-<div data-reveal><p class="kicker">Approach</p><h2>How we would approach it</h2><p class="muted" style="margin-top:14px">The same five stages as every project, applied to ${esc(f.label)}.</p></div>
-<ol class="steps" data-reveal>${STAGES.map((s) => `<li><h3>${s.name}</h3><p>${esc(s.leave)}</p></li>`).join('')}</ol>
+<div><h2>How we would approach it</h2><p class="muted" style="margin-top:14px">The same five stages as every project, applied to ${esc(f.label)}.</p></div>
+<ol class="steps">${STAGES.map((s) => `<li><h3>${s.name}</h3><p>${esc(s.leave)}</p></li>`).join('')}</ol>
 </div></section>
 <section class="section bg-stone"><div class="wrap cols-2">
-<div data-reveal><p class="kicker">Our workspace</p><h2>What our workspace covers</h2></div>
-<div class="stack" data-reveal><div class="panel"><p>${tag}</p><p style="margin-top:12px">${esc(cov.text)}</p></div>
+<div><h2>What our workspace covers</h2></div>
+<div class="stack"><div class="panel"><p>${tag}</p><p style="margin-top:12px">${esc(cov.text)}</p></div>
 <p class="callout">Framework names describe the area we can support. They do not imply accreditation, legal advice or a certification guarantee. The authoritative criteria and any independent assessment are confirmed for each project.</p></div>
 </div></section>
 <section class="section bg-ivory"><div class="wrap">
-<div class="head" data-reveal><p class="kicker">Related</p><h2>Related frameworks</h2></div>
-<ul class="fw-table" data-reveal>${related.map((r) => `<li><a href="${r.href}"><h3>${esc(r.label)}</h3><span class="full">${esc(r.name !== r.label ? r.name : r.edition)}</span><span class="meta"><span class="small muted">${r.group}</span><span><span class="tag${r.coverage === 'checkpoint' ? '' : ' tag-strong'}">${COVERAGE[r.coverage].tag}</span></span></span></a></li>`).join('')}</ul>
+<div class="head"><h2>Related frameworks</h2></div>
+<ul class="fw-table">${related.map((r) => `<li><a href="${r.href}"><h3>${esc(r.label)}</h3><span class="full">${esc(r.name !== r.label ? r.name : r.edition)}</span><span class="meta"><span class="small muted">${r.group}</span><span><span class="tag${r.coverage === 'checkpoint' ? '' : ' tag-strong'}">${COVERAGE[r.coverage].tag}</span></span></span></a></li>`).join('')}</ul>
 </div></section>`,
   });
 }
@@ -633,7 +627,7 @@ page({
   closingBand: false,
   body: `${pageHead({ bg: 'terminal-screens', crumbItems: [['website-information.html', 'Website information']], h1: 'How this website handles enquiries', lead: 'What happens to the details you type here, and how to contact us about them.' })}
 <section class="section bg-ivory"><div class="wrap cols-2">
-<div><p class="kicker">In short</p><h2>Your details stay with you until you send them</h2></div>
+<div><h2>Your details stay with you until you send them</h2></div>
 <ul class="tick-list">
 <li><strong>Your enquiry stays in your browser until you send it.</strong><span>The form prepares a summary on your device. This website does not send it to a CIASecured server or store it in a database.</span></li>
 <li><strong>You choose how to send it.</strong><span>Email opens a draft in your email app. WhatsApp opens a draft to our public number. Those services handle the message under their own terms. Nothing is sent automatically.</span></li>
@@ -656,7 +650,7 @@ page({
 <p class="ref">Error 404</p>
 <h1 style="margin-top:12px">We could not find that page</h1>
 <p class="lead" style="margin-top:20px">The link may have changed. Try a search, or carry on from one of these.</p>
-<div class="actions"><button class="btn btn-amber" type="button" data-site-search hidden>Search the site</button><a class="link" href="index.html">Home</a><a class="link" href="services.html">Services</a><a class="link" href="solutions.html">Frameworks</a><a class="link" href="contact.html">Contact</a></div>
+<div class="actions"><button class="btn btn-light" type="button" data-site-search hidden>Search the site</button><a class="link" href="index.html">Home</a><a class="link" href="services.html">Services</a><a class="link" href="solutions.html">Frameworks</a><a class="link" href="contact.html">Contact</a></div>
 </div></section>`,
 });
 

@@ -48,3 +48,19 @@ background colour, no tech pictures") and asked for no navy. Changes:
   based), hover lift on cards, gentle reveal as sections scroll in. Motion is
   off for visitors who ask for reduced motion, and nothing is ever hidden if
   the script fails (only sections below the screen are held back).
+
+## Revision of 25 November 2026 (later): less "AI", calmer colour
+
+The owner felt the forest-and-amber version looked AI-made again and asked
+for a different front-page colour, visible tech background photos and less
+flashy buttons. Changes:
+
+- Graphite (#15191c) replaces green for the header, hero overlay, dark bands
+  and footer. A matte green (#2f5b4f) is used only for buttons on light
+  backgrounds, icons and small details; a soft sage (#9cc2b1) for details on
+  dark backgrounds. Buttons on dark areas are plain white. No yellow/amber.
+- Photos keep their natural colour: neutral dark shading only behind the
+  text (evenly on phones). The homepage slideshow uses technology photos only
+  (server racks, an engineer in a data centre, blue-lit hardware).
+- Removed the template tells: small labels above headings, the big-number
+  strip and the fade-in-on-scroll animation. Headings reworded plainly.

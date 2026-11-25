@@ -281,20 +281,6 @@
     start();
   }
 
-  /* ---------- Reveal sections as they scroll into view ---------- */
-  const reveal = $$("[data-reveal]");
-  if (reveal.length && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      e.target.classList.remove("pending");
-      io.unobserve(e.target);
-    }), { rootMargin: "0px 0px -8% 0px" });
-    reveal.forEach((el) => {
-      // Only hide what is still below the screen, so nothing visible ever flickers.
-      if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("pending"); io.observe(el); }
-    });
-  }
-
   /* ---------- Site search ---------- */
   const searchDialog = $("#site-search-dialog");
   if (searchDialog) {
