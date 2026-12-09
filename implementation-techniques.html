@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f2230">
+<meta name="robots" content="index,follow">
+<title>Implementation techniques for ISO/IEC 27001, 42001 and 27701 | CIASecured</title>
+<meta name="description" content="Practical ways to implement ISO/IEC 27001, 42001 and 27701 so the system works day to day and stands up at audit.">
+<link rel="canonical" href="https://ciasecuredgrc.com/implementation-techniques.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CIASecured">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Implementation techniques for ISO/IEC 27001, 42001 and 27701 | CIASecured">
+<meta property="og:description" content="Practical ways to implement ISO/IEC 27001, 42001 and 27701 so the system works day to day and stands up at audit.">
+<meta property="og:url" content="https://ciasecuredgrc.com/implementation-techniques.html">
+<meta property="og:image" content="https://ciasecuredgrc.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CIASecured: security and privacy compliance consultancy">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap nav-shell">
+<a class="brand" href="index.html" aria-label="CIASecured, home"><img class="logo" src="assets/logo.png" alt="CIASecured" width="151" height="44"></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+<nav class="main-nav" id="main-nav" aria-label="Main">
+<div class="nav-links">
+<div class="nav-item"><button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-resources" data-current="true">Resources</button>
+<div class="dropdown dropdown-resources" id="menu-resources" hidden><a href="iso-27001-guide.html"><strong>ISO/IEC 27001 guide</strong><small>Information security management, explained clause by clause, with the steps to implement it and get certified.</small></a><a href="iso-42001-guide.html"><strong>ISO/IEC 42001 guide</strong><small>The management system standard for artificial intelligence: what it asks for, how to implement it and how certification works.</small></a><a href="iso-27701-guide.html"><strong>ISO/IEC 27701 guide</strong><small>Privacy information management: how to show you handle personal data properly, implement it step by step, and get certified.</small></a><a href="implementation-techniques.html"><strong>Implementation techniques</strong><small>Practical ways to implement ISO/IEC 27001, 42001 and 27701 so the system works day to day and stands up at audit.</small></a><a href="certification-process.html"><strong>The certification process</strong><small>What happens from choosing a certification body to Stage 1, Stage 2, the certificate, surveillance and recertification.</small></a>
+<div class="dropdown-foot"><span>Free, plain-English guides.</span><a class="link" href="resources.html">All resources</a></div></div></div>
+<div class="nav-item"><button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-services">Services</button>
+<div class="dropdown dropdown-services" id="menu-services" hidden><a href="audit-compliance.html"><img src="assets/photos/thumbs/analyst-monitors.jpg" alt="" width="56" height="56"><span><strong>Audit &amp; compliance</strong><small>From a gap assessment to evidence an auditor can follow.</small></span></a><a href="third-party-risk-management.html"><img src="assets/photos/thumbs/agreement.jpg" alt="" width="56" height="56"><span><strong>Third-party risk management</strong><small>Know which suppliers matter and what to check with each.</small></span></a><a href="governance-risk.html"><img src="assets/photos/thumbs/team-review.jpg" alt="" width="56" height="56"><span><strong>Governance &amp; risk</strong><small>Scope, a way to measure risk, and who decides what.</small></span></a><a href="security-implementation.html"><img src="assets/photos/thumbs/datacentre-engineer.jpg" alt="" width="56" height="56"><span><strong>Security implementation</strong><small>Controls and procedures your team can keep running.</small></span></a><a href="privacy-programmes.html"><img src="assets/photos/thumbs/laptop-collaboration.jpg" alt="" width="56" height="56"><span><strong>Privacy programmes</strong><small>GDPR, UK GDPR and other privacy laws, put into practice.</small></span></a><a href="assurance-preparation.html"><img src="assets/photos/thumbs/compliance-meeting.jpg" alt="" width="56" height="56"><span><strong>Assurance preparation</strong><small>Evidence organised before the auditor arrives.</small></span></a>
+<div class="dropdown-foot"><a class="link" href="services.html">All services</a><a class="link" href="our-approach.html">How a project runs</a></div></div></div>
+<div class="nav-item"><button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-frameworks">Frameworks</button>
+<div class="dropdown dropdown-frameworks" id="menu-frameworks" hidden><div class="fw-cols"><div><h3>Security</h3><a href="framework-iso27001-2022.html">ISO/IEC 27001</a><a href="framework-checkpoint-cis-v8.html">CIS Controls</a><a href="framework-checkpoint-pcidss.html">PCI DSS</a><a href="framework-checkpoint-sama-csf.html">SAMA CSF</a><a href="framework-checkpoint-soc2.html">SOC 2</a><a href="framework-checkpoint-sox.html">SOX ITGC</a><a href="framework-nist-csf-2.html">NIST CSF</a><a href="framework-nist-ssdf-1.1.html">NIST SSDF</a><a href="framework-nist800171-r3.html">NIST SP 800-171</a><a href="framework-nist80053-r5.html">NIST SP 800-53</a><a href="framework-owasp-asvs-5.html">OWASP ASVS</a></div><div><h3>Privacy</h3><a href="framework-checkpoint-ccpa.html">CCPA</a><a href="framework-checkpoint-dpdpa.html">India DPDPA</a><a href="framework-checkpoint-gdpr.html">GDPR</a><a href="framework-checkpoint-hipaa.html">HIPAA</a><a href="framework-checkpoint-ndpr.html">NDPR</a><a href="framework-checkpoint-popia.html">POPIA</a><a href="framework-checkpoint-uae-pdpl.html">UAE PDPL</a><a href="framework-checkpoint-uk-gdpr.html">UK GDPR</a><a href="framework-iso27701-2025.html">ISO/IEC 27701</a></div><div><h3>Management systems</h3><a href="framework-iso22301-2019.html">ISO 22301</a><a href="framework-iso42001-2023.html">ISO/IEC 42001</a><a href="framework-iso9001-2026.html">ISO 9001</a></div></div>
+<div class="dropdown-foot"><span>Coverage differs by framework. Each page explains it.</span><a class="link" href="solutions.html">Search all 23</a></div></div></div>
+<a href="our-approach.html">How we work</a>
+<a href="pricing.html">Pricing</a>
+<a href="about.html">About</a>
+</div>
+<div class="nav-tools">
+<button class="quiet" type="button" data-site-search hidden aria-label="Search this site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="search-label">Search</span></button>
+<a class="btn btn-line btn-small" href="contact.html#interest=A%20call%20to%20talk%20it%20through">Book a call</a>
+<a class="btn btn-small" href="contact.html#interest=A%20proposal">Get a proposal</a>
+</div>
+</nav>
+</div>
+</header>
+<main id="main">
+<section class="page-head">
+<div class="wrap">
+<ol class="crumbs"><li><a href="index.html">Home</a></li><li><a href="resources.html">Resources</a></li><li><span aria-current="page">Implementation techniques</span></li></ol>
+<div class="page-head-grid">
+<div><h1>Implementation techniques that make certification easier</h1><p class="lead">What we have found works when implementing ISO/IEC 27001, ISO/IEC 42001 and ISO/IEC 27701, and the pitfalls that slow projects down.</p></div>
+
+</div>
+</div>
+</section>
+<section class="section bg-white"><div class="wrap cols-2">
+<div><h2>Techniques that work</h2><p class="muted" style="margin-top:14px">They apply to all three standards, because they share the same management system clauses.</p></div>
+<ol class="steps"><li><h3>Start with a gap assessment</h3><p>Compare what you already do with each requirement before planning anything. It stops you paying twice for controls that exist and gives a realistic plan.</p></li><li><h3>Use one integrated management system</h3><p>All three standards share clauses 4 to 10. Run one document control process, one internal audit programme and one management review, and keep the standard-specific parts (Annex A controls, AI impact assessments, records of processing) on top.</p></li><li><h3>Make the Statement of Applicability the backbone</h3><p>Link every applicable control to the risk it treats, the policy that describes it, the owner who runs it and the evidence that shows it works. Auditors follow this chain.</p></li><li><h3>Write short policies and specific procedures</h3><p>A policy states what and why in a page or two. Procedures say how, for the tools and people you actually have. Templates that describe someone else's organisation fail at audit.</p></li><li><h3>Design the evidence up front</h3><p>For each control decide what record proves it operates, where it lives and how often it is produced, such as access review tickets, backup test logs or training completions.</p></li><li><h3>Give every control an owner and a calendar</h3><p>Recurring tasks such as access reviews, supplier reviews and restore tests go into a shared calendar with named owners, so evidence builds up without a scramble.</p></li><li><h3>Use the tools you already have</h3><p>Your identity provider, ticketing system, device management and cloud consoles already produce most of the evidence. Configure them and export from them rather than adding new systems.</p></li><li><h3>Train in context</h3><p>Short sessions tied to people's real tasks work better than generic annual training, and the records are easier to show.</p></li><li><h3>Audit early enough to fix findings</h3><p>Run the internal audit with enough time before Stage 2 to correct what it finds, and make sure the auditor is not auditing their own work.</p></li></ol>
+</div></section>
+<section class="section bg-mist"><div class="wrap cols-2">
+<div><h2>Pitfalls that slow projects down</h2></div>
+<div class="panel"><ul class="check-list"><li>A scope so large that nothing gets finished.</li><li>Copying template policies that do not match how the organisation works.</li><li>A Statement of Applicability that says controls are implemented when there is no evidence.</li><li>No records showing the system has operated for a period before the audit.</li><li>Internal audit done by the person who built the system.</li><li>Management review treated as a formality, with no decisions recorded.</li></ul></div>
+</div></section>
+<section class="section bg-white"><div class="wrap">
+<div class="head"><h2>More resources</h2></div>
+<div class="res-grid"><a class="res-card" href="iso-27001-guide.html"><div class="img"><img src="assets/photos/slide-review.jpg" alt="" loading="lazy" width="1920" height="1280"></div><div class="body"><h3>ISO/IEC 27001 guide</h3><p>Information security management, explained clause by clause, with the steps to implement it and get certified.</p><span class="more">Read the guide</span></div></a><a class="res-card" href="iso-42001-guide.html"><div class="img"><img src="assets/photos/slide-analyst.jpg" alt="" loading="lazy" width="1920" height="1280"></div><div class="body"><h3>ISO/IEC 42001 guide</h3><p>The management system standard for artificial intelligence: what it asks for, how to implement it and how certification works.</p><span class="more">Read the guide</span></div></a><a class="res-card" href="iso-27701-guide.html"><div class="img"><img src="assets/photos/slide-datacentre.jpg" alt="" loading="lazy" width="1920" height="1280"></div><div class="body"><h3>ISO/IEC 27701 guide</h3><p>Privacy information management: how to show you handle personal data properly, implement it step by step, and get certified.</p><span class="more">Read the guide</span></div></a><a class="res-card" href="certification-process.html"><div class="img"><img src="assets/photos/agreement.jpg" alt="" loading="lazy" width="1920" height="1280"></div><div class="body"><h3>The certification process</h3><p>What happens from choosing a certification body to Stage 1, Stage 2, the certificate, surveillance and recertification.</p><span class="more">Read the guide</span></div></a></div>
+</div></section>
+</main>
+<section class="closing" aria-labelledby="closing-title">
+<div class="wrap closing-grid">
+<div>
+<h2 id="closing-title">Tell us where you are, and where you need to get to.</h2>
+<p>A few lines is enough to start. Your enquiry comes straight to our inbox and we reply by email.</p>
+<div class="actions"><a class="btn btn-light" href="contact.html#interest=Implementation%20support">Start a conversation</a><a class="btn btn-line" href="mailto:client_support@ciasecuredgrc.com">Email us</a></div>
+</div>
+<div class="contact-card">
+<ul class="contact-lines">
+<li><span>Email</span><a href="mailto:client_support@ciasecuredgrc.com">client_support@ciasecuredgrc.com</a></li>
+</ul>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-grid">
+<div class="footer-about">
+<a class="brand" href="index.html" aria-label="CIASecured, home"><img class="logo" src="assets/logo-white.png" alt="CIASecured" width="151" height="44"></a>
+<p>A UK consultancy for security and privacy compliance, working with organisations in the UK and internationally.</p>
+<p class="footer-contact"><a href="mailto:client_support@ciasecuredgrc.com">client_support@ciasecuredgrc.com</a></p>
+</div>
+<div><h2>Resources</h2><ul><li><a href="iso-27001-guide.html">ISO/IEC 27001 guide</a></li><li><a href="iso-42001-guide.html">ISO/IEC 42001 guide</a></li><li><a href="iso-27701-guide.html">ISO/IEC 27701 guide</a></li><li><a href="implementation-techniques.html">Implementation techniques</a></li><li><a href="certification-process.html">Certification process</a></li></ul></div>
+<div><h2>Services</h2><ul><li><a href="audit-compliance.html">Audit &amp; compliance</a></li><li><a href="third-party-risk-management.html">Third-party risk management</a></li><li><a href="governance-risk.html">Governance &amp; risk</a></li><li><a href="security-implementation.html">Security implementation</a></li><li><a href="privacy-programmes.html">Privacy programmes</a></li><li><a href="assurance-preparation.html">Assurance preparation</a></li></ul></div>
+<div><h2>Frameworks</h2><ul><li><a href="framework-iso27001-2022.html">ISO/IEC 27001</a></li><li><a href="framework-checkpoint-soc2.html">SOC 2</a></li><li><a href="framework-checkpoint-gdpr.html">GDPR</a></li><li><a href="framework-checkpoint-uk-gdpr.html">UK GDPR</a></li><li><a href="framework-nist-csf-2.html">NIST CSF</a></li><li><a href="solutions.html">All 23 frameworks</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="our-approach.html">How we work</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About</a></li><li><a href="partnerships.html">Partnerships</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+</div>
+<div class="footer-base">
+<span>&copy; 2026 CIASecured</span>
+<span>Photographs are illustrative stock images.</span>
+<a href="website-information.html">How this website handles enquiries</a>
+</div>
+</div>
+</footer>
+<dialog id="site-search-dialog" aria-labelledby="site-search-title">
+<div class="dialog-bar"><h2 id="site-search-title">Search this site</h2><button class="dialog-close" type="button">Close</button></div>
+<div class="search-body"><label for="site-query">Services, frameworks and pages</label><input id="site-query" type="search" placeholder="For example: ISO 27001, suppliers, GDPR" autocomplete="off">
+<p class="search-count" aria-live="polite"></p><ul class="site-search-results"></ul>
+<p class="search-fallback" hidden>You can also browse <a href="services.html">our services</a> or <a href="solutions.html">all frameworks</a>.</p></div>
+</dialog>
+</body>
+</html>

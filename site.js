@@ -4,8 +4,6 @@
 (() => {
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
-  const CONTACT_EMAIL = "famojuroadeyemi@gmail.com";
-  const WHATSAPP = "447900046798";
   const smooth = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
 
   /* ---------- Navigation ---------- */
@@ -177,77 +175,76 @@
     $(".clear-frameworks")?.addEventListener("click", () => { fwSearch.value = ""; group = "All"; press(); apply(); fwSearch.focus(); });
   }
 
-  /* ---------- Enquiry forms: prepare a draft the visitor sends themselves ---------- */
+  /* ---------- Enquiry forms: submit directly and confirm on success ---------- */
   const form = $(".business-form");
   if (form) {
     const panel = form.closest(".form-panel");
-    const review = $(".enquiry-review", panel);
+    const success = $(".enquiry-success", panel);
+    const status = $(".form-status", form);
     const note = $(".selected-interest", form);
-    const labels = { first: "First name", last: "Last name", email: "Email", company: "Company name", partnership: "Partnership area", interest: "Engagement interest", info: "About your company" };
-    const subject = form.dataset.kind === "partnership" ? "CIASecured partnership enquiry"
-      : form.dataset.kind === "pricing" ? "CIASecured proposal request" : "CIASecured project enquiry";
-    let draft = "";
     const setInterest = (value) => {
       const input = form.elements.namedItem("interest");
       if (input) input.value = value;
       if (note) { note.textContent = "You're asking about: " + value; note.hidden = !value; }
     };
-    $$("input,textarea,select", form).forEach((el) => el.addEventListener("input", () => el.setCustomValidity("")));
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      for (const name of ["first", "last", "email", "company"]) {
-        const input = form.elements.namedItem(name);
-        if (!input) continue;
-        if (!input.value.trim()) {
-          input.setCustomValidity("Please enter your " + labels[name].toLowerCase() + ".");
-          input.reportValidity();
-          return;
-        }
-        if (!input.checkValidity()) { input.reportValidity(); return; }
-      }
+      if (!form.reportValidity()) return;
       const data = new FormData(form);
-      const nodes = [];
-      const lines = [];
-      Object.entries(labels).forEach(([name, label]) => {
-        const value = String(data.get(name) || "").trim();
-        if (!value) return;
-        const dt = document.createElement("dt");
-        const dd = document.createElement("dd");
-        dt.textContent = label;
-        dd.textContent = value;
-        nodes.push(dt, dd);
-        lines.push(label + ": " + value);
-      });
-      draft = lines.join("\n\n");
-      $("dl", review).replaceChildren(...nodes);
-      $(".email-draft", review).href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\r\n\r\n"));
-      $(".whatsapp-draft", review).href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(subject + "\n\n" + draft);
-      $(".copy-status", review).textContent = "";
-      form.hidden = true;
-      review.hidden = false;
-      review.focus();
+      const button = $('button[type="submit"]', form);
+      const originalLabel = button.textContent;
+      if (status) { status.hidden = true; status.textContent = ""; }
+      button.disabled = true;
+      button.textContent = "Sending…";
+      try {
+        const response = await fetch("/api/enquiry", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...Object.fromEntries(data.entries()), kind: form.dataset.kind }),
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || result.ok !== true) {
+          const failure = new Error(result.error || "We couldn't send your enquiry. Please try again.");
+          failure.name = "EnquiryError";
+          throw failure;
+        }
+        const sentTo = $(".success-email", success);
+        if (sentTo) sentTo.textContent = String(data.get("email") || "").trim() || "the email address you gave";
+        const receipt = $(".success-receipt", success);
+        if (receipt) receipt.hidden = result.confirmationSent !== true;
+        form.reset();
+        setInterest("");
+        form.hidden = true;
+        success.hidden = false;
+        success.focus();
+      } catch (error) {
+        if (status) {
+          status.textContent = error instanceof Error && error.name === "EnquiryError"
+            ? error.message
+            : "We couldn't send your enquiry just now. Please try again or email us directly.";
+          status.hidden = false;
+        }
+      } finally {
+        button.disabled = false;
+        button.textContent = originalLabel;
+      }
     });
-    $(".edit-enquiry", review)?.addEventListener("click", () => {
-      review.hidden = true;
+    $(".edit-enquiry", success)?.addEventListener("click", () => {
+      success.hidden = true;
       form.hidden = false;
       form.elements.namedItem("first")?.focus();
     });
-    $(".copy-enquiry", review)?.addEventListener("click", async () => {
-      const out = $(".copy-status", review);
-      try {
-        if (!navigator.clipboard?.writeText) throw new Error("unavailable");
-        await navigator.clipboard.writeText(draft);
-        out.textContent = "Copied. Paste it into any email or message.";
-      } catch {
-        out.textContent = "Copying isn't available in this browser. Select the details above and copy them instead.";
-      }
-    });
-    const reveal = () => { review.hidden = true; form.hidden = false; };
+    const reveal = () => { success.hidden = true; form.hidden = false; };
     const goToForm = () => {
       panel.scrollIntoView({ behavior: smooth(), block: "start" });
       form.elements.namedItem("first")?.focus({ preventScroll: true });
     };
-    $$("[data-plan]").forEach((b) => b.addEventListener("click", () => { reveal(); setInterest(b.dataset.plan); goToForm(); }));
+    $$("[data-plan]").forEach((b) => b.addEventListener("click", (e) => {
+      e.preventDefault();
+      reveal();
+      setInterest(b.dataset.plan);
+      goToForm();
+    }));
     $$("[data-partner]").forEach((b) => b.addEventListener("click", () => {
       reveal();
       const sel = form.elements.namedItem("partnership");
@@ -255,31 +252,82 @@
       goToForm();
     }));
     const params = new URLSearchParams(location.hash.slice(1));
-    const email = params.get("email");
     const interest = params.get("interest");
-    if (email && email.length <= 160 && form.elements.namedItem("email")) form.elements.namedItem("email").value = email;
     if (interest && interest.length <= 200) setInterest(interest);
-    if (email || interest) history.replaceState(null, "", location.pathname + location.search + "#enquiry");
+    if (interest) history.replaceState(null, "", location.pathname + location.search + "#enquiry");
   }
 
-  /* ---------- Home hero slideshow ---------- */
-  const slides = $$(".hero-slides img");
-  const dots = $$(".hero-dots button");
-  if (slides.length > 1) {
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* ---------- Homepage slider ---------- */
+  const slider = $(".slider");
+  if (slider) {
+    const slides = $$(".slide", slider);
+    const dots = $$(".slider-dots button", slider);
+    const controls = $(".slider-controls", slider);
+    const pauseButton = $(".slider-pause", slider);
+    const track = $(".slides", slider);
     let current = 0;
     let timer = null;
+    let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let held = false;
     const show = (i) => {
       current = (i + slides.length) % slides.length;
-      slides.forEach((img, n) => img.classList.toggle("active", n === current));
-      dots.forEach((d, n) => d.setAttribute("aria-pressed", String(n === current)));
+      slides.forEach((s, n) => {
+        const on = n === current;
+        s.classList.toggle("is-active", on);
+        s.inert = !on;
+      });
+      dots.forEach((d, n) => (n === current ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")));
     };
     const stop = () => { clearInterval(timer); timer = null; };
-    const start = () => { if (!still && !timer && !document.hidden) timer = setInterval(() => show(current + 1), 7000); };
-    dots.forEach((d, n) => d.addEventListener("click", () => { stop(); show(n); start(); }));
-    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
-    start();
+    const start = () => {
+      track.setAttribute("aria-live", paused ? "polite" : "off");
+      if (!paused && !held && !timer && !document.hidden) timer = setInterval(() => show(current + 1), 7000);
+    };
+    const go = (i) => { stop(); show(i); start(); };
+    if (slides.length > 1 && controls) {
+      controls.hidden = false;
+      $(".slider-prev", slider).addEventListener("click", () => go(current - 1));
+      $(".slider-next", slider).addEventListener("click", () => go(current + 1));
+      dots.forEach((d, n) => d.addEventListener("click", () => go(n)));
+      const label = () => { pauseButton.textContent = paused ? "Play" : "Pause"; };
+      pauseButton.addEventListener("click", () => { paused = !paused; label(); paused ? stop() : start(); });
+      slider.addEventListener("mouseenter", () => { held = true; stop(); });
+      slider.addEventListener("mouseleave", () => { held = false; start(); });
+      slider.addEventListener("focusin", () => { held = true; stop(); });
+      slider.addEventListener("focusout", (e) => { if (!slider.contains(e.relatedTarget)) { held = false; start(); } });
+      document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+      // Load the other slides' photos once the page has loaded, so they are ready to show.
+      addEventListener("load", () => $$("img[loading=lazy]", slider).forEach((img) => { img.loading = "eager"; }));
+      label();
+      start();
+    }
   }
+
+  /* ---------- Simple tab groups ([data-tabs]) ---------- */
+  $$("[data-tabs]").forEach((group) => {
+    const list = $$('[role="tab"]', group);
+    const select = (tab) => list.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute("aria-controls"));
+      if (panel) panel.hidden = !on;
+    });
+    list.forEach((t, i) => {
+      t.addEventListener("click", () => select(t));
+      t.addEventListener("keydown", (e) => {
+        const keys = { ArrowRight: 1, ArrowLeft: -1 };
+        let next;
+        if (e.key in keys) next = (i + keys[e.key] + list.length) % list.length;
+        if (e.key === "Home") next = 0;
+        if (e.key === "End") next = list.length - 1;
+        if (next === undefined) return;
+        e.preventDefault();
+        select(list[next]);
+        list[next].focus();
+      });
+    });
+  });
 
   /* ---------- Site search ---------- */
   const searchDialog = $("#site-search-dialog");

@@ -1,5 +1,25 @@
 [
   {
+    "title": "Resources: ISO/IEC 27001, 42001 and 27701 guides",
+    "description": "Free, plain-English guides to ISO/IEC 27001, ISO/IEC 42001 and ISO/IEC 27701: implementation steps, techniques and the certification process.",
+    "url": "resources.html"
+  },
+  {
+    "title": "ISO/IEC 27001 guide: implementation steps and certification",
+    "description": "Information security management, explained clause by clause, with the steps to implement it and get certified. A practical guide from CIASecured.",
+    "url": "iso-27001-guide.html"
+  },
+  {
+    "title": "ISO/IEC 42001 guide: implementation steps and certification",
+    "description": "The management system standard for artificial intelligence: what it asks for, how to implement it and how certification works. A practical guide from CIASecured.",
+    "url": "iso-42001-guide.html"
+  },
+  {
+    "title": "ISO/IEC 27701 guide: implementation steps and certification",
+    "description": "Privacy information management: how to show you handle personal data properly, implement it step by step, and get certified. A practical guide from CIASecured.",
+    "url": "iso-27701-guide.html"
+  },
+  {
     "title": "Services",
     "description": "Audit and compliance, third-party risk, governance and risk, security implementation, privacy programmes and assurance preparation.",
     "url": "services.html"
@@ -26,12 +46,12 @@
   },
   {
     "title": "Contact",
-    "description": "Contact CIASecured by email or WhatsApp, or prepare a project enquiry.",
+    "description": "Contact CIASecured about security, privacy, audit readiness and compliance support.",
     "url": "contact.html"
   },
   {
-    "title": "Security and privacy compliance consultancy",
-    "description": "UK consultancy helping organisations prepare for ISO/IEC 27001, SOC 2, GDPR and other security and privacy requirements, working alongside their own teams.",
+    "title": "Security, AI and privacy compliance consultancy",
+    "description": "UK consultancy helping organisations implement and certify ISO/IEC 27001, ISO/IEC 42001, ISO/IEC 27701 and other security and privacy requirements, with free guides to each standard.",
     "url": "index.html"
   },
   {
@@ -193,5 +213,15 @@
     "title": "How this website handles enquiries",
     "description": "What happens to the details you type into this website, and how to contact us about them.",
     "url": "website-information.html"
+  },
+  {
+    "title": "Implementation techniques for ISO/IEC 27001, 42001 and 27701",
+    "description": "Practical ways to implement ISO/IEC 27001, 42001 and 27701 so the system works day to day and stands up at audit.",
+    "url": "implementation-techniques.html"
+  },
+  {
+    "title": "The ISO certification process, step by step",
+    "description": "What happens from choosing a certification body to Stage 1, Stage 2, the certificate, surveillance and recertification.",
+    "url": "certification-process.html"
   }
 ]

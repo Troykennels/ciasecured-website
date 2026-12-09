@@ -29,3 +29,9 @@ holds 112 px square crops of six of these photos for the Services menu.
 - network-blue.jpg: https://www.pexels.com/photo/8386440/
 - laptop-collaboration.jpg: https://www.pexels.com/photo/1181263/
 - analyst-monitors.jpg: https://www.pexels.com/photo/3861958/
+
+## Homepage slides, added 9 December 2026 (2560 px originals for sharpness, plus 1280 px copies for phones)
+- slide-engineer.jpg: Christina Morillo, https://www.pexels.com/photo/1181341/
+- slide-review.jpg: Mikhail Nilov, https://www.pexels.com/photo/8847204/
+- slide-analyst.jpg: https://www.pexels.com/photo/3861958/
+- slide-datacentre.jpg: https://www.pexels.com/photo/1181354/

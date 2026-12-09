@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, STAGES, SERVICES, FRAMEWORK_COPY, COVERAGE, HOME_FAQ, PRICING_FAQ, NOT_INCLUDED } from './content.mjs';
+import { GUIDES as RESOURCE_GUIDES, TECHNIQUES, CERTIFICATION } from './resources.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FW = JSON.parse(readFileSync(join(ROOT, 'src', 'frameworks.data.json'), 'utf8'));
@@ -37,8 +38,21 @@ for (const f of FW) {
 }
 for (const s of SERVICES) photo(s.photo);
 
-const WA_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.3-4.8A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="m8.4 7.5 1.3 2-1 1.1c.7 1.7 2 3 3.7 3.7l1.1-1 2 1.3c.4.3.4.9.1 1.3-.7.9-1.7 1.1-2.9.7-3.1-1-5.6-3.5-6.5-6.5-.4-1.2-.2-2.2.7-2.9.5-.3 1.1-.2 1.5.3Z"/></svg>';
-const BRAND = '<span class="brand-mark" aria-hidden="true"></span><span class="brand-name">CIA<span>Secured</span></span>';
+const svg = (body, w = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+const ICON = {
+  pin: svg('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+  layers: svg('<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>'),
+  doc: svg('<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8Z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/>'),
+  shield: svg('<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6Z"/><path d="m9 12 2 2 4-4"/>'),
+  chat: svg('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4"/>', 1.6),
+  team: svg('<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.8 5 5.8"/>', 1.6),
+  folder: svg('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="m9 13 2 2 4-4"/>', 1.6),
+  guide: svg('<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6Z"/><path d="M9 10h6M9 13.5h4"/>', 1.6),
+  tick: svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>', 2.6),
+  search: svg('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>'),
+};
+const BRAND = '<img class="logo" src="assets/logo.png" alt="CIASecured" width="151" height="44">';
+const BRAND_WHITE = '<img class="logo" src="assets/logo-white.png" alt="CIASecured" width="151" height="44">';
 
 /* ---------------- Layout ---------------- */
 function header(current) {
@@ -52,6 +66,9 @@ function header(current) {
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
 <nav class="main-nav" id="main-nav" aria-label="Main">
 <div class="nav-links">
+<div class="nav-item"><button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-resources"${current === 'resources.html' ? ' data-current="true"' : ''}>Resources</button>
+<div class="dropdown dropdown-resources" id="menu-resources" hidden>${RESOURCE_GUIDES.map((g) => `<a href="${g.slug}.html"><strong>${esc(g.code)} guide</strong><small>${esc(g.short)}</small></a>`).join('')}<a href="${TECHNIQUES.slug}.html"><strong>Implementation techniques</strong><small>${esc(TECHNIQUES.short)}</small></a><a href="${CERTIFICATION.slug}.html"><strong>The certification process</strong><small>${esc(CERTIFICATION.short)}</small></a>
+<div class="dropdown-foot"><span>Free, plain-English guides.</span><a class="link" href="resources.html">All resources</a></div></div></div>
 <div class="nav-item"><button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-services">Services</button>
 <div class="dropdown dropdown-services" id="menu-services" hidden>${services}
 <div class="dropdown-foot"><a class="link" href="services.html">All services</a><a class="link" href="our-approach.html">How a project runs</a></div></div></div>
@@ -63,9 +80,9 @@ function header(current) {
 <a href="about.html"${here('about.html')}>About</a>
 </div>
 <div class="nav-tools">
-<button class="quiet" type="button" data-site-search hidden>Search</button>
-<a class="quiet" href="${SITE.portal}" target="_blank" rel="noopener">Client sign-in</a>
-<a class="btn btn-light btn-small" href="contact.html"${here('contact.html')}>Get in touch</a>
+<button class="quiet" type="button" data-site-search hidden aria-label="Search this site">${ICON.search}<span class="search-label">Search</span></button>
+<a class="btn btn-line btn-small" href="${interestHref('A call to talk it through')}">Book a call</a>
+<a class="btn btn-small" href="${interestHref('A proposal')}">Get a proposal</a>
 </div>
 </nav>
 </div>
@@ -74,19 +91,16 @@ function header(current) {
 
 function closing(interest) {
   const href = interest ? interestHref(interest) : 'contact.html';
-  return `<section class="closing photo-bg" aria-labelledby="closing-title">
-<div class="bg"><img src="${photo('network-detail')}" alt="" loading="lazy"></div>
+  return `<section class="closing" aria-labelledby="closing-title">
 <div class="wrap closing-grid">
 <div>
 <h2 id="closing-title">Tell us where you are, and where you need to get to.</h2>
-<p>A few lines is enough to start. If it is easier to talk it through, send us a WhatsApp message.</p>
-<div class="actions"><a class="btn btn-light" href="${href}">Write an enquiry</a><a class="btn btn-line" href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">Message on WhatsApp</a></div>
+<p>A few lines is enough to start. Your enquiry comes straight to our inbox and we reply by email.</p>
+<div class="actions"><a class="btn btn-light" href="${href}">Start a conversation</a><a class="btn btn-line" href="mailto:${SITE.email}">Email us</a></div>
 </div>
 <div class="contact-card">
 <ul class="contact-lines">
 <li><span>Email</span><a href="mailto:${SITE.email}">${SITE.email}</a></li>
-<li><span>WhatsApp</span><a href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">${SITE.whatsappDisplay}</a></li>
-<li><span>Existing clients</span><a href="${SITE.portal}" target="_blank" rel="noopener">Sign in to your workspace</a></li>
 </ul>
 </div>
 </div>
@@ -99,30 +113,26 @@ function footer() {
 <div class="wrap">
 <div class="footer-grid">
 <div class="footer-about">
-<a class="brand" href="index.html" aria-label="CIASecured, home">${BRAND}</a>
+<a class="brand" href="index.html" aria-label="CIASecured, home">${BRAND_WHITE}</a>
 <p>A UK consultancy for security and privacy compliance, working with organisations in the UK and internationally.</p>
+<p class="footer-contact"><a href="mailto:${SITE.email}">${SITE.email}</a></p>
 </div>
+<div><h2>Resources</h2><ul>${RESOURCE_GUIDES.map((g) => `<li><a href="${g.slug}.html">${esc(g.code)} guide</a></li>`).join('')}<li><a href="${TECHNIQUES.slug}.html">Implementation techniques</a></li><li><a href="${CERTIFICATION.slug}.html">Certification process</a></li></ul></div>
 <div><h2>Services</h2><ul>${SERVICES.map((s) => `<li><a href="${s.slug}.html">${esc(s.title)}</a></li>`).join('')}</ul></div>
 <div><h2>Frameworks</h2><ul>${top.map((f) => `<li><a href="${f.href}">${esc(f.label)}</a></li>`).join('')}<li><a href="solutions.html">All 23 frameworks</a></li></ul></div>
 <div><h2>Company</h2><ul><li><a href="our-approach.html">How we work</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About</a></li><li><a href="partnerships.html">Partnerships</a></li><li><a href="contact.html">Contact</a></li></ul></div>
 </div>
 <div class="footer-base">
 <span>&copy; 2026 CIASecured</span>
-<span>Product screens show sample data, not client records. Photographs are illustrative stock images.</span>
+<span>Photographs are illustrative stock images.</span>
 <a href="website-information.html">How this website handles enquiries</a>
 </div>
 </div>
-</footer>
-<a class="whatsapp-float" href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener" aria-label="Message CIASecured on WhatsApp (opens in a new tab)">${WA_ICON}<span>WhatsApp</span></a>`;
+</footer>`;
 }
 
-function dialogs(withScreens) {
-  const screen = withScreens ? `<dialog id="screen-dialog" aria-labelledby="screen-dialog-title">
-<div class="dialog-bar"><h2 id="screen-dialog-title">Screenshot</h2><button class="dialog-close" type="button">Close</button></div>
-<img id="screen-dialog-image" alt="">
-<p class="dialog-foot">The real CIASecured application, filled with sample data. <a id="screen-full" href="assets/app-dashboard.jpg" target="_blank" rel="noopener">Open full size</a></p>
-</dialog>` : '';
-  return `${screen}<dialog id="site-search-dialog" aria-labelledby="site-search-title">
+function dialogs() {
+  return `<dialog id="site-search-dialog" aria-labelledby="site-search-title">
 <div class="dialog-bar"><h2 id="site-search-title">Search this site</h2><button class="dialog-close" type="button">Close</button></div>
 <div class="search-body"><label for="site-query">Services, frameworks and pages</label><input id="site-query" type="search" placeholder="For example: ISO 27001, suppliers, GDPR" autocomplete="off">
 <p class="search-count" aria-live="polite"></p><ul class="site-search-results"></ul>
@@ -140,16 +150,15 @@ const ORGANISATION = {
   '@type': 'ProfessionalService',
   name: 'CIASecured',
   url: SITE_URL,
-  logo: SITE_URL + 'assets/favicon.svg',
+  logo: SITE_URL + 'assets/logo.png',
   image: SHARE_IMAGE,
   description: 'UK consultancy helping organisations prepare for ISO/IEC 27001, SOC 2, GDPR and other security and privacy requirements.',
   email: SITE.email,
-  telephone: '+' + SITE.whatsapp,
   address: { '@type': 'PostalAddress', addressCountry: 'GB' },
 };
 
 const pages = [];
-function page({ file, title, description, current, body, interest, closingBand = true, screens = false, canonical, index = true, preload }) {
+function page({ file, title, description, current, body, interest, closingBand = true, canonical, index = true, preload }) {
   const url = urlFor(canonical || file);
   const share = index ? `<link rel="canonical" href="${url}">
 <meta property="og:type" content="website">
@@ -170,13 +179,14 @@ function page({ file, title, description, current, body, interest, closingBand =
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#15191c">
+<meta name="theme-color" content="#0f2230">
 <meta name="robots" content="${index ? 'index,follow' : 'noindex,follow'}">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-${share}${orgData}<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+${share}${orgData}<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 ${preload ? `<link rel="preload" href="${preload}" as="image" fetchpriority="high">\n` : ''}<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <script src="site.js" defer></script>
 </head>
@@ -187,7 +197,7 @@ ${body}
 </main>
 ${closingBand ? closing(interest) : ''}
 ${footer()}
-${dialogs(screens)}
+${dialogs()}
 </body>
 </html>
 `;
@@ -198,8 +208,8 @@ const crumbs = (items) => `<ol class="crumbs">${[['index.html', 'Home'], ...item
 
 // Dark photo header used by every inner page.
 function pageHead({ bg, crumbItems, h1, lead, extra = '', actions = '', aside = '' }) {
-  return `<section class="page-head photo-bg">
-<div class="bg"><img src="${photo(bg)}" alt="" fetchpriority="high"></div>
+  photo(bg);
+  return `<section class="page-head">
 <div class="wrap">
 ${crumbs(crumbItems)}
 <div class="page-head-grid${aside ? ' with-aside' : ''}">
@@ -210,14 +220,6 @@ ${aside}
 </section>`;
 }
 const asideBox = (title, items) => `<aside class="aside-box" aria-label="${esc(title)}"><h2>${esc(title)}</h2><ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></aside>`;
-
-function screenFigure({ src, title, caption }) {
-  return `<figure class="screen">
-<div class="screen-frame"><div class="screen-bar"><span class="ref">CIASecured / ${esc(title)}</span><button class="screen-zoom" type="button" data-screen="${src}" data-title="${esc(title)}" aria-label="Enlarge the ${esc(title)} screenshot">Enlarge</button></div>
-<img src="${src}" width="1440" height="940" loading="lazy" alt="CIASecured ${esc(title.toLowerCase())} screen with sample records"></div>
-<figcaption>${esc(caption)}</figcaption>
-</figure>`;
-}
 
 const serviceCard = (s) => `<a class="photo-card" href="${s.slug}.html">
 <div class="img"><img src="${photo(s.photo)}" alt="" loading="lazy" width="640" height="400"></div>
@@ -231,13 +233,17 @@ const stageRows = () => `<div class="stage-rows">${STAGES.map((s, i) => `<div cl
 
 const faqBlock = (items) => `<div class="faq">${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</div>`;
 
+// Topics offered in the enquiry form. api/enquiry.js accepts exactly these.
+const TOPICS = ['ISO/IEC 27001', 'ISO/IEC 42001', 'ISO/IEC 27701', 'SOC 2', 'GDPR or UK GDPR', 'Supplier (third-party) risk', 'Another framework', 'Not sure yet'];
+
 function enquiryForm({ kind, heading, intro, partnership = false }) {
   const partnerSelect = partnership ? `<div class="field"><label for="partnership">Type of partnership <span class="opt">(optional)</span></label>
-<select id="partnership" name="partnership"><option value="">Choose one</option><option>Managed service provider</option><option>Technology partner</option><option>Independent assurance professional</option><option>Other collaboration</option></select></div>` : '';
+<select id="partnership" name="partnership"><option value="">Choose one</option><option>Managed service provider</option><option>Technology partner</option><option>Independent assurance professional</option><option>Other collaboration</option></select></div>` : `<div class="field"><label for="topic">What do you need help with? <span class="opt">(optional)</span></label>
+<select id="topic" name="topic"><option value="">Choose one</option>${TOPICS.map((t) => `<option>${esc(t)}</option>`).join('')}</select></div>`;
   return `<div class="form-panel" id="enquiry">
 <h2>${esc(heading)}</h2>
 <p>${esc(intro)}</p>
-<form class="business-form" data-kind="${kind}" novalidate>
+<form class="business-form" data-kind="${kind}">
 <p class="selected-interest" hidden></p>
 <input type="hidden" name="interest">
 <div class="field-row">
@@ -249,136 +255,209 @@ function enquiryForm({ kind, heading, intro, partnership = false }) {
 <div class="field"><label for="company">Organisation</label><input id="company" name="company" autocomplete="organization" required maxlength="120"></div>
 </div>
 ${partnerSelect}
-<div class="field"><label for="info">What are you working on? <span class="opt">(optional)</span></label><textarea id="info" name="info" maxlength="2000" placeholder="For example: a customer wants ISO 27001 by next spring, we have some policies but no risk assessment."></textarea></div>
-<p class="form-privacy">Please leave out passwords, confidential documents and sensitive personal details. <a href="website-information.html">How this form works</a></p>
-<button class="btn" type="submit">Prepare my message</button>
+<div class="field"><label for="info">What are you working on? <span class="opt">(optional)</span></label><textarea id="info" name="info" maxlength="2000" placeholder="For example: a customer wants ISO 27001 by next spring. We have some policies but no risk assessment."></textarea></div>
+<div class="form-trap" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<p class="form-privacy">Please leave out passwords, confidential documents and sensitive personal details. <a href="website-information.html">How we handle your details</a></p>
+<p class="form-status" role="alert" hidden></p>
+<button class="btn" type="submit">Send enquiry</button>
 </form>
-<div class="enquiry-review" tabindex="-1" hidden>
-<h3>Your message is ready to send</h3>
-<p>Nothing has been sent yet. Check the details, then choose how to send them.</p>
-<dl></dl>
-<div class="review-actions"><a class="btn email-draft" href="mailto:${SITE.email}">Send by email</a><a class="btn btn-line whatsapp-draft" href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">Send by WhatsApp</a></div>
-<div class="review-more"><button class="text-btn copy-enquiry" type="button">Copy the text</button><button class="text-btn edit-enquiry" type="button">Change the details</button></div>
-<p class="copy-status" aria-live="polite"></p>
+<div class="enquiry-success" tabindex="-1" hidden>
+<span class="tick">${ICON.tick}</span>
+<h3>Thank you. Your enquiry has been sent.</h3>
+<p>It has reached CIASecured, and we will reply to <strong class="success-email">the email address you gave</strong>.</p>
+<p class="success-receipt" hidden>We have also emailed you a confirmation. If it is not in your inbox within a few minutes, please check your spam or junk folder.</p>
+<ol><li>We read your enquiry and reply by email, usually with a few questions.</li><li>We arrange a short call to understand your scope and timing.</li><li>If it makes sense for both of us, we send a written proposal with a fixed scope and fee.</li></ol>
+<button class="text-btn edit-enquiry" type="button">Send another enquiry</button>
 </div>
 </div>`;
 }
 
 const directContacts = `<ul class="direct">
 <li><span>Email</span><a href="mailto:${SITE.email}">${SITE.email}</a></li>
-<li><span>WhatsApp</span><a href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">${SITE.whatsappDisplay}</a></li>
-<li><span>Already a client?</span><a href="${SITE.portal}" target="_blank" rel="noopener">Sign in to your workspace</a></li>
 </ul>`;
 
 /* ---------------- Home ---------------- */
-const SCREENS = [
-  { src: 'assets/app-dashboard.jpg', title: 'Delivery overview', note: 'Projects, tasks and what is due next', caption: 'The delivery overview: current projects, open tasks and upcoming work. Sample data.' },
-  { src: 'assets/app-implementation.jpg', title: 'Implementation', note: 'The five stages and their deliverables', caption: 'The implementation workspace for an ISO/IEC 27001 programme, with deliverables and the next action. Sample data.' },
-  { src: 'assets/app-assessment.jpg', title: 'Gap assessment', note: 'Each requirement, its result, evidence and owner', caption: 'A gap assessment: every requirement with its result, evidence and owner. Sample data.' },
-  { src: 'assets/app-frameworks.jpg', title: 'Framework library', note: 'Versioned criteria for each framework', caption: 'The framework library, with the coverage of each framework stated plainly. Sample data.' },
+// Homepage slides: sharp, untinted photos with a solid text panel.
+const SLIDES = [
+  { photo: 'slide-engineer', h1: true, title: '<span>Scope it.</span><span>Fix it.</span><span class="hl">Prove it.</span>',
+    text: 'CIASecured gets growing businesses ready for ISO/IEC 27001, ISO/IEC 42001, ISO/IEC 27701 and other security and privacy requirements. We work alongside your team, so the controls still run after we leave.',
+    actions: [['#conversation', 'Get a proposal', 'A proposal'], ['#services', 'Our services']] },
+  { photo: 'slide-review', title: 'ISO/IEC 27001, explained step by step.',
+    text: 'What the standard asks for, how to implement it, and what the auditor checks at Stage 1 and Stage 2.',
+    actions: [['iso-27001-guide.html', 'Read the ISO 27001 guide'], ['certification-process.html', 'How certification works']] },
+  { photo: 'slide-analyst', title: 'Using AI? Govern it with ISO/IEC 42001.',
+    text: 'How to assess AI risks and impacts, control the AI life cycle and prepare for certification.',
+    actions: [['iso-42001-guide.html', 'Read the ISO 42001 guide'], ['implementation-techniques.html', 'Implementation techniques']] },
+  { photo: 'slide-datacentre', title: 'Show you handle personal data properly with ISO/IEC 27701.',
+    text: 'Build a privacy information management system on its own or alongside ISO/IEC 27001.',
+    actions: [['iso-27701-guide.html', 'Read the ISO 27701 guide'], ['#conversation', 'Talk to us', 'ISO/IEC 27701']] },
 ];
-const HERO_SLIDES = [
-  ['technology-infrastructure', 'Server racks in a data centre'],
-  ['datacentre-engineer', 'An engineer with a laptop in a data centre'],
-  ['landing-technology', 'Computer hardware lit in blue'],
+SLIDES.forEach((s) => { photo(s.photo); photo(s.photo + '-1280'); });
+
+const slideAction = ([href, label, plan], i) => `<a class="btn${i ? ' btn-line' : ''}" href="${href}"${plan ? ` data-plan="${esc(plan)}"` : ''}>${label}</a>`;
+const slider = `<section class="slider" aria-roledescription="carousel" aria-label="Highlights">
+<div class="slides">
+${SLIDES.map((s, i) => `<div class="slide${i === 0 ? ' is-active' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${SLIDES.length}"${i === 0 ? '' : ' inert'}>
+<picture><source media="(max-width: 900px)" srcset="assets/photos/${s.photo}-1280.jpg"><img src="assets/photos/${s.photo}.jpg" alt="" width="2560" height="1709"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}></picture>
+<div class="wrap slide-inner"><div class="slide-panel">
+${s.h1 ? `<h1 class="slide-title big">${s.title}</h1>` : `<h2 class="slide-title">${s.title}</h2>`}
+<p>${s.text}</p>
+<div class="actions">${s.actions.map(slideAction).join('')}</div>
+</div></div>
+</div>`).join('\n')}
+</div>
+<div class="slider-controls" hidden>
+<button class="slider-prev" type="button" aria-label="Previous slide"></button>
+<div class="slider-dots">${SLIDES.map((_, i) => `<button type="button" aria-label="Show slide ${i + 1}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}</div>
+<button class="slider-next" type="button" aria-label="Next slide"></button>
+<button class="slider-pause" type="button" aria-pressed="false">Pause</button>
+</div>
+</section>`;
+
+// Resource cards, used on the homepage and the Resources page.
+const RES_CARDS = [
+  ...RESOURCE_GUIDES.map((g) => ({ href: `${g.slug}.html`, title: `${g.code} guide`, text: g.short, photo: g.photo })),
+  { href: `${TECHNIQUES.slug}.html`, title: 'Implementation techniques', text: TECHNIQUES.short, photo: 'team-table' },
+  { href: `${CERTIFICATION.slug}.html`, title: 'The certification process', text: CERTIFICATION.short, photo: 'agreement' },
 ];
-const REASONS = [
-  ['code-review', 'Security questionnaire', 'A customer has sent a security questionnaire, and some of the answers are not there yet.'],
-  ['analyst-monitors', 'Audit date', 'An audit date is set, and the evidence is spread across too many places.'],
-  ['network-blue', 'Personal data', 'You handle personal data in several countries and are not sure which rules apply.'],
+const resourceGrid = () => `<div class="res-grid">${RES_CARDS.map((c) => `<a class="res-card" href="${c.href}"><div class="img"><img src="${photo(c.photo)}" alt="" loading="lazy" width="1920" height="1280"></div><div class="body"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><span class="more">Read the guide</span></div></a>`).join('')}</div>`;
+
+// The situations that usually bring a business to us, and where we start.
+// These are typical requests, not quotes from named clients.
+const SITUATIONS = [
+  ['Our biggest customer wants ISO 27001 before the contract renews.', 'A gap assessment against ISO/IEC 27001:2022', 'iso-27001-guide.html'],
+  ['We have started using AI and need to show it is governed properly.', 'An AI system inventory and ISO/IEC 42001 gap assessment', 'iso-42001-guide.html'],
+  ['We are expanding into Europe and need to get privacy right.', 'Mapping the personal data you hold, then ISO/IEC 27701', 'iso-27701-guide.html'],
+  ['A tender asks how we manage the security of our suppliers.', 'A supplier inventory and simple risk tiers', 'third-party-risk-management.html'],
 ];
+
+const VALUES = [
+  ['chat', 'Plain English', 'No jargon. No template packs.', 'We explain what each requirement means for your business, and write documents around how you actually work.'],
+  ['team', 'Your team, involved', 'Built to keep running.', 'Every action has an owner on your side, so the controls still work after we hand over.'],
+  ['folder', 'Evidence as you go', 'No scramble in audit week.', 'Evidence is gathered while the work happens and filed against each requirement an auditor will check.'],
+];
+
+const TRUST = [
+  { id: 'independent', tab: 'Independent by design', photo: 'compliance-meeting', title: 'We prepare you. An independent body certifies you.',
+    text: ['We never issue the certificate or the SOC 2 report ourselves. That is done by an accredited certification body or a licensed CPA firm, and keeping the roles separate is what makes the result worth having.', 'It also means we can tell you plainly where you stand, before you pay for an external audit.'],
+    link: ['certification-process.html', 'How certification works'] },
+  { id: 'scope', tab: 'Scope agreed up front', photo: 'agreement', title: 'A written scope and fee before any work starts.',
+    text: ['We do not sell fixed packages. After a first conversation you get a written proposal with the scope, the deliverables and the fee.', 'We start from what you already have, so you do not pay twice for policies or controls that already work.'],
+    link: ['pricing.html', 'How we price'] },
+  { id: 'method', tab: 'One method, 23 frameworks', photo: 'analyst-monitors', title: 'The same five stages, whichever framework you need.',
+    text: ['ISO/IEC 27001, ISO/IEC 42001, ISO/IEC 27701, SOC 2, GDPR, NIST CSF, PCI DSS and the rest all run through Scope, Assess, Treat, Document and Verify.', 'Each framework page states plainly how deep our coverage goes.'],
+    link: ['solutions.html', 'See all 23 frameworks'] },
+];
+
+const STAGE_LINES = {
+  Scope: 'Agree what is in and out, and record what you already have.',
+  Assess: 'Check every requirement and attach the evidence that exists.',
+  Treat: 'Turn the gaps into owned actions and work through them with you.',
+  Document: 'Write policies and procedures that match how you work.',
+  Verify: 'Review the evidence as an auditor would, then hand over.',
+};
+
+const stripLinks = (hidden) => FW.map((f) => `<li><a href="${f.href}"${hidden ? ' tabindex="-1"' : ''}>${esc(f.label)}</a></li>`).join('');
 
 page({
   file: 'index.html',
-  title: 'CIASecured | Security and privacy compliance consultancy',
-  description: 'UK consultancy helping organisations prepare for ISO/IEC 27001, SOC 2, GDPR and other security and privacy requirements, working alongside their own teams.',
-  screens: true,
-  preload: photo(HERO_SLIDES[0][0]),
-  body: `<section class="hero" aria-label="Introduction">
-<div class="hero-slides" aria-hidden="true">${HERO_SLIDES.map(([p], i) => `<img src="${photo(p)}" alt=""${i === 0 ? ' class="active" fetchpriority="high"' : ' loading="lazy"'}>`).join('')}</div>
+  title: 'CIASecured | Security, AI and privacy compliance consultancy',
+  description: 'UK consultancy helping organisations implement and certify ISO/IEC 27001, ISO/IEC 42001, ISO/IEC 27701 and other security and privacy requirements, with free guides to each standard.',
+  closingBand: false,
+  preload: photo(SLIDES[0].photo),
+  body: `${slider}
+
+<section class="section bg-white" id="resources" aria-labelledby="resources-title">
 <div class="wrap">
-<div class="hero-grid">
+<div class="head split"><div><h2 id="resources-title">Resources</h2></div><p>Plain-English guides to ISO/IEC 27001, ISO/IEC 42001 and ISO/IEC 27701: what each standard asks for, how to implement it step by step, and how certification works.</p></div>
+${resourceGrid()}
+</div>
+</section>
+
+<div class="fw-strip">
+<p class="fw-strip-label">Frameworks we prepare you for</p>
+<div class="fw-strip-track"><ul class="fw-strip-list">${stripLinks(false)}</ul><ul class="fw-strip-list" aria-hidden="true">${stripLinks(true)}</ul></div>
+</div>
+
+<section class="section bg-mist" aria-labelledby="value-title">
+<div class="wrap split-block">
+<div class="framed"><img class="photo" src="${photo('laptop-collaboration')}" alt="" loading="lazy" width="1920" height="1282"></div>
 <div>
-
-<h1>We help your team get ready for ISO 27001, SOC 2 and GDPR, and stay ready afterwards.</h1>
-<p class="lead">CIASecured is a UK consultancy working with organisations at home and abroad. We find out where you stand, fix the gaps alongside the people who run your systems, and leave you with records an auditor can follow.</p>
-<div class="actions"><a class="btn btn-light" href="contact.html">Tell us what you are working on</a><a class="btn btn-line" href="#how">How a project runs</a></div>
-<p class="hero-note">Already working with us? <a href="${SITE.portal}" target="_blank" rel="noopener">Sign in to your workspace</a></p>
-</div>
-<article class="sheet deliverables" aria-labelledby="deliverables-title">
-<header><h2 id="deliverables-title">An ISO 27001 project usually leaves you with</h2><span class="ref">Clause</span></header>
-<ol>
-<li><span>The scope of your management system</span><span class="ref">4.3</span></li>
-<li><span>A risk assessment method, and its results</span><span class="ref">6.1.2, 8.2</span></li>
-<li><span>A risk treatment plan with named owners</span><span class="ref">6.1.3, 8.3</span></li>
-<li><span>A Statement of Applicability for the Annex A controls</span><span class="ref">6.1.3 d</span></li>
-<li><span>An information security policy people will actually read</span><span class="ref">5.2</span></li>
-<li><span>Internal audit and management review records</span><span class="ref">9.2, 9.3</span></li>
-</ol>
-<footer>Every project is different. We agree the exact list with you before any work starts.</footer>
-</article>
+<h2 id="value-title">Security compliance, without it becoming a second job.</h2>
+<p>Customers, tenders and regulators now ask for proof that you protect data and use AI responsibly. In a growing business, that work usually lands on someone who already has a full-time role.</p>
+<p>We take the weight off. We work out what actually applies to you, close the gaps with your team and organise the evidence so a customer or an auditor can follow it.</p>
+<p>We are a UK consultancy working with organisations in the UK and internationally.</p>
+<div class="actions"><a class="btn" href="#conversation" data-plan="A proposal">Get a proposal</a><a class="btn btn-ink" href="#conversation" data-plan="A call to talk it through">Book a call</a></div>
 </div>
 </div>
-<div class="hero-dots"><div class="wrap" role="group" aria-label="Background photos">${HERO_SLIDES.map(([, alt], i) => `<button type="button" aria-pressed="${i === 0}" aria-label="Show photo ${i + 1}: ${esc(alt)}"></button>`).join('')}</div></div>
 </section>
-<div class="ribbon"><div class="wrap"><span>Frameworks we work with:</span>${['iso27001-2022', 'checkpoint-soc2', 'checkpoint-gdpr', 'checkpoint-uk-gdpr', 'nist-csf-2', 'checkpoint-pcidss', 'iso22301-2019'].map((k) => FW.find((f) => f.key === k)).map((f) => `<a href="${f.href}">${esc(f.label)}</a>`).join('')}<a class="all" href="solutions.html">All 23</a></div></div>
 
-<section class="section bg-ivory" aria-labelledby="reasons-title">
+<section class="section bg-white" aria-labelledby="familiar-title">
+<div class="wrap familiar">
+<div class="familiar-intro">
+<h2 id="familiar-title">Sound familiar?</h2>
+<p>These are the situations that most often bring businesses to us. Each one has a sensible first step.</p>
+<p><a class="link" href="#conversation">Tell us about yours</a></p>
+</div>
+<div class="familiar-grid">${SITUATIONS.map(([quote, start, href]) => `<article class="situation"><span class="mark" aria-hidden="true">&ldquo;</span><blockquote>${esc(quote)}</blockquote><p class="start">Where we start<br><a href="${href}">${esc(start)}</a></p></article>`).join('')}</div>
+</div>
+</section>
+
+<section class="section dark" id="services" aria-labelledby="services-title">
 <div class="wrap">
-<div class="head split"><div><h2 id="reasons-title">Why people get in touch</h2></div><p>Most of our clients come to us with one of these. If yours is different, tell us anyway.</p></div>
-<div class="reason-grid">${REASONS.map(([p, tag, text]) => `<article class="reason"><img src="${photo(p)}" alt="" loading="lazy"><p class="tag-line">${tag}</p><p>${text}</p></article>`).join('')}</div>
+<div class="head center"><h2 id="services-title">Services</h2><p>Six kinds of work. Most projects combine two or three, scoped to what you already have.</p></div>
+<div class="svc-grid">${SERVICES.map((s) => `<a class="svc-card" href="${s.slug}.html"><h3>${esc(s.title)}</h3><p>${esc(s.short)}</p><span class="more">Learn more</span></a>`).join('')}</div>
 </div>
 </section>
 
-<section class="section dark photo-bg soft" id="how" aria-labelledby="how-title">
-<div class="bg"><img src="${photo('team-table')}" alt="" loading="lazy"></div>
+<section class="section bg-white values-band" aria-labelledby="values-title">
 <div class="wrap">
-<div class="head split"><div><h2 id="how-title">How a project runs</h2></div><p>The same stages you will see in your workspace. How long each takes depends on your size and what already exists, so we plan it with you.</p></div>
-<div class="stage-grid">${STAGES.map((s, i) => `<article class="stage-card"><span class="num">${i + 1}</span><h3>${s.name}</h3><dl><dt>What we do</dt><dd>${esc(s.we)}</dd><dt>What we need from you</dt><dd>${esc(s.you)}</dd></dl></article>`).join('')}</div>
-<p class="note"><a class="link" href="our-approach.html">More on how we work</a></p>
+<div class="head center"><h2 id="values-title">How we work with you</h2></div>
+<ul class="values">${VALUES.map(([icon, title, tagline, text]) => `<li class="value">${ICON[icon]}<h3>${title}</h3><p class="tagline">${tagline}</p><p>${text}</p></li>`).join('')}</ul>
 </div>
 </section>
 
-<section class="section bg-stone" aria-labelledby="workspace-title">
+<section class="section dark" aria-labelledby="trust-title">
+<div class="wrap trust-tabs" data-tabs>
+<div class="head"><h2 id="trust-title">Why businesses trust CIASecured</h2></div>
+<div role="tablist" aria-label="Why businesses trust CIASecured">${TRUST.map((t, i) => `<button role="tab" type="button" id="trust-tab-${t.id}" aria-controls="trust-${t.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${t.tab}</button>`).join('')}</div>
+${TRUST.map((t, i) => `<div class="trust-panel" role="tabpanel" id="trust-${t.id}" aria-labelledby="trust-tab-${t.id}"${i === 0 ? '' : ' hidden'}>
+<img src="${photo(t.photo)}" alt="" loading="lazy" width="1920" height="1280">
+<div><h3>${t.title}</h3>${t.text.map((p) => `<p>${p}</p>`).join('')}<div class="actions"><a class="btn btn-light" href="${t.link[0]}">${t.link[1]}</a></div></div>
+</div>`).join('\n')}
+</div>
+</section>
+
+<section class="section bg-white" id="how" aria-labelledby="how-title">
 <div class="wrap">
-<div class="head split"><div><h2 id="workspace-title">You see the same workspace we do</h2></div><p>Every client gets their own sign-in. You can see the assessment, who owns each action, which documents are waiting for your approval and what evidence is in place. These are screens from the real application, filled with sample data.</p></div>
-<div class="workspace-grid">
-<div class="tabs" role="tablist" aria-label="Screens from the CIASecured workspace" aria-orientation="vertical">
-${SCREENS.map((s, i) => `<button role="tab" type="button" id="tab-${i}" aria-controls="showcase-panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-showcase="${s.src}" data-title="${esc(s.title)}" data-caption="${esc(s.caption)}">${esc(s.title)}<small>${esc(s.note)}</small></button>`).join('\n')}
-</div>
-<div id="showcase-panel" role="tabpanel" aria-labelledby="tab-0">
-<figure class="screen">
-<div class="screen-frame"><div class="screen-bar"><span class="ref">CIASecured / <span class="screen-title">${SCREENS[0].title}</span></span><button class="screen-zoom" type="button" data-screen="${SCREENS[0].src}" data-title="${SCREENS[0].title}" aria-label="Enlarge the ${SCREENS[0].title} screenshot">Enlarge</button></div>
-<img src="${SCREENS[0].src}" width="1440" height="940" loading="lazy" alt="CIASecured delivery overview screen with sample records"></div>
-<figcaption class="screen-caption">${esc(SCREENS[0].caption)}</figcaption>
-</figure>
-</div>
-</div>
+<div class="head split"><div><h2 id="how-title">From first call to audit-ready</h2></div><p>The same five stages run under every project, whichever standard you need. How long each takes depends on your size and what already exists, so we plan it with you.</p></div>
+<ol class="timeline">${STAGES.map((s) => `<li><h3>${s.name}</h3><p>${esc(STAGE_LINES[s.name])}</p><p class="leave"><strong>You come away with</strong>${esc(s.leave)}</p></li>`).join('')}</ol>
+<div class="actions"><a class="btn btn-line" href="our-approach.html">More on how we work</a><a class="btn btn-line" href="certification-process.html">The certification process</a></div>
 </div>
 </section>
 
-<section class="section bg-white" aria-labelledby="services-title">
-<div class="wrap">
-<div class="head split"><div><h2 id="services-title">What we can help with</h2></div><p>Most projects combine two or three of these. If you are not sure which you need, describe the problem and we will suggest where to start.</p></div>
-<div class="card-grid three">${SERVICES.map(serviceCard).join('')}</div>
-</div>
-</section>
-
-<section class="section dark photo-bg soft" aria-labelledby="fw-title">
-<div class="bg"><img src="${photo('fibre-cables')}" alt="" loading="lazy"></div>
-<div class="wrap">
-<div class="head split"><div><h2 id="fw-title">Frameworks we work with</h2></div><p>Some we cover in depth in our workspace; for others we use a shorter practitioner checklist. Each page tells you which, and what the framework actually involves.</p></div>
-<div class="fw-groups">
-${GROUPS.map((g) => { const list = FW.filter((f) => f.group === g); return `<div class="fw-group"><h3>${g}<span class="ref">${list.length}</span></h3><ul>${list.map((f) => `<li><a href="${f.href}"><span>${esc(f.label)}</span><span class="ref">${esc(shortEdition(f))}</span></a></li>`).join('')}</ul></div>`; }).join('\n')}
-</div>
-<div class="actions"><a class="btn btn-light" href="solutions.html">Search all 23 frameworks</a></div>
-</div>
-</section>
-
-<section class="section bg-ivory" aria-labelledby="faq-title">
+<section class="section bg-mist" aria-labelledby="faq-title">
 <div class="wrap faq-grid">
-<div><h2 id="faq-title">Common questions</h2><p class="muted" style="margin-top:16px">Anything else, just ask. <a class="link" href="contact.html">Get in touch</a></p></div>
+<div><h2 id="faq-title">Common questions</h2><p class="muted" style="margin-top:16px">Anything else, just ask. <a class="link" href="#conversation">Start a conversation</a></p></div>
 <div>${faqBlock(HOME_FAQ)}</div>
+</div>
+</section>
+
+<section class="section dark" id="conversation" aria-labelledby="conversation-title">
+<div class="wrap talk">
+<div>
+<h2 id="conversation-title">Start a conversation</h2>
+<p class="lead">Tell us what is driving it and where you are now. A few lines is enough, and you do not need to know which standard to ask for.</p>
+<ul class="talk-points">
+<li><strong>Your enquiry comes straight to us</strong><span>Send it here and you will see a confirmation on screen straight away, followed by a confirmation email.</span></li>
+<li><strong>A useful first reply</strong><span>We reply by email to understand your situation and arrange a call if it helps.</span></li>
+<li><strong>No commitment</strong><span>Nothing is agreed until you accept a written proposal.</span></li>
+</ul>
+<ul class="contact-lines">
+<li><span>Prefer email?</span><a href="mailto:${SITE.email}">${SITE.email}</a></li>
+</ul>
+</div>
+${enquiryForm({ kind: 'contact', heading: 'Send us an enquiry', intro: 'It takes about a minute. We reply to the email address you give.' })}
 </div>
 </section>`,
 });
@@ -404,7 +483,6 @@ for (const s of SERVICES) {
     title: `${s.title} | CIASecured`,
     description: s.short + ' ' + s.lead.split('. ')[0] + '.',
     interest: s.title,
-    screens: !!s.screen,
     body: `${pageHead({ bg: s.photo, crumbItems: [['services.html', 'Services'], [`${s.slug}.html`, s.title]], h1: s.h1, lead: s.lead,
       actions: `<a class="btn btn-light" href="${interestHref(s.title)}">Talk to us about this</a><a class="btn btn-line" href="pricing.html">How we price</a>`,
       aside: asideBox('Usually needed when', s.when) })}
@@ -417,7 +495,6 @@ for (const s of SERVICES) {
 <div><h2>What you will have at the end</h2><p class="muted" style="margin:14px 0 22px">We confirm the exact list in the proposal, before any work starts.</p>
 <ul class="tick-list">${s.outputs.map(([h, p]) => `<li><strong>${esc(h)}</strong><span>${esc(p)}</span></li>`).join('')}</ul></div>
 </div></section>
-${s.screen ? `<section class="section bg-stone"><div class="wrap">${screenFigure(s.screen)}</div></section>` : ''}
 <section class="section bg-ivory"><div class="wrap">
 <p class="callout"><strong>Not included unless agreed.</strong> ${esc(NOT_INCLUDED)}</p>
 <div class="head" style="margin-top:56px"><h2>Often combined with</h2></div>
@@ -432,7 +509,6 @@ page({
   title: 'How we work | CIASecured',
   description: 'How a CIASecured project runs: scope, assess, treat, document and verify, with what we do and what we need from you at each stage.',
   interest: 'How we work',
-  screens: true,
   body: `${pageHead({ bg: 'implementation-engineer', crumbItems: [['our-approach.html', 'How we work']], h1: 'How a project runs, from the first call to handover', lead: 'The same five stages for every framework. Here is what happens in each one, what we need from you, and what you will have at the end.', actions: `<a class="btn btn-light" href="contact.html">Start with a conversation</a><a class="btn btn-line" href="pricing.html">How we price</a>` })}
 <section class="section bg-ivory"><div class="wrap">${stageRows()}</div></section>
 <section class="section bg-white"><div class="wrap cols-even">
@@ -444,8 +520,7 @@ page({
 <li><strong>You can run it without us afterwards.</strong><span>The handover covers what is done, what is open and who looks after it next.</span></li>
 </ul></div>
 <div class="rounded-photo"><img src="${photo('team-table')}" alt="" loading="lazy"></div>
-</div></section>
-<section class="section bg-stone"><div class="wrap">${screenFigure({ src: 'assets/app-implementation.jpg', title: 'Implementation workspace', caption: 'The five stages as they appear in the CIASecured workspace, with deliverables waiting to be started. Sample data.' })}</div></section>`,
+</div></section>`,
 });
 
 /* ---------------- About ---------------- */
@@ -460,11 +535,10 @@ page({
 <div class="copy" style="margin-top:22px">
 <p>Plenty of organisations end up with a folder of policies nobody follows and a certificate that is hard to keep. We think the people who will look after the work should help build it.</p>
 <p>So we work with your team rather than around it. We start from what you already have, agree who owns each piece of work and hand over records you can keep using after we have gone.</p>
-<p>We also built our own delivery workspace. Clients see the same assessment, actions and documents that we do, so a status update never comes as a surprise.</p>
 </div></div>
 <div class="rounded-photo"><img src="${photo('compliance-meeting')}" alt="" loading="lazy"></div>
 </div></section>
-<section class="section dark photo-bg soft"><div class="bg"><img src="${photo('datacentre-aisle')}" alt="" loading="lazy"></div><div class="wrap">
+<section class="section dark"><div class="wrap">
 <div class="head"><h2>What we do not do</h2></div>
 <div class="pricing-grid">
 <article class="stage-card"><h3>We do not certify or attest</h3><p style="margin-top:10px">Independent bodies do that. Keeping the roles separate is what gives your certificate or report its value.</p></article>
@@ -500,7 +574,7 @@ page({
 </div></section>
 <section class="section bg-stone"><div class="wrap form-layout">
 <div class="stack"><h2>Ask for a proposal</h2><p class="muted">Tell us a little about your organisation and what you need. We will come back to arrange a conversation, then send a written proposal.</p>${directContacts}</div>
-${enquiryForm({ kind: 'pricing', heading: 'Your details', intro: 'The form prepares a message for you to send by email or WhatsApp. Nothing is stored on this website.' })}
+${enquiryForm({ kind: 'pricing', heading: 'Your details', intro: 'Send your details securely and we will reply by email. Nothing is committed until you agree a proposal.' })}
 </div></section>
 <section class="section bg-ivory"><div class="wrap faq-grid"><div><h2>Questions about fees</h2></div><div>${faqBlock(PRICING_FAQ)}</div></div></section>`,
 });
@@ -509,15 +583,15 @@ ${enquiryForm({ kind: 'pricing', heading: 'Your details', intro: 'The form prepa
 page({
   file: 'contact.html',
   title: 'Contact | CIASecured',
-  description: 'Contact CIASecured by email or WhatsApp, or prepare a project enquiry.',
+  description: 'Contact CIASecured about security, privacy, audit readiness and compliance support.',
   closingBand: false,
-  body: `${pageHead({ bg: 'code-review', crumbItems: [['contact.html', 'Contact']], h1: 'Get in touch', lead: 'Tell us what you are working on. Email and WhatsApp both come straight to us.' })}
+  body: `${pageHead({ bg: 'code-review', crumbItems: [['contact.html', 'Contact']], h1: 'Get in touch', lead: 'Tell us what you are working on. Your enquiry comes straight to our inbox, and we reply by email.' })}
 <section class="section bg-ivory"><div class="wrap form-layout">
 <div class="stack">
 ${directContacts}
 <div class="aside-box light" style="margin-top:24px"><h2>Useful to mention</h2><ul><li>What is driving it: a customer, an audit date, a regulator</li><li>The framework, if you know it</li><li>Rough size: people, locations, main systems</li><li>Any deadline</li></ul></div>
 </div>
-${enquiryForm({ kind: 'contact', heading: 'Write an enquiry', intro: 'The form prepares a message for you to send by email or WhatsApp. Nothing is stored on this website.' })}
+${enquiryForm({ kind: 'contact', heading: 'Send us an enquiry', intro: 'Your message comes straight to CIASecured. We will reply by email.' })}
 </div></section>`,
 });
 
@@ -549,7 +623,7 @@ page({
 </div></section>
 <section class="section bg-stone"><div class="wrap form-layout">
 <div class="stack"><h2>Tell us about your firm</h2><p class="muted">A short description is enough. We will reply to arrange a conversation.</p>${directContacts}</div>
-${enquiryForm({ kind: 'partnership', heading: 'Partnership enquiry', intro: 'The form prepares a message for you to send by email or WhatsApp. Nothing is stored on this website.', partnership: true })}
+${enquiryForm({ kind: 'partnership', heading: 'Partnership enquiry', intro: 'Your message comes straight to CIASecured. We will reply by email.', partnership: true })}
 </div></section>`,
 });
 
@@ -577,8 +651,8 @@ function directory({ file, title, h1, lead, crumb, canonical }) {
 </div></section>`,
   });
 }
-directory({ file: 'solutions.html', title: 'Frameworks | CIASecured', h1: 'Frameworks', crumb: 'Frameworks', lead: 'All 23 frameworks and regulations in our library. Search by name or filter by area. Each page explains what the framework involves and how much of it our workspace covers.' });
-directory({ file: 'standards.html', title: 'Standards and regulations | CIASecured', h1: 'Standards and regulations', crumb: 'Standards', canonical: 'solutions.html', lead: 'The standards and regulations we work with, and how much of each our workspace covers. This is the same list as our frameworks page.' });
+directory({ file: 'solutions.html', title: 'Frameworks | CIASecured', h1: 'Frameworks', crumb: 'Frameworks', lead: 'All 23 frameworks and regulations in our library. Search by name or filter by area. Each page explains what the framework involves and how deeply we cover it.' });
+directory({ file: 'standards.html', title: 'Standards and regulations | CIASecured', h1: 'Standards and regulations', crumb: 'Standards', canonical: 'solutions.html', lead: 'The standards and regulations we work with, and how deeply we cover each. This is the same list as our frameworks page.' });
 
 /* ---------------- Framework pages ---------------- */
 for (const f of FW) {
@@ -607,7 +681,7 @@ for (const f of FW) {
 <ol class="steps">${STAGES.map((s) => `<li><h3>${s.name}</h3><p>${esc(s.leave)}</p></li>`).join('')}</ol>
 </div></section>
 <section class="section bg-stone"><div class="wrap cols-2">
-<div><h2>What our workspace covers</h2></div>
+<div><h2>How deeply we cover it</h2></div>
 <div class="stack"><div class="panel"><p>${tag}</p><p style="margin-top:12px">${esc(cov.text)}</p></div>
 <p class="callout">Framework names describe the area we can support. They do not imply accreditation, legal advice or a certification guarantee. The authoritative criteria and any independent assessment are confirmed for each project.</p></div>
 </div></section>
@@ -627,13 +701,13 @@ page({
   closingBand: false,
   body: `${pageHead({ bg: 'terminal-screens', crumbItems: [['website-information.html', 'Website information']], h1: 'How this website handles enquiries', lead: 'What happens to the details you type here, and how to contact us about them.' })}
 <section class="section bg-ivory"><div class="wrap cols-2">
-<div><h2>Your details stay with you until you send them</h2></div>
+<div><h2>What happens to an enquiry</h2></div>
 <ul class="tick-list">
-<li><strong>Your enquiry stays in your browser until you send it.</strong><span>The form prepares a summary on your device. This website does not send it to a CIASecured server or store it in a database.</span></li>
-<li><strong>You choose how to send it.</strong><span>Email opens a draft in your email app. WhatsApp opens a draft to our public number. Those services handle the message under their own terms. Nothing is sent automatically.</span></li>
-<li><strong>Nothing is saved in your browser.</strong><span>We do not use cookies or local storage for enquiries. "Copy the text" puts the summary on your clipboard only when you press it. Please leave out passwords, confidential documents and sensitive personal details.</span></li>
-<li><strong>Hosting and links.</strong><span>The website is hosted on Vercel, which may process technical request information such as IP addresses. Fonts and images are served from this site. There are no advertising, analytics or third-party tracking scripts. Links to the client workspace, email and WhatsApp open separate services.</span></li>
-<li><strong>Questions about your details.</strong><span>Email <a class="link" href="mailto:${SITE.email}">${SITE.email}</a>. The client workspace is a separate application with its own sign-in.</span></li>
+<li><strong>Your message is sent to CIASecured.</strong><span>The form sends the details you enter to us by email through our website host and our email provider. We do not save a separate copy in a website database.</span></li>
+<li><strong>We use your details to respond.</strong><span>Your name, work email, organisation and enquiry are used to reply and discuss whether we can help. Please leave out passwords, confidential documents and sensitive personal information.</span></li>
+<li><strong>You will see and receive a confirmation.</strong><span>After the message has been accepted for delivery, the form confirms submission on screen and we send a short confirmation email to the address you gave. That email does not repeat what you wrote. If the enquiry cannot be sent, the form will explain that and let you try again or contact us directly.</span></li>
+<li><strong>Hosting and links.</strong><span>The website is hosted on Vercel, which may process technical request information such as IP addresses. Enquiries are sent using our email delivery provider. There are no advertising, analytics or third-party tracking scripts. Email links open your own email app.</span></li>
+<li><strong>Questions about your details.</strong><span>Email <a class="link" href="mailto:${SITE.email}">${SITE.email}</a>.</span></li>
 </ul>
 </div></section>`,
 });
@@ -646,11 +720,130 @@ page({
   current: '',
   closingBand: false,
   index: false,
-  body: `<section class="not-found dark photo-bg"><div class="bg"><img src="${photo('landing-technology')}" alt=""></div><div class="wrap measure">
+  body: `<section class="not-found"><div class="wrap measure">
 <p class="ref">Error 404</p>
 <h1 style="margin-top:12px">We could not find that page</h1>
 <p class="lead" style="margin-top:20px">The link may have changed. Try a search, or carry on from one of these.</p>
-<div class="actions"><button class="btn btn-light" type="button" data-site-search hidden>Search the site</button><a class="link" href="index.html">Home</a><a class="link" href="services.html">Services</a><a class="link" href="solutions.html">Frameworks</a><a class="link" href="contact.html">Contact</a></div>
+<div class="actions"><button class="btn" type="button" data-site-search hidden>Search the site</button><a class="link" href="index.html">Home</a><a class="link" href="services.html">Services</a><a class="link" href="solutions.html">Frameworks</a><a class="link" href="contact.html">Contact</a></div>
+</div></section>`,
+});
+
+/* ---------------- Resources ---------------- */
+const RES_NAV = [['resources.html', 'Resources']];
+const factsBox = (facts) => `<aside class="aside-box facts" aria-label="Key facts"><h2>Key facts</h2><dl>${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></aside>`;
+const otherGuides = (exceptHref) => `<div class="res-grid">${RES_CARDS.filter((c) => c.href !== exceptHref).map((c) => `<a class="res-card" href="${c.href}"><div class="img"><img src="${photo(c.photo)}" alt="" loading="lazy" width="1920" height="1280"></div><div class="body"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><span class="more">Read the guide</span></div></a>`).join('')}</div>`;
+const certSummary = `<ol class="cert-mini">
+<li><strong>Stage 1</strong><span>The auditor reviews your documented system and confirms you are ready.</span></li>
+<li><strong>Stage 2</strong><span>The auditor checks the system is implemented and working.</span></li>
+<li><strong>Certificate</strong><span>Issued after any major nonconformities are closed, normally valid for three years.</span></li>
+<li><strong>Surveillance</strong><span>Audits at least once a year in years one and two, then recertification.</span></li>
+</ol>`;
+
+page({
+  file: 'resources.html',
+  title: 'Resources: ISO/IEC 27001, 42001 and 27701 guides | CIASecured',
+  description: 'Free, plain-English guides to ISO/IEC 27001, ISO/IEC 42001 and ISO/IEC 27701: implementation steps, techniques and the certification process.',
+  interest: 'Resources',
+  body: `${pageHead({ bg: 'slide-review', crumbItems: RES_NAV, h1: 'Resources', lead: 'Plain-English guides to the standards our clients ask about most: what each one requires, how to implement it step by step, and how certification works.' })}
+<section class="section bg-white"><div class="wrap">
+<div class="head"><h2>Standard guides and how-tos</h2></div>
+${resourceGrid()}
+</div></section>
+<section class="section bg-mist"><div class="wrap cols-2">
+<div><h2>Which standard do you need?</h2></div>
+<ul class="tick-list">
+<li><strong>ISO/IEC 27001</strong><span>You need to show customers or regulators that information is protected. The most widely requested security certification. <a class="link" href="iso-27001-guide.html">Read the guide</a></span></li>
+<li><strong>ISO/IEC 42001</strong><span>You build, provide or rely on AI and need to show it is governed responsibly. <a class="link" href="iso-42001-guide.html">Read the guide</a></span></li>
+<li><strong>ISO/IEC 27701</strong><span>You handle personal data, as a controller or a processor, and need to show privacy is managed. <a class="link" href="iso-27701-guide.html">Read the guide</a></span></li>
+<li><strong>Not sure?</strong><span>Tell us what is driving it, such as a customer, a tender or a regulator, and we will suggest where to start. <a class="link" href="index.html#conversation">Start a conversation</a></span></li>
+</ul>
+</div></section>`,
+});
+
+for (const g of RESOURCE_GUIDES) {
+  page({
+    file: `${g.slug}.html`,
+    title: `${g.code} guide: implementation steps and certification | CIASecured`,
+    description: `${g.short} A practical guide from CIASecured.`,
+    current: 'resources.html',
+    interest: g.code,
+    body: `${pageHead({ bg: g.photo, crumbItems: [...RES_NAV, [`${g.slug}.html`, `${g.code} guide`]], h1: g.title, lead: g.lead,
+      actions: `<a class="btn btn-light" href="${interestHref(g.code)}">Talk to us about ${esc(g.code)}</a><a class="btn btn-line" href="#steps">Jump to the steps</a>`,
+      aside: factsBox(g.facts) })}
+<section class="section bg-white"><div class="wrap cols-2">
+<div><h2>What it is</h2></div>
+<div class="copy measure">${g.about.map((p) => `<p>${esc(p)}</p>`).join('')}<p class="callout"><strong>Who usually needs it.</strong> ${esc(g.who)}</p></div>
+</div></section>
+<section class="section bg-mist"><div class="wrap">
+<div class="head split"><div><h2>How the standard is structured</h2></div><p>${esc(g.structure.intro)}</p></div>
+<div class="clause-table">${g.structure.clauses.map(([n, name, text]) => `<div class="clause-row"><span class="clause-no">${n}</span><h3>${esc(name)}</h3><p>${esc(text)}</p></div>`).join('')}</div>
+<h3 class="sub-head">${esc(g.structure.annexTitle)}</h3>
+<div class="clause-table">${g.structure.annex.map(([n, name, text]) => `<div class="clause-row"><span class="clause-no">${esc(n)}</span><h3>${esc(name)}</h3><p>${esc(text)}</p></div>`).join('')}</div>
+<p class="note">${esc(g.structure.annexNote)}</p>
+</div></section>
+<section class="section bg-white" id="steps"><div class="wrap">
+<div class="head split"><div><h2>Implementation, step by step</h2></div><p>The order most organisations follow. Each step names the clauses it relates to and what you should have at the end of it.</p></div>
+<ol class="guide-steps">${g.steps.map(([title, ref, text, out]) => `<li><div class="step-head"><h3>${esc(title)}</h3><span class="ref">${esc(ref)}</span></div><p>${esc(text)}</p><p class="out"><strong>You end up with</strong> ${esc(out)}</p></li>`).join('')}</ol>
+</div></section>
+<section class="section bg-mist"><div class="wrap cols-2">
+<div><h2>Implementation techniques</h2><p class="muted" style="margin-top:14px">What makes ${esc(g.code)} easier in practice. <a class="link" href="${TECHNIQUES.slug}.html">Techniques for all three standards</a></p></div>
+<ul class="tick-list">${g.techniques.map(([h, p]) => `<li><strong>${esc(h)}</strong><span>${esc(p)}</span></li>`).join('')}</ul>
+</div></section>
+<section class="section dark"><div class="wrap">
+<div class="head split"><div><h2>How certification works</h2></div><p>Certification is carried out by an independent certification body, not by us. We get you ready for it.</p></div>
+${certSummary}
+<div class="actions"><a class="btn btn-light" href="${CERTIFICATION.slug}.html">The certification process in full</a></div>
+</div></section>
+<section class="section bg-white"><div class="wrap faq-grid">
+<div><h2>Questions about ${esc(g.code)}</h2><p class="muted" style="margin-top:16px"><a class="link" href="${g.framework}">${esc(g.code)} on our frameworks page</a></p></div>
+<div>${faqBlock(g.faq.map(([q, a]) => [esc(q), esc(a)]))}</div>
+</div></section>
+<section class="section bg-mist"><div class="wrap">
+<div class="head"><h2>More resources</h2></div>
+${otherGuides(`${g.slug}.html`)}
+</div></section>`,
+  });
+}
+
+page({
+  file: `${TECHNIQUES.slug}.html`,
+  title: 'Implementation techniques for ISO/IEC 27001, 42001 and 27701 | CIASecured',
+  description: TECHNIQUES.short,
+  current: 'resources.html',
+  interest: 'Implementation support',
+  body: `${pageHead({ bg: 'team-table', crumbItems: [...RES_NAV, [`${TECHNIQUES.slug}.html`, 'Implementation techniques']], h1: TECHNIQUES.title, lead: TECHNIQUES.lead })}
+<section class="section bg-white"><div class="wrap cols-2">
+<div><h2>Techniques that work</h2><p class="muted" style="margin-top:14px">They apply to all three standards, because they share the same management system clauses.</p></div>
+<ol class="steps">${TECHNIQUES.techniques.map(([h, p]) => `<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
+</div></section>
+<section class="section bg-mist"><div class="wrap cols-2">
+<div><h2>Pitfalls that slow projects down</h2></div>
+<div class="panel"><ul class="check-list">${TECHNIQUES.pitfalls.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>
+</div></section>
+<section class="section bg-white"><div class="wrap">
+<div class="head"><h2>More resources</h2></div>
+${otherGuides(`${TECHNIQUES.slug}.html`)}
+</div></section>`,
+});
+
+page({
+  file: `${CERTIFICATION.slug}.html`,
+  title: 'The ISO certification process, step by step | CIASecured',
+  description: CERTIFICATION.short,
+  current: 'resources.html',
+  interest: 'Preparing for certification',
+  body: `${pageHead({ bg: 'agreement', crumbItems: [...RES_NAV, [`${CERTIFICATION.slug}.html`, 'Certification process']], h1: CERTIFICATION.title, lead: CERTIFICATION.lead })}
+<section class="section bg-white"><div class="wrap">
+<div class="head split"><div><h2>From application to certificate</h2></div><p>Each step, what happens in it and one thing to watch.</p></div>
+<ol class="guide-steps">${CERTIFICATION.steps.map(([title, text, tip]) => `<li><div class="step-head"><h3>${esc(title)}</h3></div><p>${esc(text)}</p><p class="out"><strong>Worth knowing</strong> ${esc(tip)}</p></li>`).join('')}</ol>
+</div></section>
+<section class="section bg-mist"><div class="wrap cols-2">
+<div><h2>Good to know</h2></div>
+<div class="stack">${CERTIFICATION.notes.map((n) => `<p class="callout">${esc(n)}</p>`).join('')}</div>
+</div></section>
+<section class="section bg-white"><div class="wrap">
+<div class="head"><h2>More resources</h2></div>
+${otherGuides(`${CERTIFICATION.slug}.html`)}
 </div></section>`,
 });
 
@@ -661,7 +854,7 @@ for (const p of pages) {
   seen.add(p.file);
   writeFileSync(join(ROOT, p.file), p.html, 'utf8');
 }
-const order = ['services.html', 'solutions.html', 'audit-compliance.html', 'third-party-risk-management.html', 'pricing.html', 'contact.html'];
+const order = ['resources.html', 'iso-27001-guide.html', 'iso-42001-guide.html', 'iso-27701-guide.html', 'services.html', 'solutions.html', 'audit-compliance.html', 'third-party-risk-management.html', 'pricing.html', 'contact.html'];
 const searchIndex = pages.filter((p) => p.index).map((p) => ({ title: p.title.replace(/ \| CIASecured$/, '').replace(/^CIASecured \| /, ''), description: p.description, url: p.file }))
   .sort((a, b) => ((order.indexOf(a.url) + 1 || 99) - (order.indexOf(b.url) + 1 || 99)));
 writeFileSync(join(ROOT, 'assets', 'site-index.json'), JSON.stringify(searchIndex, null, 2) + '\n', 'utf8');
@@ -671,7 +864,7 @@ writeFileSync(join(ROOT, 'assets', 'site-index.json'), JSON.stringify(searchInde
 const today = new Date().toISOString().slice(0, 10);
 const canonicalOf = (p) => (p.html.match(/rel="canonical" href="([^"]+)"/) || [])[1];
 const listed = pages.filter((p) => p.index && canonicalOf(p) === urlFor(p.file));
-const priority = (f) => (f === 'index.html' ? '1.0' : SERVICES.some((s) => `${s.slug}.html` === f) || ['services.html', 'solutions.html', 'contact.html', 'pricing.html'].includes(f) ? '0.8' : '0.6');
+const priority = (f) => (f === 'index.html' ? '1.0' : SERVICES.some((s) => `${s.slug}.html` === f) || ['services.html', 'solutions.html', 'contact.html', 'pricing.html', 'resources.html', 'iso-27001-guide.html', 'iso-42001-guide.html', 'iso-27701-guide.html', 'certification-process.html', 'implementation-techniques.html'].includes(f) ? '0.8' : '0.6');
 writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${listed.map((p) => `  <url><loc>${urlFor(p.file)}</loc><lastmod>${today}</lastmod><priority>${priority(p.file)}</priority></url>`).join('\n')}

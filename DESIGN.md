@@ -64,3 +64,48 @@ flashy buttons. Changes:
   (server racks, an engineer in a data centre, blue-lit hardware).
 - Removed the template tells: small labels above headings, the big-number
   strip and the fade-in-on-scroll animation. Headings reworded plainly.
+
+## Revision of 8 December 2026: modelled on tempoaudits.com
+
+The owner still found the site "too AI" and asked for a homepage modelled on
+tempoaudits.com that helps business owners (1) understand the value,
+(2) trust the capability and (3) start a conversation, with enquiries sent
+directly from the page.
+
+- Colour: deep ink (#0f2230) for dark bands and the footer, one green
+  (#0e7a5f) for buttons and highlights, a petrol blue (#155f73) alternating
+  on cards, light mist (#eef3f1) sections. White header.
+- Type: Archivo 800 for headings (bold, short, Tempo-like), IBM Plex Sans
+  for text.
+- Homepage order, following Tempo: three-line hero ("Scope it. Fix it.
+  Prove it.") with two buttons and three plain trust facts; a scrolling
+  strip of frameworks where Tempo has client logos; a value block beside a
+  real product screen; "Sound familiar?" cards with typical situations and
+  where we start (in place of testimonials, which we cannot back up);
+  services on dark; three values; the shared workspace; "Why businesses
+  trust CIASecured" tabs; the five stages as a timeline; framework guide
+  cards; FAQ; "Start a conversation" with the enquiry form.
+- Header: "Book a call" and "Get a proposal" on every page; both open the
+  enquiry form with the request pre-filled.
+- Inner pages: light page headers instead of dark photo bands.
+- No invented clients, logos, testimonials, case studies or figures.
+
+## Revision of 9 December 2026: logo, resources, slides
+
+Owner feedback: add the logo, put resources at the top, hide the client
+login, remove the platform display, add a slide display, and use sharp
+background photos without a colour wash ("the colour makes it look AI").
+
+- Logo navy (#092a48) and teal (#008d93) now set the palette; buttons use a
+  darker teal (#00737a) so white text meets contrast requirements.
+- Homepage opens with a four-slide carousel: sharp 2560 px photos with no
+  tint, text on a solid white panel. Pause, previous/next and dots; no
+  autoplay for reduced-motion users; pauses on hover and focus.
+- Resources is the first navigation item and the first section after the
+  slides: guides to ISO/IEC 27001, 42001 and 27701 (structure, steps with
+  clause references and outputs, techniques, certification, FAQ), plus
+  implementation techniques and the certification process.
+- No client sign-in links and no application screenshots anywhere.
+- WhatsApp and phone removed; email is the only enquiry channel.
+- The share image (assets/og-image.png) is now composed directly from the
+  logo and the first slide photo; src/og.html is no longer used.

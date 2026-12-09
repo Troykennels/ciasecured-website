@@ -2,13 +2,11 @@
 // no slogans, no invented clients, numbers or claims.
 
 export const SITE = {
-  email: 'famojuroadeyemi@gmail.com',
-  whatsapp: '447900046798',
-  whatsappDisplay: '+44 7900 046798',
+  email: 'client_support@ciasecuredgrc.com',
   portal: 'https://hub.ciasecuredgrc.com/',
 };
 
-// The five stages used in the CIASecured workspace.
+// The five stages used on every CIASecured project.
 export const STAGES = [
   {
     name: 'Scope',
@@ -31,7 +29,7 @@ export const STAGES = [
   {
     name: 'Document',
     we: 'Write or rework policies and procedures so they describe how you actually work, rather than a template.',
-    you: 'Read the drafts, tell us what is wrong, and approve them in the workspace.',
+    you: 'Read the drafts, tell us what is wrong, and approve them.',
     leave: 'Approved documents that match day-to-day practice.',
   },
   {
@@ -70,7 +68,6 @@ export const SERVICES = [
       ['Evidence register', 'Each piece of evidence linked to the requirement it supports.'],
       ['Readiness review', 'A short, plain account of what is ready and what is not.'],
     ],
-    screen: { src: 'assets/app-assessment.jpg', title: 'Gap assessment', caption: 'A gap assessment in the CIASecured workspace: each ISO/IEC 27001 requirement with its result, evidence and owner. Sample data.' },
   },
   {
     slug: 'third-party-risk-management',
@@ -97,7 +94,6 @@ export const SERVICES = [
       ['Contract checklist', 'The security and privacy terms to look for in supplier agreements.'],
       ['Review schedule', 'When each supplier is due to be looked at again.'],
     ],
-    screen: { src: 'assets/app-implementation.jpg', title: 'Implementation workspace', caption: 'Supplier review actions sit in the same implementation workspace as the rest of your programme. This is a delivery workspace, not an automated supplier-monitoring service. Sample data.' },
   },
   {
     slug: 'governance-risk',
@@ -149,7 +145,6 @@ export const SERVICES = [
       ['Implementation record', 'Evidence, review notes and decisions for the work completed.'],
       ['Operational handover', 'What is finished, what is outstanding and who owns it next.'],
     ],
-    screen: { src: 'assets/app-implementation.jpg', title: 'Implementation workspace', caption: 'The implementation workspace: the five stages, deliverables and the next action for an ISO/IEC 27001 programme. Sample data.' },
   },
   {
     slug: 'privacy-programmes',
@@ -301,8 +296,8 @@ export const FRAMEWORK_COPY = {
 
 // How each kind of library coverage is described, everywhere on the site.
 export const COVERAGE = {
-  'clause-guidance': { tag: 'In-depth guidance', text: 'Our own clause-by-clause guidance is in the workspace to structure the work. You will still need the official standard for the authoritative requirements.' },
-  'full-source': { tag: 'Source catalogue', text: 'The framework\'s published catalogue is in the workspace. The version, scope and evidence still need to be agreed for each project.' },
+  'clause-guidance': { tag: 'In-depth guidance', text: 'We use our own clause-by-clause guidance to structure the work. You will still need the official standard for the authoritative requirements.' },
+  'full-source': { tag: 'Source catalogue', text: 'We work from the framework\'s published catalogue. The version, scope and evidence still need to be agreed for each project.' },
   'checkpoint': { tag: 'Practitioner checklist', text: 'A shorter set of our own checkpoints, used to scope and focus the work. It is not the full official or legal text, so applicable requirements are confirmed for each project.' },
 };
 
@@ -311,12 +306,12 @@ export const HOME_FAQ = [
   ['We do not know which framework we need. Is that a problem?', 'No. Tell us what is driving it: a customer contract, a tender, a regulator or a new market. We will explain the options and what each involves before you commit to anything.'],
   ['Do you issue the certificate?', 'No. Certification and attestation are done by independent bodies, such as an accredited certification body for ISO/IEC 27001 or a CPA firm for SOC 2. We get you ready for them. Their fees are separate unless we have agreed otherwise in writing.'],
   ['How much does it cost?', 'It depends on the scope: how many services and locations are involved, what already exists and how much of the work your team wants to do itself. After a first conversation we send a written proposal with a fixed scope. <a href="pricing.html">How we price</a>'],
-  ['What happens when I send an enquiry?', 'The form on this site prepares an email or WhatsApp message for you to send yourself. Nothing is stored here. We reply to talk through the requirement and whether we are the right fit.'],
+  ['What happens when I send an enquiry?', 'Your message is sent to CIASecured, a confirmation appears on screen and we email you a short confirmation. We reply by email to talk through the requirement and whether we are the right fit.'],
 ];
 
 export const PRICING_FAQ = [
   ['Why is there no price list?', 'Two projects for the same framework can need very different amounts of work. A fixed package would mean either paying for things you already have or finding gaps after you have signed. We would rather scope it properly.'],
   ['Can we ask for help with just one part?', 'Yes. Tell us the gap or task. A first conversation sets the boundaries and how it fits with what you already have.'],
   ['Are the auditor\'s or certification body\'s fees included?', 'No. External assessment and certification fees are separate unless the proposal says otherwise.'],
-  ['What happens after we send the form?', 'We talk through the requirement, clarify the scope and agree whether a proposal makes sense. Sending the form does not book a meeting or commit you to anything.'],
+  ['What happens after we send the form?', 'We reply by email to talk through the requirement, clarify the scope and agree whether a proposal makes sense. Sending the form does not book a meeting or commit you to anything.'],
 ];
