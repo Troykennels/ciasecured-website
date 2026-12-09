@@ -25,29 +25,29 @@
     "description": "ISO/IEC 27001 support with clearly stated app-library coverage."
   },
   {
-    "key": "cyber-essentials",
-    "name": "Cyber Essentials",
-    "edition": "Cyber Essentials and Cyber Essentials Plus",
+    "key": "cyber-essentials-plus",
+    "name": "Cyber Essentials Plus",
+    "edition": "Cyber Essentials Plus (with Cyber Essentials)",
     "family": "cyber",
     "coverage": "checkpoint",
-    "label": "Cyber Essentials",
+    "label": "Cyber Essentials Plus",
     "group": "Security",
-    "href": "framework-cyber-essentials.html",
+    "href": "framework-cyber-essentials-plus.html",
     "family_label": "SECURITY",
     "coverage_title": "Practitioner checkpoints",
-    "coverage_text": "A shorter set of practitioner checkpoints used to scope and prepare for assessment. The official requirements and question set are confirmed for each project.",
-    "edition_note": "Edition: Cyber Essentials and Cyber Essentials Plus",
+    "coverage_text": "A shorter set of practitioner checkpoints used to scope and prepare for the Cyber Essentials Plus audit. The official requirements and question set are confirmed for each project.",
+    "edition_note": "Edition: Cyber Essentials Plus (with Cyber Essentials)",
     "questions": [
+      "Do you already hold Cyber Essentials, and when does it expire?",
       "Which devices, cloud services and networks need to be in scope?",
-      "How are security updates applied, and how quickly?",
-      "Who has administrator access, and is multi-factor authentication on for cloud services?"
+      "How quickly are security updates applied, and is multi-factor authentication on for cloud services?"
     ],
     "related": [
       "framework-iso27001-2022.html",
       "framework-checkpoint-cis-v8.html",
       "framework-nist-csf-2.html"
     ],
-    "description": "Cyber Essentials and Cyber Essentials Plus support with clearly stated coverage."
+    "description": "Cyber Essentials Plus support with clearly stated coverage."
   },
   {
     "key": "checkpoint-ccpa",

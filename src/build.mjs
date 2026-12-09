@@ -112,7 +112,7 @@ function closing(interest) {
 }
 
 function footer() {
-  const top = ['iso27001-2022', 'cyber-essentials', 'checkpoint-soc2', 'checkpoint-gdpr', 'checkpoint-uk-gdpr', 'nist-csf-2'].map((k) => FW.find((f) => f.key === k));
+  const top = ['iso27001-2022', 'cyber-essentials-plus', 'checkpoint-soc2', 'checkpoint-gdpr', 'checkpoint-uk-gdpr', 'nist-csf-2'].map((k) => FW.find((f) => f.key === k));
   return `<footer class="site-footer">
 <div class="wrap">
 <div class="footer-grid">
@@ -239,7 +239,7 @@ const stageRows = () => `<div class="stage-rows">${STAGES.map((s, i) => `<div cl
 const faqBlock = (items) => `<div class="faq">${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</div>`;
 
 // Topics offered in the enquiry form. api/enquiry.js accepts exactly these.
-const TOPICS = ['ISO/IEC 27001', 'ISO/IEC 42001', 'ISO/IEC 27701', 'Cyber Essentials', 'SOC 2', 'GDPR or UK GDPR', 'Supplier (third-party) risk', 'Another framework', 'Not sure yet'];
+const TOPICS = ['ISO/IEC 27001', 'ISO/IEC 42001', 'ISO/IEC 27701', 'Cyber Essentials Plus', 'SOC 2', 'GDPR or UK GDPR', 'Supplier (third-party) risk', 'Another framework', 'Not sure yet'];
 
 function enquiryForm({ kind, heading, intro, partnership = false }) {
   const partnerSelect = partnership ? `<div class="field"><label for="partnership">Type of partnership <span class="opt">(optional)</span></label>

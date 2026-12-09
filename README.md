@@ -17,7 +17,7 @@ source and rebuild:
   framework descriptions, coverage wording and FAQs.
 - `src/build.mjs` holds the shared header, footer and the page templates, and
   writes every page plus `assets/site-index.json` (site search).
-- `src/frameworks.data.json` holds the 24 frameworks (23 from the app library, plus Cyber Essentials, which is website-only for now):
+- `src/frameworks.data.json` holds the 24 frameworks (23 from the app library, plus Cyber Essentials Plus, which is website-only for now):
   names, editions, groups, coverage type, opening questions and related links.
 
 File names are unchanged from the previous site, so existing links still work.
