@@ -529,31 +529,101 @@ page({
 });
 
 /* ---------------- About ---------------- */
+const ABOUT_WORK = [
+  ['ISO/IEC 27001', 'Information security management and risk-based controls.', 'iso-27001-guide.html'],
+  ['ISO/IEC 27701', 'Privacy information management and responsibilities for personal information.', 'iso-27701-guide.html'],
+  ['ISO/IEC 42001', 'AI management, accountability and responsible organisational oversight.', 'iso-42001-guide.html'],
+  ['ISO/IEC 27090', 'Guidance on understanding and addressing security threats to AI systems.', ''],
+  ['Cyber Essentials Plus', 'Readiness support and practical improvements across the five technical control areas.', 'framework-cyber-essentials-plus.html'],
+  ['SOC 2 and wider GRC', 'Organising controls, responsibilities and supporting evidence.', 'framework-checkpoint-soc2.html'],
+];
+const ABOUT_PRINCIPLES = [
+  ['Clear ownership', 'People know what they are responsible for and when action is required.'],
+  ['Practical controls', 'Improvements fit your risks and the way you work.'],
+  ['Operational evidence', 'Records show what was done, what was decided and how issues were followed through.'],
+  ['Review and improvement', 'Controls are checked for effectiveness and adjusted as circumstances change.'],
+  ['Sustainable handover', 'Your team can keep the arrangements running after the engagement ends.'],
+];
+const FOUNDER_CREDENTIALS = ['ISO/IEC 27001 Lead Auditor', 'ISO/IEC 27701 Lead Auditor', 'ISO/IEC 42001 Lead Auditor', 'SOC 2 Lead Implementer', 'ISC2 Certified in Cybersecurity'];
+
 page({
   file: 'about.html',
   title: 'About | CIASecured',
-  description: 'CIASecured is a UK consultancy helping organisations meet security, privacy and assurance requirements, working with their own teams.',
-  interest: 'About CIASecured',
-  body: `${pageHead({ bg: 'team-table', crumbItems: [['about.html', 'About']], h1: 'About CIASecured', lead: 'We are a UK-based consultancy. We help organisations meet security, privacy and assurance requirements, and we work with clients in the UK and internationally.' })}
-<section class="section bg-ivory"><div class="wrap cols-even">
-<div><h2>Compliance should describe how your business really runs</h2>
-<div class="copy" style="margin-top:22px">
-<p>Plenty of organisations end up with a folder of policies nobody follows and a certificate that is hard to keep. We think the people who will look after the work should help build it.</p>
-<p>So we work with your team rather than around it. We start from what you already have, agree who owns each piece of work and hand over records you can keep using after we have gone.</p>
-</div></div>
+  description: 'CIASecured Ltd is a UK-based consultancy helping organisations strengthen information security, privacy management and AI governance, with controls that work in practice.',
+  closingBand: false,
+  body: `${pageHead({ bg: 'team-table', crumbItems: [['about.html', 'About']], h1: 'Security embedded in everyday work.', lead: 'Evidence that it operates in practice. CIASecured Ltd is a UK-based consultancy helping organisations strengthen information security, privacy management and AI governance.' })}
+
+<section class="section bg-ivory" aria-labelledby="purpose-title"><div class="wrap cols-even">
+<div>
+<p class="kicker">Why we exist</p>
+<h2 id="purpose-title">Implementation has to go beyond documents.</h2>
+<div class="copy" style="margin-top:20px">
+<p>Policies matter, but their value comes from what people do: how access is managed, information is protected, risks are addressed and decisions are reviewed.</p>
+<p>We connect requirements with practical controls, clear responsibilities and evidence that those controls work. Whether you are answering a customer, preparing for certification or improving what you already have, we help turn expectations into manageable actions.</p>
+</div>
+</div>
 <div class="rounded-photo"><img src="${photo('compliance-meeting')}" alt="" loading="lazy"></div>
 </div></section>
-<section class="section dark"><div class="wrap">
-<div class="head"><h2>What we do not do</h2></div>
+
+<section class="section bg-white" aria-labelledby="work-title"><div class="wrap">
+<div class="head split"><div><p class="kicker">What we do</p><h2 id="work-title">Assessment to assurance, scoped around you.</h2></div><p>Gap assessments, risk management, policies and procedures, control implementation, evidence review and assurance preparation. We agree the scope around your needs, what you already have and the resources available.</p></div>
+<ul class="work-grid">${ABOUT_WORK.map(([name, text, href]) => `<li>${href ? `<a href="${href}">` : '<div>'}<h3>${esc(name)}</h3><p>${esc(text)}</p>${href ? '<span class="more">Learn more</span></a>' : '</div>'}</li>`).join('')}</ul>
+</div></section>
+
+<section class="section bg-mist" aria-labelledby="approach-title"><div class="wrap">
+<div class="head split"><div><p class="kicker">Our approach</p><h2 id="approach-title">Implementation that becomes daily practice.</h2></div><p>A completed policy is a starting point. We work alongside your team to turn it into activities people understand, carry out and can demonstrate.</p></div>
+<ol class="principles">${ABOUT_PRINCIPLES.map(([title, text], i) => `<li><span class="num">${i + 1}</span><h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}</ol>
+<details class="reveal">
+<summary>See an example: access control</summary>
+<div class="reveal-body">
+<p>An access-control policy should show up as appropriate permissions, regular access reviews and prompt removal of accounts when people leave.</p>
+<p>The supporting records should show that these activities happened, who completed them and how exceptions were handled. That is the connection we help you build between what the policy says and what actually happens.</p>
+</div>
+</details>
+<p class="callout about-note"><strong>A note on evidence.</strong> Evidence does not mean an organisation is completely secure. It shows what is working, exposes weaknesses and supports informed decisions.</p>
+</div></section>
+
+<section class="section bg-white" aria-labelledby="founder-title"><div class="wrap">
+<div class="founder">
+<div class="founder-id">
+<span class="founder-avatar" aria-hidden="true">AF</span>
+<div><p class="kicker">Meet our founder</p><h2 id="founder-title">Adeyemi Famojuro</h2><p class="founder-role">Founder, CIASecured</p></div>
+</div>
+<div class="founder-body">
+<p class="founder-lead">An information security and governance, risk and compliance professional with experience in cyber risk assessment, ISO 27001 alignment, control reviews, technology project delivery and operational leadership.</p>
+<ul class="badge-list" aria-label="Credentials">${FOUNDER_CREDENTIALS.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+<details class="reveal">
+<summary>Read Adeyemi's background</summary>
+<div class="reveal-body">
+<p>Across more than 20 technology project and web application reviews, he has assessed threats, vulnerabilities and business impacts, working with technical stakeholders to agree proportionate treatment actions.</p>
+<p>As Information Security and GRC Lead in a healthcare SaaS organisation, his work includes developing an ISO 27001 alignment roadmap, preparing policies and risk records, reviewing selected control evidence and advising senior leadership on material risks and improvement priorities.</p>
+<p>His earlier experience includes technology project management and operational responsibilities supporting up to 100 employees. That background shapes his practical approach: understanding business needs, explaining requirements clearly and helping people adopt security processes in their daily work.</p>
+<p>He founded CIASecured to help organisations build security that is understood, practised and supported by evidence, not simply documented for an assessment.</p>
+</div>
+</details>
+</div>
+</div>
+</div></section>
+
+<section class="section dark" aria-labelledby="independent-title"><div class="wrap">
+<div class="head split"><div><h2 id="independent-title">Independent preparation and assurance</h2></div><p>We provide consultancy, implementation and readiness support. Our role is to help you understand the requirements, put appropriate arrangements in place and prepare evidence that reflects how you operate.</p></div>
 <div class="pricing-grid">
-<article class="stage-card"><h3>We do not certify or attest</h3><p style="margin-top:10px">Independent bodies do that. Keeping the roles separate is what gives your certificate or report its value.</p></article>
+<article class="stage-card"><h3>We do not certify or attest</h3><p style="margin-top:10px">We do not issue certifications or SOC 2 reports. Those decisions stay with certification bodies and qualified assessors.</p></article>
 <article class="stage-card"><h3>We do not give legal advice</h3><p style="margin-top:10px">Where a question needs a lawyer, we will tell you, and work alongside your legal adviser if you have one.</p></article>
 <article class="stage-card"><h3>We do not sell fixed packages</h3><p style="margin-top:10px">Every proposal is scoped to your situation. <a class="link" href="pricing.html">How we price</a></p></article>
 </div>
 </div></section>
-<section class="section bg-white"><div class="wrap cols-even">
-<div class="rounded-photo"><img src="${photo('agreement')}" alt="" loading="lazy"></div>
-<div><h2>Working with other firms</h2><p class="muted" style="margin:16px 0 26px">We partner with managed service providers, technology vendors and independent assessors where our work complements theirs.</p><a class="btn" href="partnerships.html">About partnerships</a></div>
+
+<section class="section bg-ivory about-close" aria-labelledby="about-close-title"><div class="wrap">
+<div class="about-close-card">
+<div>
+<h2 id="about-close-title">Start a conversation</h2>
+<p>Tell us what is driving your requirements and where you are today. We will help you identify a sensible next step.</p>
+<div class="actions"><a class="btn" href="book-a-call.html">Book a free introductory call</a><a class="btn btn-line" href="contact.html">Send an enquiry</a></div>
+</div>
+<p class="about-tagline">Security understood.<br><span>Responsibility shared.</span></p>
+</div>
+<p class="about-partners">We also partner with managed service providers, technology vendors and independent assessors. <a class="link" href="partnerships.html">About partnerships</a></p>
 </div></section>`,
 });
 
