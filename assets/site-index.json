@@ -26,7 +26,7 @@
   },
   {
     "title": "Frameworks",
-    "description": "All 23 frameworks and regulations in the CIASecured library, with the coverage of each stated plainly.",
+    "description": "All 24 frameworks and regulations in the CIASecured library, with the coverage of each stated plainly.",
     "url": "solutions.html"
   },
   {
@@ -96,13 +96,18 @@
   },
   {
     "title": "Standards and regulations",
-    "description": "All 23 frameworks and regulations in the CIASecured library, with the coverage of each stated plainly.",
+    "description": "All 24 frameworks and regulations in the CIASecured library, with the coverage of each stated plainly.",
     "url": "standards.html"
   },
   {
     "title": "ISO/IEC 27001",
     "description": "ISO/IEC 27001: what it involves, who needs it and how CIASecured helps. Often asked for by enterprise customers, public-sector buyers and partners outside the US.",
     "url": "framework-iso27001-2022.html"
+  },
+  {
+    "title": "Cyber Essentials",
+    "description": "Cyber Essentials: what it involves, who needs it and how CIASecured helps. Often required to bid for UK government contracts that handle personal or sensitive information, and increasingly asked for by UK customers, supply chains and insurers.",
+    "url": "framework-cyber-essentials.html"
   },
   {
     "title": "CCPA",

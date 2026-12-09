@@ -11,6 +11,7 @@ const TOPICS = new Set([
   "ISO/IEC 27001",
   "ISO/IEC 42001",
   "ISO/IEC 27701",
+  "Cyber Essentials",
   "SOC 2",
   "GDPR or UK GDPR",
   "Supplier (third-party) risk",

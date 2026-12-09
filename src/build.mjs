@@ -78,7 +78,7 @@ function header(current) {
 <div class="dropdown-foot"><a class="link" href="services.html">All services</a><a class="link" href="our-approach.html">How a project runs</a></div></div></div>
 <div class="nav-item"><button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-frameworks">Frameworks</button>
 <div class="dropdown dropdown-frameworks" id="menu-frameworks" hidden><div class="fw-cols">${fwCols}</div>
-<div class="dropdown-foot"><span>Coverage differs by framework. Each page explains it.</span><a class="link" href="solutions.html">Search all 23</a></div></div></div>
+<div class="dropdown-foot"><span>Coverage differs by framework. Each page explains it.</span><a class="link" href="solutions.html">Search all ${FW.length}</a></div></div></div>
 <a href="our-approach.html"${here('our-approach.html')}>How we work</a>
 <a href="pricing.html"${here('pricing.html')}>Pricing</a>
 <a href="about.html"${here('about.html')}>About</a>
@@ -112,7 +112,7 @@ function closing(interest) {
 }
 
 function footer() {
-  const top = ['iso27001-2022', 'checkpoint-soc2', 'checkpoint-gdpr', 'checkpoint-uk-gdpr', 'nist-csf-2'].map((k) => FW.find((f) => f.key === k));
+  const top = ['iso27001-2022', 'cyber-essentials', 'checkpoint-soc2', 'checkpoint-gdpr', 'checkpoint-uk-gdpr', 'nist-csf-2'].map((k) => FW.find((f) => f.key === k));
   return `<footer class="site-footer">
 <div class="wrap">
 <div class="footer-grid">
@@ -123,7 +123,7 @@ function footer() {
 </div>
 <div><h2>Resources</h2><ul>${RESOURCE_GUIDES.map((g) => `<li><a href="${g.slug}.html">${esc(g.code)} guide</a></li>`).join('')}<li><a href="${TECHNIQUES.slug}.html">Implementation techniques</a></li><li><a href="${CERTIFICATION.slug}.html">Certification process</a></li></ul></div>
 <div><h2>Services</h2><ul>${SERVICES.map((s) => `<li><a href="${s.slug}.html">${esc(s.title)}</a></li>`).join('')}</ul></div>
-<div><h2>Frameworks</h2><ul>${top.map((f) => `<li><a href="${f.href}">${esc(f.label)}</a></li>`).join('')}<li><a href="solutions.html">All 23 frameworks</a></li></ul></div>
+<div><h2>Frameworks</h2><ul>${top.map((f) => `<li><a href="${f.href}">${esc(f.label)}</a></li>`).join('')}<li><a href="solutions.html">All ${FW.length} frameworks</a></li></ul></div>
 <div><h2>Company</h2><ul><li><a href="our-approach.html">How we work</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About</a></li><li><a href="partnerships.html">Partnerships</a></li><li><a href="contact.html">Contact</a></li></ul></div>
 </div>
 <div class="footer-base">
@@ -239,7 +239,7 @@ const stageRows = () => `<div class="stage-rows">${STAGES.map((s, i) => `<div cl
 const faqBlock = (items) => `<div class="faq">${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</div>`;
 
 // Topics offered in the enquiry form. api/enquiry.js accepts exactly these.
-const TOPICS = ['ISO/IEC 27001', 'ISO/IEC 42001', 'ISO/IEC 27701', 'SOC 2', 'GDPR or UK GDPR', 'Supplier (third-party) risk', 'Another framework', 'Not sure yet'];
+const TOPICS = ['ISO/IEC 27001', 'ISO/IEC 42001', 'ISO/IEC 27701', 'Cyber Essentials', 'SOC 2', 'GDPR or UK GDPR', 'Supplier (third-party) risk', 'Another framework', 'Not sure yet'];
 
 function enquiryForm({ kind, heading, intro, partnership = false }) {
   const partnerSelect = partnership ? `<div class="field"><label for="partnership">Type of partnership <span class="opt">(optional)</span></label>
@@ -348,9 +348,9 @@ const TRUST = [
   { id: 'scope', tab: 'Scope agreed up front', photo: 'agreement', title: 'A written scope and fee before any work starts.',
     text: ['We do not sell fixed packages. After a first conversation you get a written proposal with the scope, the deliverables and the fee.', 'We start from what you already have, so you do not pay twice for policies or controls that already work.'],
     link: ['pricing.html', 'How we price'] },
-  { id: 'method', tab: 'One method, 23 frameworks', photo: 'analyst-monitors', title: 'The same five stages, whichever framework you need.',
+  { id: 'method', tab: `One method, ${FW.length} frameworks`, photo: 'analyst-monitors', title: 'The same five stages, whichever framework you need.',
     text: ['ISO/IEC 27001, ISO/IEC 42001, ISO/IEC 27701, SOC 2, GDPR, NIST CSF, PCI DSS and the rest all run through Scope, Assess, Treat, Document and Verify.', 'Each framework page states plainly how deep our coverage goes.'],
-    link: ['solutions.html', 'See all 23 frameworks'] },
+    link: ['solutions.html', `See all ${FW.length} frameworks`] },
 ];
 
 const STAGE_LINES = {
@@ -636,7 +636,7 @@ ${enquiryForm({ kind: 'partnership', heading: 'Partnership enquiry', intro: 'You
 function directory({ file, title, h1, lead, crumb, canonical }) {
   page({
     file, title, canonical,
-    description: 'All 23 frameworks and regulations in the CIASecured library, with the coverage of each stated plainly.',
+    description: `All ${FW.length} frameworks and regulations in the CIASecured library, with the coverage of each stated plainly.`,
     current: 'solutions.html',
     interest: 'Choosing a framework',
     body: `${pageHead({ bg: 'fibre-cables', crumbItems: [[file, crumb]], h1, lead })}
@@ -656,7 +656,7 @@ function directory({ file, title, h1, lead, crumb, canonical }) {
 </div></section>`,
   });
 }
-directory({ file: 'solutions.html', title: 'Frameworks | CIASecured', h1: 'Frameworks', crumb: 'Frameworks', lead: 'All 23 frameworks and regulations in our library. Search by name or filter by area. Each page explains what the framework involves and how deeply we cover it.' });
+directory({ file: 'solutions.html', title: 'Frameworks | CIASecured', h1: 'Frameworks', crumb: 'Frameworks', lead: `All ${FW.length} frameworks and regulations in our library. Search by name or filter by area. Each page explains what the framework involves and how deeply we cover it.` });
 directory({ file: 'standards.html', title: 'Standards and regulations | CIASecured', h1: 'Standards and regulations', crumb: 'Standards', canonical: 'solutions.html', lead: 'The standards and regulations we work with, and how deeply we cover each. This is the same list as our frameworks page.' });
 
 /* ---------------- Framework pages ---------------- */

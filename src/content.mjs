@@ -216,6 +216,10 @@ export const FRAMEWORK_COPY = {
     about: 'India\'s Digital Personal Data Protection Act 2023 sets duties for organisations that process the digital personal data of people in India: notice and consent, limits on purpose, security safeguards, breach reporting and rights for individuals. The detailed rules set out how and when each obligation applies.',
     who: 'Relevant if you process personal data of people in India.',
   },
+  'cyber-essentials': {
+    about: 'Cyber Essentials is the UK government-backed scheme, run by IASME for the National Cyber Security Centre, that certifies five basic technical controls: firewalls, secure configuration, security update management, user access control and malware protection. Cyber Essentials is a self-assessment verified by a certification body; Cyber Essentials Plus adds a hands-on technical audit of a sample of your devices. Certificates are usually renewed every year.',
+    who: 'Often required to bid for UK government contracts that handle personal or sensitive information, and increasingly asked for by UK customers, supply chains and insurers.',
+  },
   'checkpoint-gdpr': {
     about: 'The GDPR applies to organisations that process personal data of people in the EU, including many based outside it. In practice it means knowing what data you hold and why, having a lawful basis, keeping records of processing, handling rights requests and reporting certain breaches within 72 hours.',
     who: 'Relevant if you have customers, staff or users in the EU.',

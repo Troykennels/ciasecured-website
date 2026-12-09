@@ -253,3 +253,15 @@ test("does not send an acknowledgement when the enquiry itself fails", async () 
   assert.equal(response.statusCode, 502);
   assert.equal(calls, 1);
 });
+
+test("accepts Cyber Essentials as a topic", async () => {
+  configureEmail();
+  let sentMessage;
+  globalThis.fetch = async (_url, options) => {
+    sentMessage ??= sent(options);
+    return { ok: true, status: 200 };
+  };
+  const response = await invoke({ body: { ...validBody, topic: "Cyber Essentials" } });
+  assert.equal(response.statusCode, 200);
+  assert.match(sentMessage.text, /Needs help with: Cyber Essentials/);
+});
