@@ -551,7 +551,7 @@ page({
   title: 'About | CIASecured',
   description: 'CIASecured Ltd is a UK-based consultancy helping organisations strengthen information security, privacy management and AI governance, with controls that work in practice.',
   closingBand: false,
-  body: `${pageHead({ bg: 'team-table', crumbItems: [['about.html', 'About']], h1: 'Security embedded in everyday work.', lead: 'Evidence that it operates in practice. CIASecured Ltd is a UK-based consultancy helping organisations strengthen information security, privacy management and AI governance.' })}
+  body: `<div class="about-page">${pageHead({ bg: 'team-table', crumbItems: [['about.html', 'About']], h1: 'Security embedded in everyday work.', lead: 'Evidence that it operates in practice. CIASecured Ltd is a UK-based consultancy helping organisations strengthen information security, privacy management and AI governance.' })}
 
 <section class="section bg-ivory" aria-labelledby="purpose-title"><div class="wrap cols-even">
 <div>
@@ -624,7 +624,7 @@ page({
 <p class="about-tagline">Security understood.<br><span>Responsibility shared.</span></p>
 </div>
 <p class="about-partners">We also partner with managed service providers, technology vendors and independent assessors. <a class="link" href="partnerships.html">About partnerships</a></p>
-</div></section>`,
+</div></section></div>`,
 });
 
 /* ---------------- Pricing ---------------- */
