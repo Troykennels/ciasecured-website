@@ -34,6 +34,48 @@ which uses the Spacemail account for ciasecuredgrc.com. Set `MAIL_RELAY_URL`,
 settings. `ENQUIRY_TO_EMAIL` is optional and defaults to the public contact
 address below. Never put these values in client-side files.
 
+The person who enquired also gets a short confirmation email with fixed wording
+(nothing they typed is echoed back).
+
+## Book a call
+
+`book-a-call.html` (with `booking.js`) shows a calendar of free 30-minute slots
+and books one through `/api/booking` (`api/booking.js`). Opening hours are
+09:00 to 17:00 UK time, Monday to Friday, excluding UK bank holidays, from 12
+hours ahead up to 4 weeks ahead. Optional overrides: `BOOKING_TIMEZONE`,
+`BOOKING_START_HOUR`, `BOOKING_END_HOUR`, `BOOKING_MIN_NOTICE_HOURS`,
+`BOOKING_HORIZON_DAYS`.
+
+The function works in two modes:
+
+- **Google Calendar connected** (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`,
+  `GOOGLE_REFRESH_TOKEN`, optional `GOOGLE_CALENDAR_ID`, default `primary`):
+  times already busy in the calendar are hidden, a booking creates an event with
+  a Google Meet link, Google emails the visitor the invitation, and the page and
+  confirmation email show the Meet link.
+- **Not connected, or Google unreachable**: the booking is emailed to the team
+  as a request, and the visitor is told a Meet invitation will follow.
+
+The team always gets an email with the details; the visitor always gets a
+confirmation email. Only fixed text, the time and the Meet link go to the
+visitor's address.
+
+To connect Google Calendar (once):
+
+1. In Google Cloud Console (the project used by the Business Hub is fine),
+   enable the **Google Calendar API**.
+2. Under **APIs & Services > Credentials**, create an **OAuth client ID** of type
+   **Desktop app**.
+3. On the **OAuth consent screen**, set the publishing status to **In
+   production**. In "Testing", Google expires the connection after 7 days. You may
+   see "Google hasn't verified this app" when signing in: choose **Advanced**
+   and continue; only the company account signs in.
+4. From this folder run
+   `node scripts/connect-google-calendar.mjs --client-id <id> --client-secret <secret>`
+   and sign in with the Google account whose calendar should hold the calls.
+   The script saves the three values to Vercel (Production).
+5. Redeploy: `npx vercel@latest deploy --prod --yes`.
+
 ## Facts the site relies on
 
 Contact: client_support@ciasecuredgrc.com. Email is the only enquiry channel:

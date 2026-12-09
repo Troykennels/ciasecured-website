@@ -51,7 +51,7 @@
 </div>
 <div class="nav-tools">
 <button class="quiet" type="button" data-site-search hidden aria-label="Search this site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="search-label">Search</span></button>
-<a class="btn btn-line btn-small" href="contact.html#interest=A%20call%20to%20talk%20it%20through">Book a call</a>
+<a class="btn btn-line btn-small" href="book-a-call.html">Book a call</a>
 <a class="btn btn-small" href="contact.html#interest=A%20proposal">Get a proposal</a>
 </div>
 </nav>
@@ -61,7 +61,7 @@
 <section class="slider" aria-roledescription="carousel" aria-label="Highlights">
 <div class="slides">
 <div class="slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 4">
-<picture><source media="(max-width: 900px)" srcset="assets/photos/slide-engineer-1280.jpg"><img src="assets/photos/slide-engineer.jpg" alt="" width="2560" height="1709" fetchpriority="high"></picture>
+<picture><source media="(max-width: 900px)" srcset="assets/photos/slide-engineer-1280.jpg"><img src="assets/photos/slide-engineer.jpg" alt="" width="2560" height="1709" style="object-position: 70% 12%" fetchpriority="high"></picture>
 <div class="wrap slide-inner"><div class="slide-panel">
 <h1 class="slide-title big"><span>Scope it.</span><span>Fix it.</span><span class="hl">Prove it.</span></h1>
 <div class="slide-copy"><p>CIASecured gets growing businesses ready for ISO/IEC 27001, ISO/IEC 42001, ISO/IEC 27701 and other security and privacy requirements. We work alongside your team, so the controls still run after we leave.</p>
@@ -69,7 +69,7 @@
 </div></div>
 </div>
 <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4" inert>
-<picture><source media="(max-width: 900px)" srcset="assets/photos/slide-review-1280.jpg"><img src="assets/photos/slide-review.jpg" alt="" width="2560" height="1709" loading="lazy"></picture>
+<picture><source media="(max-width: 900px)" srcset="assets/photos/slide-review-1280.jpg"><img src="assets/photos/slide-review.jpg" alt="" width="2560" height="1709" style="object-position: 60% 22%" loading="lazy"></picture>
 <div class="wrap slide-inner"><div class="slide-panel">
 <h2 class="slide-title">ISO/IEC 27001, explained step by step.</h2>
 <div class="slide-copy"><p>What the standard asks for, how to implement it, and what the auditor checks at Stage 1 and Stage 2.</p>
@@ -77,7 +77,7 @@
 </div></div>
 </div>
 <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4" inert>
-<picture><source media="(max-width: 900px)" srcset="assets/photos/slide-analyst-1280.jpg"><img src="assets/photos/slide-analyst.jpg" alt="" width="2560" height="1709" loading="lazy"></picture>
+<picture><source media="(max-width: 900px)" srcset="assets/photos/slide-analyst-1280.jpg"><img src="assets/photos/slide-analyst.jpg" alt="" width="2560" height="1709" style="object-position: 75% 18%" loading="lazy"></picture>
 <div class="wrap slide-inner"><div class="slide-panel">
 <h2 class="slide-title">Using AI? Govern it with ISO/IEC 42001.</h2>
 <div class="slide-copy"><p>How to assess AI risks and impacts, control the AI life cycle and prepare for certification.</p>
@@ -85,7 +85,7 @@
 </div></div>
 </div>
 <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4" inert>
-<picture><source media="(max-width: 900px)" srcset="assets/photos/slide-datacentre-1280.jpg"><img src="assets/photos/slide-datacentre.jpg" alt="" width="2560" height="1709" loading="lazy"></picture>
+<picture><source media="(max-width: 900px)" srcset="assets/photos/slide-datacentre-1280.jpg"><img src="assets/photos/slide-datacentre.jpg" alt="" width="2560" height="1709" style="object-position: 80% 30%" loading="lazy"></picture>
 <div class="wrap slide-inner"><div class="slide-panel">
 <h2 class="slide-title">Show you handle personal data properly with ISO/IEC 27701.</h2>
 <div class="slide-copy"><p>Build a privacy information management system on its own or alongside ISO/IEC 27001.</p>
@@ -113,7 +113,7 @@
 <p>Customers, tenders and regulators now ask for proof that you protect data and use AI responsibly. In a growing business, that work usually lands on someone who already has a full-time role.</p>
 <p>We take the weight off. We work out what actually applies to you, close the gaps with your team and organise the evidence so a customer or an auditor can follow it.</p>
 <p>We are a UK consultancy working with organisations in the UK and internationally.</p>
-<div class="actions"><a class="btn" href="#conversation" data-plan="A proposal">Get a proposal</a><a class="btn btn-ink" href="#conversation" data-plan="A call to talk it through">Book a call</a></div>
+<div class="actions"><a class="btn" href="#conversation" data-plan="A proposal">Get a proposal</a><a class="btn btn-ink" href="book-a-call.html">Book a free call</a></div>
 </div>
 </div>
 </section>
@@ -187,6 +187,11 @@
 <li><strong>A useful first reply</strong><span>We reply by email to understand your situation and arrange a call if it helps.</span></li>
 <li><strong>No commitment</strong><span>Nothing is agreed until you accept a written proposal.</span></li>
 </ul>
+<div class="call-teaser" data-next-slots>
+<div class="call-teaser-head"><span class="call-teaser-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.5" width="12.5" height="11" rx="2"/><path d="m15.5 10.5 5-3v9l-5-3"/></svg></span><div><p class="call-teaser-title">Prefer to talk it through?</p><p class="call-teaser-sub">Book a free 30-minute Google Meet call.</p></div></div>
+<ul class="slot-chips" hidden></ul>
+<a class="btn btn-light btn-small" href="book-a-call.html">Choose a time</a>
+</div>
 <ul class="contact-lines">
 <li><span>Prefer email?</span><a href="mailto:client_support@ciasecuredgrc.com">client_support@ciasecuredgrc.com</a></li>
 </ul>

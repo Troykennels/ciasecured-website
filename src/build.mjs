@@ -50,6 +50,10 @@ const ICON = {
   guide: svg('<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6Z"/><path d="M9 10h6M9 13.5h4"/>', 1.6),
   tick: svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>', 2.6),
   search: svg('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>'),
+  clock: svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', 1.8),
+  video: svg('<rect x="3" y="6.5" width="12.5" height="11" rx="2"/><path d="m15.5 10.5 5-3v9l-5-3"/>', 1.8),
+  globe: svg('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5s1.1-6.1 3.5-8.5Z"/>', 1.6),
+  calendar: svg('<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', 1.8),
 };
 const BRAND = '<img class="logo" src="assets/logo.png" alt="CIASecured" width="151" height="44">';
 const BRAND_WHITE = '<img class="logo" src="assets/logo-white.png" alt="CIASecured" width="151" height="44">';
@@ -81,7 +85,7 @@ function header(current) {
 </div>
 <div class="nav-tools">
 <button class="quiet" type="button" data-site-search hidden aria-label="Search this site">${ICON.search}<span class="search-label">Search</span></button>
-<a class="btn btn-line btn-small" href="${interestHref('A call to talk it through')}">Book a call</a>
+<a class="btn btn-line btn-small" href="book-a-call.html"${here('book-a-call.html')}>Book a call</a>
 <a class="btn btn-small" href="${interestHref('A proposal')}">Get a proposal</a>
 </div>
 </nav>
@@ -96,7 +100,7 @@ function closing(interest) {
 <div>
 <h2 id="closing-title">Tell us where you are, and where you need to get to.</h2>
 <p>A few lines is enough to start. Your enquiry comes straight to our inbox and we reply by email.</p>
-<div class="actions"><a class="btn btn-light" href="${href}">Start a conversation</a><a class="btn btn-line" href="mailto:${SITE.email}">Email us</a></div>
+<div class="actions"><a class="btn btn-light" href="${href}">Start a conversation</a><a class="btn btn-line" href="book-a-call.html">Book a free call</a></div>
 </div>
 <div class="contact-card">
 <ul class="contact-lines">
@@ -158,7 +162,7 @@ const ORGANISATION = {
 };
 
 const pages = [];
-function page({ file, title, description, current, body, interest, closingBand = true, canonical, index = true, preload }) {
+function page({ file, title, description, current, body, interest, closingBand = true, canonical, index = true, preload, scripts = [] }) {
   const url = urlFor(canonical || file);
   const share = index ? `<link rel="canonical" href="${url}">
 <meta property="og:type" content="website">
@@ -189,7 +193,8 @@ ${preload ? `<link rel="preload" href="${preload}" as="image" fetchpriority="hig
 <link rel="preload" href="assets/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <script src="site.js" defer></script>
-</head>
+${scripts.map((src) => `<script src="${src}" defer></script>
+`).join('')}</head>
 <body>
 ${header(current ?? file)}
 <main id="main">
@@ -279,16 +284,16 @@ const directContacts = `<ul class="direct">
 /* ---------------- Home ---------------- */
 // Homepage slides: sharp, untinted photos with a solid text panel.
 const SLIDES = [
-  { photo: 'slide-engineer', h1: true, title: '<span>Scope it.</span><span>Fix it.</span><span class="hl">Prove it.</span>',
+  { photo: 'slide-engineer', focus: '70% 12%', h1: true, title: '<span>Scope it.</span><span>Fix it.</span><span class="hl">Prove it.</span>',
     text: 'CIASecured gets growing businesses ready for ISO/IEC 27001, ISO/IEC 42001, ISO/IEC 27701 and other security and privacy requirements. We work alongside your team, so the controls still run after we leave.',
     actions: [['#conversation', 'Get a proposal', 'A proposal'], ['#services', 'Our services']] },
-  { photo: 'slide-review', title: 'ISO/IEC 27001, explained step by step.',
+  { photo: 'slide-review', focus: '60% 22%', title: 'ISO/IEC 27001, explained step by step.',
     text: 'What the standard asks for, how to implement it, and what the auditor checks at Stage 1 and Stage 2.',
     actions: [['iso-27001-guide.html', 'Read the ISO 27001 guide'], ['certification-process.html', 'How certification works']] },
-  { photo: 'slide-analyst', title: 'Using AI? Govern it with ISO/IEC 42001.',
+  { photo: 'slide-analyst', focus: '75% 18%', title: 'Using AI? Govern it with ISO/IEC 42001.',
     text: 'How to assess AI risks and impacts, control the AI life cycle and prepare for certification.',
     actions: [['iso-42001-guide.html', 'Read the ISO 42001 guide'], ['implementation-techniques.html', 'Implementation techniques']] },
-  { photo: 'slide-datacentre', title: 'Show you handle personal data properly with ISO/IEC 27701.',
+  { photo: 'slide-datacentre', focus: '80% 30%', title: 'Show you handle personal data properly with ISO/IEC 27701.',
     text: 'Build a privacy information management system on its own or alongside ISO/IEC 27001.',
     actions: [['iso-27701-guide.html', 'Read the ISO 27701 guide'], ['#conversation', 'Talk to us', 'ISO/IEC 27701']] },
 ];
@@ -298,7 +303,7 @@ const slideAction = ([href, label, plan], i) => `<a class="btn${i ? ' btn-line' 
 const slider = `<section class="slider" aria-roledescription="carousel" aria-label="Highlights">
 <div class="slides">
 ${SLIDES.map((s, i) => `<div class="slide${i === 0 ? ' is-active' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${SLIDES.length}"${i === 0 ? '' : ' inert'}>
-<picture><source media="(max-width: 900px)" srcset="assets/photos/${s.photo}-1280.jpg"><img src="assets/photos/${s.photo}.jpg" alt="" width="2560" height="1709"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}></picture>
+<picture><source media="(max-width: 900px)" srcset="assets/photos/${s.photo}-1280.jpg"><img src="assets/photos/${s.photo}.jpg" alt="" width="2560" height="1709" style="object-position: ${s.focus}"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}></picture>
 <div class="wrap slide-inner"><div class="slide-panel">
 ${s.h1 ? `<h1 class="slide-title big">${s.title}</h1>` : `<h2 class="slide-title">${s.title}</h2>`}
 <div class="slide-copy"><p>${s.text}</p>
@@ -356,6 +361,13 @@ const STAGE_LINES = {
   Verify: 'Review the evidence as an auditor would, then hand over.',
 };
 
+// Homepage card: the next few free call times (filled in by site.js), linking to the booking page.
+const callTeaser = `<div class="call-teaser" data-next-slots>
+<div class="call-teaser-head"><span class="call-teaser-icon">${ICON.video}</span><div><p class="call-teaser-title">Prefer to talk it through?</p><p class="call-teaser-sub">Book a free 30-minute Google Meet call.</p></div></div>
+<ul class="slot-chips" hidden></ul>
+<a class="btn btn-light btn-small" href="book-a-call.html">Choose a time</a>
+</div>`;
+
 const stripLinks = (hidden) => FW.map((f) => `<li><a href="${f.href}"${hidden ? ' tabindex="-1"' : ''}>${esc(f.label)}</a></li>`).join('');
 
 page({
@@ -379,7 +391,7 @@ page({
 <p>Customers, tenders and regulators now ask for proof that you protect data and use AI responsibly. In a growing business, that work usually lands on someone who already has a full-time role.</p>
 <p>We take the weight off. We work out what actually applies to you, close the gaps with your team and organise the evidence so a customer or an auditor can follow it.</p>
 <p>We are a UK consultancy working with organisations in the UK and internationally.</p>
-<div class="actions"><a class="btn" href="#conversation" data-plan="A proposal">Get a proposal</a><a class="btn btn-ink" href="#conversation" data-plan="A call to talk it through">Book a call</a></div>
+<div class="actions"><a class="btn" href="#conversation" data-plan="A proposal">Get a proposal</a><a class="btn btn-ink" href="book-a-call.html">Book a free call</a></div>
 </div>
 </div>
 </section>
@@ -445,6 +457,7 @@ ${TRUST.map((t, i) => `<div class="trust-panel" role="tabpanel" id="trust-${t.id
 <li><strong>A useful first reply</strong><span>We reply by email to understand your situation and arrange a call if it helps.</span></li>
 <li><strong>No commitment</strong><span>Nothing is agreed until you accept a written proposal.</span></li>
 </ul>
+${callTeaser}
 <ul class="contact-lines">
 <li><span>Prefer email?</span><a href="mailto:${SITE.email}">${SITE.email}</a></li>
 </ul>
@@ -839,6 +852,159 @@ ${otherGuides(`${CERTIFICATION.slug}.html`)}
 </div></section>`,
 });
 
+/* ---------------- Book a call ---------------- */
+const BOOKING_FAQ = [
+  ['Is the call really free?', 'Yes. The introductory call is free and there is no obligation. Nothing is agreed until you accept a written proposal.'],
+  ['Who will I speak to?', 'A CIASecured consultant who works on security and privacy compliance projects, not a salesperson.'],
+  ['What should I prepare?', 'Nothing is required. If a customer has sent you a security questionnaire or a list of requirements, have it to hand, as it helps us see what is being asked.'],
+  ['Do I need to know which standard I need?', 'No. Many calls start with a customer request or a tender question. Working out what applies to you is part of the conversation.'],
+  ['How do I join?', 'Through Google Meet in any modern browser, on a computer or a phone. You do not need a Google account or any software. The link is shown when you book and is in your confirmation email.'],
+  [`Can I change or cancel the time?`, `Yes. Reply to your confirmation email, or write to <a href="mailto:${SITE.email}">${SITE.email}</a>, and we will find another slot.`],
+];
+
+page({
+  file: 'book-a-call.html',
+  title: 'Book a free call | CIASecured',
+  description: 'Book a free 30-minute introductory call with CIASecured. Pick a time that suits you and get a Google Meet link straight away.',
+  closingBand: false,
+  scripts: ['booking.js'],
+  body: `<section class="book-hero">
+<div class="wrap">
+${crumbs([['book-a-call.html', 'Book a call']])}
+<div class="book-hero-grid">
+<div>
+<p class="eyebrow-pill">Free introductory call</p>
+<h1>Talk it through with a compliance specialist.</h1>
+<p class="lead">Pick a time that suits you. You get a Google Meet link straight away, and the call is free with no obligation.</p>
+</div>
+<ul class="book-facts">
+<li><span class="ico">${ICON.clock}</span><strong>30 minutes</strong><span>Long enough to understand where you are</span></li>
+<li><span class="ico">${ICON.video}</span><strong>Google Meet</strong><span>Join from any browser, nothing to install</span></li>
+<li><span class="ico">${ICON.shield}</span><strong>No obligation</strong><span>Nothing is agreed until you accept a proposal</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="book-stage" aria-label="Booking">
+<div class="wrap">
+<div class="booker" data-booker>
+<aside class="booker-side">
+<img class="booker-logo" src="assets/favicon.png" alt="" width="44" height="44">
+<p class="booker-kicker">CIASecured</p>
+<h2 class="booker-name">Introductory call</h2>
+<ul class="booker-meta">
+<li>${ICON.clock}<span>30 minutes</span></li>
+<li>${ICON.video}<span>Google Meet video call</span></li>
+<li class="booker-picked" hidden>${ICON.calendar}<span data-picked-text></span></li>
+<li>${ICON.globe}<span data-zone-text>Times in your time zone</span></li>
+</ul>
+<div class="booker-agenda">
+<h3>What we will cover</h3>
+<ol>
+<li>What is driving it: a customer, a tender or a regulator</li>
+<li>Where you are today, and what already works</li>
+<li>A sensible first step, and what it would involve</li>
+</ol>
+</div>
+<ol class="booker-steps" aria-label="Booking steps">
+<li data-step-dot="pick" aria-current="step"><span>1</span>Choose a time</li>
+<li data-step-dot="details"><span>2</span>Your details</li>
+<li data-step-dot="done"><span>3</span>Confirmed</li>
+</ol>
+</aside>
+
+<div class="booker-main">
+<div class="booker-step" data-step="pick">
+<div class="booker-pick">
+<div class="cal">
+<div class="cal-head">
+<h2 class="cal-title" id="cal-title" aria-live="polite">Choose a day</h2>
+<div class="cal-nav"><button class="cal-prev" type="button" aria-label="Previous month" disabled></button><button class="cal-next" type="button" aria-label="Next month" disabled></button></div>
+</div>
+<div class="cal-body" aria-busy="true">
+<table class="cal-grid" aria-labelledby="cal-title">
+<thead><tr><th scope="col" abbr="Monday">Mon</th><th scope="col" abbr="Tuesday">Tue</th><th scope="col" abbr="Wednesday">Wed</th><th scope="col" abbr="Thursday">Thu</th><th scope="col" abbr="Friday">Fri</th><th scope="col" abbr="Saturday">Sat</th><th scope="col" abbr="Sunday">Sun</th></tr></thead>
+<tbody>${Array.from({ length: 5 }, () => `<tr>${'<td><span class="cal-skel"></span></td>'.repeat(7)}</tr>`).join('')}</tbody>
+</table>
+</div>
+<div class="cal-zone">
+<label for="booking-zone">${ICON.globe}<span>Time zone</span></label>
+<select id="booking-zone"></select>
+</div>
+</div>
+<div class="times" aria-live="polite">
+<h3 class="times-title">Pick a day</h3>
+<p class="times-hint">Days with free times are highlighted. Times are shown in your time zone.</p>
+<div class="times-list"></div>
+</div>
+</div>
+<div class="booker-problem" role="alert" hidden><p></p><button class="btn btn-small" type="button" data-retry>Try again</button></div>
+</div>
+
+<div class="booker-step" data-step="details" hidden>
+<button class="booker-back" type="button">Change time</button>
+<h2 class="step-title" tabindex="-1">Your details</h2>
+<p class="details-when" data-picked-long></p>
+<form class="booking-form" novalidate>
+<div class="field-row">
+<div class="field"><label for="b-first">First name</label><input id="b-first" name="first" autocomplete="given-name" required maxlength="80"></div>
+<div class="field"><label for="b-last">Last name</label><input id="b-last" name="last" autocomplete="family-name" required maxlength="80"></div>
+</div>
+<div class="field-row">
+<div class="field"><label for="b-email">Work email</label><input id="b-email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+<div class="field"><label for="b-company">Organisation</label><input id="b-company" name="company" autocomplete="organization" required maxlength="120"></div>
+</div>
+<div class="field"><label for="b-topic">What would you like to talk about? <span class="opt">(optional)</span></label>
+<select id="b-topic" name="topic"><option value="">Choose one</option>${TOPICS.map((t) => `<option>${esc(t)}</option>`).join('')}</select></div>
+<div class="field"><label for="b-info">Anything we should know before the call? <span class="opt">(optional)</span></label><textarea id="b-info" name="info" maxlength="1000" placeholder="For example: a customer has asked for ISO 27001 by the summer."></textarea></div>
+<div class="form-trap" aria-hidden="true"><label for="b-website">Leave this field empty</label><input id="b-website" name="website" tabindex="-1" autocomplete="off"></div>
+<p class="form-privacy">We use these details only to arrange and prepare for the call. <a href="website-information.html">How we handle your details</a></p>
+<p class="form-status" role="alert" hidden></p>
+<button class="btn" type="submit">Confirm booking</button>
+</form>
+</div>
+
+<div class="booker-step booker-done" data-step="done" hidden>
+<div class="done-burst"><span class="tick">${ICON.tick}</span></div>
+<h2 class="step-title" tabindex="-1" data-done-title>You are booked</h2>
+<p class="done-when" data-done-when></p>
+<div class="meet-box" hidden>
+<div class="meet-box-text"><span>Join with Google Meet</span><a class="meet-link" href="#" target="_blank" rel="noopener"></a></div>
+<div class="meet-box-actions"><button class="btn btn-line btn-small" type="button" data-copy-meet>Copy link</button><a class="btn btn-small" data-join-meet href="#" target="_blank" rel="noopener">Join call</a></div>
+</div>
+<p class="done-note" data-done-note></p>
+<div class="done-next">
+<h3>Make the most of your call</h3>
+<div class="prep-cards" data-prep></div>
+</div>
+<button class="text-btn booker-again" type="button">Book another time</button>
+</div>
+</div>
+</div>
+<p class="book-alt">Prefer to write? <a class="link" href="contact.html">Send an enquiry</a> or email <a class="link" href="mailto:${SITE.email}">${SITE.email}</a>.</p>
+</div>
+</section>
+
+<section class="section bg-white" aria-labelledby="expect-title">
+<div class="wrap">
+<div class="head split"><div><h2 id="expect-title">What to expect</h2></div><p>A short, practical conversation. You leave knowing what applies to you and what a sensible first step looks like, whether or not we work together.</p></div>
+<ol class="expect">
+<li><span class="num">1</span><h3>Before the call</h3><p>You get a confirmation email and a calendar invitation with the Google Meet link. If something comes up, reply and we will move it.</p></li>
+<li><span class="num">2</span><h3>On the call</h3><p>We listen first: what is driving the requirement, who is asking, by when, and what you already have in place.</p></li>
+<li><span class="num">3</span><h3>After the call</h3><p>We follow up by email with what we heard and, if it helps, a written proposal with a fixed scope and fee.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="section bg-mist" aria-labelledby="book-faq-title">
+<div class="wrap cols-2">
+<div><h2 id="book-faq-title">Questions about the call</h2><p class="muted" style="margin-top:14px">Anything else? Email <a class="link" href="mailto:${SITE.email}">${SITE.email}</a>.</p></div>
+${faqBlock(BOOKING_FAQ)}
+</div>
+</section>`,
+});
+
 /* ---------------- Write ---------------- */
 const seen = new Set();
 for (const p of pages) {
@@ -846,7 +1012,7 @@ for (const p of pages) {
   seen.add(p.file);
   writeFileSync(join(ROOT, p.file), p.html, 'utf8');
 }
-const order = ['resources.html', 'iso-27001-guide.html', 'iso-42001-guide.html', 'iso-27701-guide.html', 'services.html', 'solutions.html', 'audit-compliance.html', 'third-party-risk-management.html', 'pricing.html', 'contact.html'];
+const order = ['resources.html', 'iso-27001-guide.html', 'iso-42001-guide.html', 'iso-27701-guide.html', 'services.html', 'solutions.html', 'audit-compliance.html', 'third-party-risk-management.html', 'pricing.html', 'contact.html', 'book-a-call.html'];
 const searchIndex = pages.filter((p) => p.index).map((p) => ({ title: p.title.replace(/ \| CIASecured$/, '').replace(/^CIASecured \| /, ''), description: p.description, url: p.file }))
   .sort((a, b) => ((order.indexOf(a.url) + 1 || 99) - (order.indexOf(b.url) + 1 || 99)));
 writeFileSync(join(ROOT, 'assets', 'site-index.json'), JSON.stringify(searchIndex, null, 2) + '\n', 'utf8');
@@ -856,7 +1022,7 @@ writeFileSync(join(ROOT, 'assets', 'site-index.json'), JSON.stringify(searchInde
 const today = new Date().toISOString().slice(0, 10);
 const canonicalOf = (p) => (p.html.match(/rel="canonical" href="([^"]+)"/) || [])[1];
 const listed = pages.filter((p) => p.index && canonicalOf(p) === urlFor(p.file));
-const priority = (f) => (f === 'index.html' ? '1.0' : SERVICES.some((s) => `${s.slug}.html` === f) || ['services.html', 'solutions.html', 'contact.html', 'pricing.html', 'resources.html', 'iso-27001-guide.html', 'iso-42001-guide.html', 'iso-27701-guide.html', 'certification-process.html', 'implementation-techniques.html'].includes(f) ? '0.8' : '0.6');
+const priority = (f) => (f === 'index.html' ? '1.0' : SERVICES.some((s) => `${s.slug}.html` === f) || ['services.html', 'solutions.html', 'contact.html', 'book-a-call.html', 'pricing.html', 'resources.html', 'iso-27001-guide.html', 'iso-42001-guide.html', 'iso-27701-guide.html', 'certification-process.html', 'implementation-techniques.html'].includes(f) ? '0.8' : '0.6');
 writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${listed.map((p) => `  <url><loc>${urlFor(p.file)}</loc><lastmod>${today}</lastmod><priority>${priority(p.file)}</priority></url>`).join('\n')}

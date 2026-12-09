@@ -1,91 +1,18 @@
 "use strict";
 
-const crypto = require("node:crypto");
+const { CONTACT_EMAIL, TOPICS, respond, rejectRequest, parseBody, clean, validEmail, buildMessage, mailConfig, send } = require("./_mail");
 
-const CONTACT_EMAIL = "client_support@ciasecuredgrc.com";
-const MAX_BODY_BYTES = 8192;
 const PARTNERSHIPS = new Set([
   "Managed service provider",
   "Technology partner",
   "Independent assurance professional",
   "Other collaboration",
 ]);
-// Must match TOPICS in src/build.mjs.
-const TOPICS = new Set([
-  "ISO/IEC 27001",
-  "ISO/IEC 42001",
-  "ISO/IEC 27701",
-  "SOC 2",
-  "GDPR or UK GDPR",
-  "Supplier (third-party) risk",
-  "Another framework",
-  "Not sure yet",
-]);
 const SUBJECTS = {
   contact: "New CIASecured website enquiry",
   pricing: "New CIASecured proposal enquiry",
   partnership: "New CIASecured partnership enquiry",
 };
-
-function respond(res, status, body) {
-  res.setHeader("Content-Type", "application/json; charset=utf-8");
-  res.setHeader("Cache-Control", "no-store");
-  res.setHeader("X-Content-Type-Options", "nosniff");
-  res.statusCode = status;
-  res.end(JSON.stringify(body));
-}
-
-function readBody(req) {
-  if (typeof req.body === "string" || Buffer.isBuffer(req.body)) {
-    return JSON.parse(req.body.toString("utf8"));
-  }
-  return req.body;
-}
-
-function clean(value, maxLength, allowNewlines = false) {
-  if (typeof value !== "string") return "";
-  const text = value.trim();
-  const controls = allowNewlines ? /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/ : /[\u0000-\u001f\u007f]/;
-  if (text.length > maxLength || controls.test(text)) return null;
-  return text;
-}
-
-// RFC 2047 encoding for a header that may hold non-ASCII text (the organisation name in the subject).
-function encodeHeader(text) {
-  return /^[\x20-\x7e]*$/.test(text) ? text : `=?UTF-8?B?${Buffer.from(text, "utf8").toString("base64")}?=`;
-}
-
-// A plain-text email in the format the CIASecured mail relay (hub.ciasecuredgrc.com/api/mail_relay) accepts.
-function buildMessage({ from, fromName = "CIASecured website", to, replyTo, subject, text, extraHeaders = [] }) {
-  const body = Buffer.from(text, "utf8").toString("base64").replace(/.{76}/g, "$&\r\n");
-  return [
-    `From: ${fromName} <${from}>`,
-    `To: ${to}`,
-    `Reply-To: ${replyTo}`,
-    `Subject: ${encodeHeader(subject)}`,
-    `Date: ${new Date().toUTCString().replace("GMT", "+0000")}`,
-    `Message-ID: <${crypto.randomUUID()}@ciasecuredgrc.com>`,
-    "MIME-Version: 1.0",
-    "Content-Type: text/plain; charset=utf-8",
-    "Content-Transfer-Encoding: base64",
-    ...extraHeaders,
-    "",
-    body,
-    "",
-  ].join("\r\n");
-}
-
-// Signed like the CIASecured app does: HMAC-SHA256 over "<timestamp>.<body>" with the shared relay secret.
-function relayRequest(secret, payload) {
-  const body = JSON.stringify(payload);
-  const stamp = String(Math.floor(Date.now() / 1000));
-  const signature = crypto.createHmac("sha256", secret).update(`${stamp}.${body}`).digest("hex");
-  return {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "X-Mail-Timestamp": stamp, "X-Mail-Signature": signature },
-    body,
-  };
-}
 
 // The acknowledgement sent to the person who enquired. Its wording is fixed: nothing typed into the form is
 // echoed back, so the form cannot be used to send someone else's words to an address of their choosing.
@@ -99,6 +26,8 @@ function acknowledgement(replyTo) {
     "",
     `If you want to add anything in the meantime, reply to this email or write to ${replyTo}.`,
     "",
+    "If you would rather talk it through, you can book a free 30-minute call at https://ciasecuredgrc.com/book-a-call.html",
+    "",
     "If you did not send an enquiry through our website, you can ignore this email.",
     "",
     "CIASecured",
@@ -106,52 +35,14 @@ function acknowledgement(replyTo) {
   ].join("\n");
 }
 
-function relay(relayUrl, secret, from, recipient, message) {
-  return fetch(relayUrl, {
-    ...relayRequest(secret, { sender: from, recipients: [recipient], message: Buffer.from(message, "utf8").toString("base64") }),
-    signal: AbortSignal.timeout(15000),
-  });
-}
-
-function validEmail(value) {
-  return value.length <= 254 && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(value);
-}
-
 module.exports = async function enquiry(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return respond(res, 405, { error: "Use POST to send an enquiry." });
   }
-
-  const contentLength = Number(req.headers["content-length"] || 0);
-  if (contentLength > MAX_BODY_BYTES) {
-    return respond(res, 413, { error: "Your message is too long. Please shorten it and try again." });
-  }
-
-  const origin = req.headers.origin;
-  const host = req.headers.host;
-  if (origin && host) {
-    try {
-      if (new URL(origin).host !== host) {
-        return respond(res, 403, { error: "This enquiry could not be accepted. Please reload the page and try again." });
-      }
-    } catch {
-      return respond(res, 403, { error: "This enquiry could not be accepted. Please reload the page and try again." });
-    }
-  }
-
-  let body;
-  try {
-    body = readBody(req);
-  } catch {
-    return respond(res, 400, { error: "We couldn't read the form. Please check the details and try again." });
-  }
-  if (!body || typeof body !== "object" || Array.isArray(body)) {
-    return respond(res, 400, { error: "Please complete the form and try again." });
-  }
-  if (Buffer.byteLength(JSON.stringify(body), "utf8") > MAX_BODY_BYTES) {
-    return respond(res, 413, { error: "Your message is too long. Please shorten it and try again." });
-  }
+  if (rejectRequest(req, res)) return;
+  const body = parseBody(req, res);
+  if (!body) return;
 
   if (typeof body.website === "string" && body.website.trim()) {
     return respond(res, 202, { ok: true });
@@ -184,17 +75,12 @@ module.exports = async function enquiry(req, res) {
     return respond(res, 400, { error: "Choose a valid partnership area or leave it blank." });
   }
 
-  const relayUrl = process.env.MAIL_RELAY_URL;
-  const secret = process.env.MAIL_RELAY_SECRET;
-  const from = process.env.ENQUIRY_FROM_EMAIL;
-  const to = process.env.ENQUIRY_TO_EMAIL || CONTACT_EMAIL;
-  if (!relayUrl || !secret || !from) {
+  const mail = mailConfig();
+  if (mail.error) {
+    if (mail.error === "invalid") console.error("Enquiry email delivery is misconfigured: sender or recipient address is invalid.");
     return respond(res, 503, { error: `Enquiries are temporarily unavailable. Please email ${CONTACT_EMAIL}.` });
   }
-  if (!validEmail(from) || !validEmail(to) || !relayUrl.startsWith("https://")) {
-    console.error("Enquiry email delivery is misconfigured: sender or recipient address is invalid.");
-    return respond(res, 503, { error: `Enquiries are temporarily unavailable. Please email ${CONTACT_EMAIL}.` });
-  }
+  const { from, to } = mail;
 
   const lines = [
     `Name: ${first} ${last}`,
@@ -210,7 +96,7 @@ module.exports = async function enquiry(req, res) {
 
   try {
     const message = buildMessage({ from, to, replyTo: email, subject: `${SUBJECTS[kind]}: ${company}`, text: lines.join("\n") });
-    const delivery = await relay(relayUrl, secret, from, to, message);
+    const delivery = await send(mail, to, message);
     if (!delivery.ok) {
       console.error("Enquiry email relay rejected a message.", { status: delivery.status });
       return respond(res, 502, { error: "We couldn't send your enquiry just now. Please try again or email us directly." });
@@ -232,7 +118,7 @@ module.exports = async function enquiry(req, res) {
       text: acknowledgement(to),
       extraHeaders: ["Auto-Submitted: auto-replied"],
     });
-    const delivery = await relay(relayUrl, secret, from, email, message);
+    const delivery = await send(mail, email, message);
     confirmationSent = delivery.ok;
     if (!delivery.ok) console.error("Enquiry acknowledgement was rejected by the mail relay.", { status: delivery.status });
   } catch (error) {

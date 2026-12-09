@@ -301,6 +301,33 @@
     }
   }
 
+  /* ---------- Homepage: the next free call times, linking to the booking page ---------- */
+  const teaser = $("[data-next-slots]");
+  if (teaser) {
+    fetch("/api/booking", { headers: { Accept: "application/json" } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data || !Array.isArray(data.slots) || !data.slots.length) return;
+        let zone;
+        try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { zone = undefined; }
+        const day = new Intl.DateTimeFormat("en-GB", { timeZone: zone, weekday: "short", day: "numeric", month: "short" });
+        const time = new Intl.DateTimeFormat("en-GB", { timeZone: zone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+        const picks = [];
+        const seen = new Set();
+        for (const iso of data.slots) {
+          const label = day.format(new Date(iso));
+          if (seen.has(label)) continue;
+          seen.add(label);
+          picks.push(iso);
+          if (picks.length === 3) break;
+        }
+        const list = $(".slot-chips", teaser);
+        list.innerHTML = picks.map((iso) => `<li><a href="book-a-call.html#slot=${encodeURIComponent(iso)}" aria-label="Book ${day.format(new Date(iso))} at ${time.format(new Date(iso))}"><span>${day.format(new Date(iso))}</span><strong>${time.format(new Date(iso))}</strong></a></li>`).join("");
+        list.hidden = false;
+      })
+      .catch(() => {});
+  }
+
   /* ---------- Simple tab groups ([data-tabs]) ---------- */
   $$("[data-tabs]").forEach((group) => {
     const list = $$('[role="tab"]', group);

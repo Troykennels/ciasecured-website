@@ -50,6 +50,11 @@
     "url": "contact.html"
   },
   {
+    "title": "Book a free call",
+    "description": "Book a free 30-minute introductory call with CIASecured. Pick a time that suits you and get a Google Meet link straight away.",
+    "url": "book-a-call.html"
+  },
+  {
     "title": "Security, AI and privacy compliance consultancy",
     "description": "UK consultancy helping organisations implement and certify ISO/IEC 27001, ISO/IEC 42001, ISO/IEC 27701 and other security and privacy requirements, with free guides to each standard.",
     "url": "index.html"
