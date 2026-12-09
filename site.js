@@ -263,11 +263,11 @@
     const slides = $$(".slide", slider);
     const dots = $$(".slider-dots button", slider);
     const controls = $(".slider-controls", slider);
-    const pauseButton = $(".slider-pause", slider);
     const track = $(".slides", slider);
     let current = 0;
     let timer = null;
-    let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Slides move on their own, except for visitors who ask their device for reduced motion.
+    const paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let held = false;
     const show = (i) => {
       current = (i + slides.length) % slides.length;
@@ -289,8 +289,7 @@
       $(".slider-prev", slider).addEventListener("click", () => go(current - 1));
       $(".slider-next", slider).addEventListener("click", () => go(current + 1));
       dots.forEach((d, n) => d.addEventListener("click", () => go(n)));
-      const label = () => { pauseButton.textContent = paused ? "Play" : "Pause"; };
-      pauseButton.addEventListener("click", () => { paused = !paused; label(); paused ? stop() : start(); });
+      // Hovering over the slider or moving into it with the keyboard holds the current slide.
       slider.addEventListener("mouseenter", () => { held = true; stop(); });
       slider.addEventListener("mouseleave", () => { held = false; start(); });
       slider.addEventListener("focusin", () => { held = true; stop(); });
@@ -298,7 +297,6 @@
       document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
       // Load the other slides' photos once the page has loaded, so they are ready to show.
       addEventListener("load", () => $$("img[loading=lazy]", slider).forEach((img) => { img.loading = "eager"; }));
-      label();
       start();
     }
   }

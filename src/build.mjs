@@ -301,8 +301,8 @@ ${SLIDES.map((s, i) => `<div class="slide${i === 0 ? ' is-active' : ''}" role="g
 <picture><source media="(max-width: 900px)" srcset="assets/photos/${s.photo}-1280.jpg"><img src="assets/photos/${s.photo}.jpg" alt="" width="2560" height="1709"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}></picture>
 <div class="wrap slide-inner"><div class="slide-panel">
 ${s.h1 ? `<h1 class="slide-title big">${s.title}</h1>` : `<h2 class="slide-title">${s.title}</h2>`}
-<p>${s.text}</p>
-<div class="actions">${s.actions.map(slideAction).join('')}</div>
+<div class="slide-copy"><p>${s.text}</p>
+<div class="actions">${s.actions.map(slideAction).join('')}</div></div>
 </div></div>
 </div>`).join('\n')}
 </div>
@@ -310,7 +310,6 @@ ${s.h1 ? `<h1 class="slide-title big">${s.title}</h1>` : `<h2 class="slide-title
 <button class="slider-prev" type="button" aria-label="Previous slide"></button>
 <div class="slider-dots">${SLIDES.map((_, i) => `<button type="button" aria-label="Show slide ${i + 1}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}</div>
 <button class="slider-next" type="button" aria-label="Next slide"></button>
-<button class="slider-pause" type="button" aria-pressed="false">Pause</button>
 </div>
 </section>`;
 
@@ -366,13 +365,6 @@ page({
   closingBand: false,
   preload: photo(SLIDES[0].photo),
   body: `${slider}
-
-<section class="section bg-white" id="resources" aria-labelledby="resources-title">
-<div class="wrap">
-<div class="head split"><div><h2 id="resources-title">Resources</h2></div><p>Plain-English guides to ISO/IEC 27001, ISO/IEC 42001 and ISO/IEC 27701: what each standard asks for, how to implement it step by step, and how certification works.</p></div>
-${resourceGrid()}
-</div>
-</section>
 
 <div class="fw-strip">
 <p class="fw-strip-label">Frameworks we prepare you for</p>
