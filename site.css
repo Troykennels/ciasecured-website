@@ -823,6 +823,9 @@ dialog::backdrop { background: rgba(15, 34, 48, 0.72); }
 .about-page .page-head + .section { padding-top: clamp(16px, 2vw, 28px); }
 .about-page .head { margin-bottom: clamp(24px, 3vw, 36px); }
 .about-page .about-close { padding-top: clamp(32px, 4vw, 52px); }
+.about-page .founder { background: #fff; box-shadow: 0 24px 50px -36px rgba(9, 42, 72, 0.45); }
+.about-page .principles li, .about-page .reveal { background: var(--mist); border-color: transparent; }
+.about-page .reveal[open] { border-color: var(--rule); }
 
 /* Homepage card: next free call times */
 .call-teaser { margin: 6px 0 26px; padding: 20px; border-radius: 14px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--ink-line); display: grid; gap: 16px; justify-items: start; }

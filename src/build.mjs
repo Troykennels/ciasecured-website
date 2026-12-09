@@ -553,37 +553,7 @@ page({
   closingBand: false,
   body: `<div class="about-page">${pageHead({ bg: 'team-table', crumbItems: [['about.html', 'About']], h1: 'Security embedded in everyday work.', lead: 'Evidence that it operates in practice. CIASecured Ltd is a UK-based consultancy helping organisations strengthen information security, privacy management and AI governance.' })}
 
-<section class="section bg-ivory" aria-labelledby="purpose-title"><div class="wrap cols-even">
-<div>
-<p class="kicker">Why we exist</p>
-<h2 id="purpose-title">Implementation has to go beyond documents.</h2>
-<div class="copy" style="margin-top:20px">
-<p>Policies matter, but their value comes from what people do: how access is managed, information is protected, risks are addressed and decisions are reviewed.</p>
-<p>We connect requirements with practical controls, clear responsibilities and evidence that those controls work. Whether you are answering a customer, preparing for certification or improving what you already have, we help turn expectations into manageable actions.</p>
-</div>
-</div>
-<div class="rounded-photo"><img src="${photo('compliance-meeting')}" alt="" loading="lazy"></div>
-</div></section>
-
-<section class="section bg-white" aria-labelledby="work-title"><div class="wrap">
-<div class="head split"><div><p class="kicker">What we do</p><h2 id="work-title">Assessment to assurance, scoped around you.</h2></div><p>Gap assessments, risk management, policies and procedures, control implementation, evidence review and assurance preparation. We agree the scope around your needs, what you already have and the resources available.</p></div>
-<ul class="work-grid">${ABOUT_WORK.map(([name, text, href]) => `<li>${href ? `<a href="${href}">` : '<div>'}<h3>${esc(name)}</h3><p>${esc(text)}</p>${href ? '<span class="more">Learn more</span></a>' : '</div>'}</li>`).join('')}</ul>
-</div></section>
-
-<section class="section bg-mist" aria-labelledby="approach-title"><div class="wrap">
-<div class="head split"><div><p class="kicker">Our approach</p><h2 id="approach-title">Implementation that becomes daily practice.</h2></div><p>A completed policy is a starting point. We work alongside your team to turn it into activities people understand, carry out and can demonstrate.</p></div>
-<ol class="principles">${ABOUT_PRINCIPLES.map(([title, text], i) => `<li><span class="num">${i + 1}</span><h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}</ol>
-<details class="reveal">
-<summary>See an example: access control</summary>
-<div class="reveal-body">
-<p>An access-control policy should show up as appropriate permissions, regular access reviews and prompt removal of accounts when people leave.</p>
-<p>The supporting records should show that these activities happened, who completed them and how exceptions were handled. That is the connection we help you build between what the policy says and what actually happens.</p>
-</div>
-</details>
-<p class="callout about-note"><strong>A note on evidence.</strong> Evidence does not mean an organisation is completely secure. It shows what is working, exposes weaknesses and supports informed decisions.</p>
-</div></section>
-
-<section class="section bg-white" aria-labelledby="founder-title"><div class="wrap">
+<section class="section bg-ivory" aria-labelledby="founder-title"><div class="wrap">
 <div class="founder">
 <div class="founder-id">
 <span class="founder-avatar" aria-hidden="true">AF</span>
@@ -604,6 +574,37 @@ page({
 </div>
 </div>
 </div></section>
+
+<section class="section bg-white" aria-labelledby="purpose-title"><div class="wrap cols-even">
+<div>
+<p class="kicker">Why we exist</p>
+<h2 id="purpose-title">Implementation has to go beyond documents.</h2>
+<div class="copy" style="margin-top:20px">
+<p>Policies matter, but their value comes from what people do: how access is managed, information is protected, risks are addressed and decisions are reviewed.</p>
+<p>We connect requirements with practical controls, clear responsibilities and evidence that those controls work. Whether you are answering a customer, preparing for certification or improving what you already have, we help turn expectations into manageable actions.</p>
+</div>
+</div>
+<div class="rounded-photo"><img src="${photo('compliance-meeting')}" alt="" loading="lazy"></div>
+</div></section>
+
+<section class="section bg-mist" aria-labelledby="work-title"><div class="wrap">
+<div class="head split"><div><p class="kicker">What we do</p><h2 id="work-title">Assessment to assurance, scoped around you.</h2></div><p>Gap assessments, risk management, policies and procedures, control implementation, evidence review and assurance preparation. We agree the scope around your needs, what you already have and the resources available.</p></div>
+<ul class="work-grid">${ABOUT_WORK.map(([name, text, href]) => `<li>${href ? `<a href="${href}">` : '<div>'}<h3>${esc(name)}</h3><p>${esc(text)}</p>${href ? '<span class="more">Learn more</span></a>' : '</div>'}</li>`).join('')}</ul>
+</div></section>
+
+<section class="section bg-white" aria-labelledby="approach-title"><div class="wrap">
+<div class="head split"><div><p class="kicker">Our approach</p><h2 id="approach-title">Implementation that becomes daily practice.</h2></div><p>A completed policy is a starting point. We work alongside your team to turn it into activities people understand, carry out and can demonstrate.</p></div>
+<ol class="principles">${ABOUT_PRINCIPLES.map(([title, text], i) => `<li><span class="num">${i + 1}</span><h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}</ol>
+<details class="reveal">
+<summary>See an example: access control</summary>
+<div class="reveal-body">
+<p>An access-control policy should show up as appropriate permissions, regular access reviews and prompt removal of accounts when people leave.</p>
+<p>The supporting records should show that these activities happened, who completed them and how exceptions were handled. That is the connection we help you build between what the policy says and what actually happens.</p>
+</div>
+</details>
+<p class="callout about-note"><strong>A note on evidence.</strong> Evidence does not mean an organisation is completely secure. It shows what is working, exposes weaknesses and supports informed decisions.</p>
+</div></section>
+
 
 <section class="section dark" aria-labelledby="independent-title"><div class="wrap">
 <div class="head split"><div><h2 id="independent-title">Independent preparation and assurance</h2></div><p>We provide consultancy, implementation and readiness support. Our role is to help you understand the requirements, put appropriate arrangements in place and prepare evidence that reflects how you operate.</p></div>
