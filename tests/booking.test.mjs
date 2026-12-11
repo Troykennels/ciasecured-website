@@ -52,7 +52,7 @@ afterEach(() => {
 function configureEmail() {
   process.env.MAIL_RELAY_URL = RELAY;
   process.env.MAIL_RELAY_SECRET = "test-secret";
-  process.env.ENQUIRY_FROM_EMAIL = "client_support@ciasecuredgrc.com";
+  process.env.ENQUIRY_FROM_EMAIL = "info@ciasecuredgrc.com";
 }
 function configureGoogle() {
   process.env.GOOGLE_CLIENT_ID = "id";
@@ -175,7 +175,7 @@ test("books a Google Meet call and emails the team and the visitor", async () =>
   assert.doesNotMatch(JSON.stringify(event), /spam|Ada|Lovelace|Example Ltd/);
 
   const [team, visitor] = mailsSent();
-  assert.deepEqual(team.recipients, ["client_support@ciasecuredgrc.com"]);
+  assert.deepEqual(team.recipients, ["info@ciasecuredgrc.com"]);
   assert.equal(team.headers["Reply-To"], "ada@example.com");
   assert.match(team.text, /Organisation: Example Ltd/);
   assert.match(team.text, /https:\/\/meet\.google\.com\/abc-defg-hij/);
@@ -233,7 +233,7 @@ test("needs email delivery to take bookings", async () => {
   const start = await firstSlot();
   const response = await invoke({ method: "POST", body: { ...person, start } });
   assert.equal(response.statusCode, 503);
-  assert.match(response.body.error, /client_support@ciasecuredgrc\.com/);
+  assert.match(response.body.error, /info@ciasecuredgrc\.com/);
 });
 
 test("quietly drops submissions caught by the honeypot", async () => {

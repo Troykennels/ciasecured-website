@@ -303,16 +303,6 @@ a.btn:hover::after { transform: translateX(3px) rotate(45deg); }
 .situation .start a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Services on dark */
-.svc-grid { display: grid; gap: 18px; }
-@media (min-width: 700px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1040px) { .svc-grid { grid-template-columns: repeat(3, 1fr); } }
-.svc-card { display: flex; flex-direction: column; gap: 10px; min-height: 230px; padding: 28px; border-radius: var(--card-radius); background: var(--brand); color: #fff; text-decoration: none; transition: transform .2s ease, background-color .2s ease; }
-.svc-card:nth-child(even) { background: var(--ink-2); }
-.svc-card:hover { transform: translateY(-4px); }
-.svc-card h3 { font-family: var(--display); font-weight: 800; font-size: 1.625rem; line-height: 1.1; color: #fff; letter-spacing: -0.01em; }
-.svc-card p { color: rgba(255, 255, 255, 0.88); }
-.svc-card .more { margin-top: auto; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: rgba(255, 255, 255, 0.5); }
-.svc-card .more::after { content: " \203A"; text-decoration: none; display: inline-block; margin-left: 4px; }
 
 /* Values */
 .values-band { position: relative; overflow: hidden; }

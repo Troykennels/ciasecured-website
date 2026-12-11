@@ -286,7 +286,7 @@ const directContacts = `<ul class="direct">
 const SLIDES = [
   { photo: 'slide-engineer', focus: '70% 12%', h1: true, title: '<span>Scope it.</span><span>Fix it.</span><span class="hl">Prove it.</span>',
     text: 'CIASecured gets growing businesses ready for ISO/IEC 27001, ISO/IEC 42001, ISO/IEC 27701 and other security and privacy requirements. We work alongside your team, so the controls still run after we leave.',
-    actions: [['#conversation', 'Get a proposal', 'A proposal'], ['#services', 'Our services']] },
+    actions: [['#conversation', 'Get a proposal', 'A proposal'], ['services.html', 'Our services']] },
   { photo: 'slide-review', focus: '60% 22%', title: 'ISO/IEC 27001, explained step by step.',
     text: 'What the standard asks for, how to implement it, and what the auditor checks at Stage 1 and Stage 2.',
     actions: [['iso-27001-guide.html', 'Read the ISO 27001 guide'], ['certification-process.html', 'How certification works']] },
@@ -383,7 +383,7 @@ page({
 <div class="fw-strip-track"><ul class="fw-strip-list">${stripLinks(false)}</ul><ul class="fw-strip-list" aria-hidden="true">${stripLinks(true)}</ul></div>
 </div>
 
-<section class="section bg-mist" aria-labelledby="value-title">
+<section class="section bg-white" aria-labelledby="value-title">
 <div class="wrap split-block">
 <div class="framed"><img class="photo" src="${photo('laptop-collaboration')}" alt="" loading="lazy" width="1920" height="1282"></div>
 <div>
@@ -396,7 +396,7 @@ page({
 </div>
 </section>
 
-<section class="section bg-white" aria-labelledby="familiar-title">
+<section class="section bg-mist" aria-labelledby="familiar-title">
 <div class="wrap familiar">
 <div class="familiar-intro">
 <h2 id="familiar-title">Sound familiar?</h2>
@@ -404,13 +404,6 @@ page({
 <p><a class="link" href="#conversation">Tell us about yours</a></p>
 </div>
 <div class="familiar-grid">${SITUATIONS.map(([quote, start, href]) => `<article class="situation"><span class="mark" aria-hidden="true">&ldquo;</span><blockquote>${esc(quote)}</blockquote><p class="start">Where we start<br><a href="${href}">${esc(start)}</a></p></article>`).join('')}</div>
-</div>
-</section>
-
-<section class="section dark" id="services" aria-labelledby="services-title">
-<div class="wrap">
-<div class="head center"><h2 id="services-title">Services</h2><p>Six kinds of work. Most projects combine two or three, scoped to what you already have.</p></div>
-<div class="svc-grid">${SERVICES.map((s) => `<a class="svc-card" href="${s.slug}.html"><h3>${esc(s.title)}</h3><p>${esc(s.short)}</p><span class="more">Learn more</span></a>`).join('')}</div>
 </div>
 </section>
 

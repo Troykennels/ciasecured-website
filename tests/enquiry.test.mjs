@@ -45,7 +45,7 @@ const validBody = {
 function configureEmail() {
   process.env.MAIL_RELAY_URL = "https://hub.ciasecuredgrc.com/api/mail_relay";
   process.env.MAIL_RELAY_SECRET = "test-secret";
-  process.env.ENQUIRY_FROM_EMAIL = "client_support@ciasecuredgrc.com";
+  process.env.ENQUIRY_FROM_EMAIL = "info@ciasecuredgrc.com";
 }
 
 // The email inside a relay request, decoded: headers and the plain-text body.
@@ -85,7 +85,7 @@ test("rejects an oversized request", async () => {
 test("requires email delivery configuration and gives a direct alternative", async () => {
   const response = await invoke({ body: validBody });
   assert.equal(response.statusCode, 503);
-  assert.match(response.body.error, /client_support@ciasecuredgrc\.com/);
+  assert.match(response.body.error, /info@ciasecuredgrc\.com/);
 });
 
 test("sends a validated enquiry to the configured mailbox", async () => {
@@ -100,9 +100,9 @@ test("sends a validated enquiry to the configured mailbox", async () => {
   assert.equal(response.statusCode, 200);
   assert.deepEqual(response.body, { ok: true, confirmationSent: true });
   assert.equal(request.url, "https://hub.ciasecuredgrc.com/api/mail_relay");
-  assert.equal(payload.sender, "client_support@ciasecuredgrc.com");
-  assert.deepEqual(payload.recipients, ["client_support@ciasecuredgrc.com"]);
-  assert.equal(headers.From, "CIASecured website <client_support@ciasecuredgrc.com>");
+  assert.equal(payload.sender, "info@ciasecuredgrc.com");
+  assert.deepEqual(payload.recipients, ["info@ciasecuredgrc.com"]);
+  assert.equal(headers.From, "CIASecured website <info@ciasecuredgrc.com>");
   assert.equal(headers["Reply-To"], validBody.email);
   assert.equal(headers.Bcc, undefined);
   assert.match(text, /A customer needs assurance\./);
@@ -213,12 +213,12 @@ test("emails the enquirer a fixed acknowledgement after the enquiry is delivered
   assert.equal(calls.length, 2);
   const company = sent(calls[0].options);
   const ack = sent(calls[1].options);
-  assert.deepEqual(company.payload.recipients, ["client_support@ciasecuredgrc.com"]);
-  assert.equal(ack.payload.sender, "client_support@ciasecuredgrc.com");
+  assert.deepEqual(company.payload.recipients, ["info@ciasecuredgrc.com"]);
+  assert.equal(ack.payload.sender, "info@ciasecuredgrc.com");
   assert.deepEqual(ack.payload.recipients, [validBody.email]);
   assert.equal(ack.headers.To, validBody.email);
-  assert.equal(ack.headers.From, "CIASecured <client_support@ciasecuredgrc.com>");
-  assert.equal(ack.headers["Reply-To"], "client_support@ciasecuredgrc.com");
+  assert.equal(ack.headers.From, "CIASecured <info@ciasecuredgrc.com>");
+  assert.equal(ack.headers["Reply-To"], "info@ciasecuredgrc.com");
   assert.equal(ack.headers["Auto-Submitted"], "auto-replied");
   assert.equal(ack.headers.Subject, "We have received your enquiry - CIASecured");
   assert.match(ack.text, /confirms that we have received your enquiry/);

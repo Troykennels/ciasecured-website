@@ -2,7 +2,7 @@
 // no slogans, no invented clients, numbers or claims.
 
 export const SITE = {
-  email: 'client_support@ciasecuredgrc.com',
+  email: 'info@ciasecuredgrc.com',
   portal: 'https://hub.ciasecuredgrc.com/',
 };
 

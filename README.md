@@ -78,7 +78,7 @@ To connect Google Calendar (once):
 
 ## Facts the site relies on
 
-Contact: client_support@ciasecuredgrc.com. Email is the only enquiry channel:
+Contact: info@ciasecuredgrc.com. Email is the only enquiry channel:
 no WhatsApp or phone number is published, and the form does not ask for one.
 The client workspace (hub.ciasecuredgrc.com) is not linked or shown on the website.
 Enquiry forms send submissions to CIASecured by email; the

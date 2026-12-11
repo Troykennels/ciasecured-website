@@ -4,7 +4,7 @@
 // through the CIASecured mail relay. Files starting with "_" are not exposed as routes by Vercel.
 const crypto = require("node:crypto");
 
-const CONTACT_EMAIL = "client_support@ciasecuredgrc.com";
+const CONTACT_EMAIL = "info@ciasecuredgrc.com";
 const MAX_BODY_BYTES = 8192;
 // Topics offered in the enquiry and booking forms. Must match TOPICS in src/build.mjs.
 const TOPICS = new Set([
