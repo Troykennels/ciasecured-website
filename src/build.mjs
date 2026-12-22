@@ -165,6 +165,7 @@ const ORGANISATION = {
   email: SITE.email,
   address: { '@type': 'PostalAddress', addressCountry: 'GB' },
   founder: { '@id': FOUNDER['@id'] },
+  sameAs: ['https://www.linkedin.com/company/ciasecured/'],
   contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: SITE.email, availableLanguage: ['English'], url: SITE_URL + 'contact.html' },
   knowsAbout: ['Information security', 'Governance, risk and compliance', 'AI governance', 'Data protection and privacy', 'Third-party risk management', ...FW.map((f) => f.name)],
 };
