@@ -11,7 +11,7 @@
   },
   {
     "title": "ISO/IEC 42001 guide: implementation steps and certification",
-    "description": "The management system standard for artificial intelligence: what it asks for, how to implement it and how certification works. A practical guide from CIASecured.",
+    "description": "The management system standard for artificial intelligence: what it asks for, how to implement it and how certification works.",
     "url": "iso-42001-guide.html"
   },
   {
@@ -31,12 +31,12 @@
   },
   {
     "title": "Audit & compliance",
-    "description": "From a gap assessment to evidence an auditor can follow. We assess you against the framework you need, help you close the gaps and organise the evidence so the auditor can follow it.",
+    "description": "Audit readiness for ISO/IEC 27001, SOC 2, PCI DSS and more: gap assessment, remediation plan, policies and an evidence register your auditor can follow.",
     "url": "audit-compliance.html"
   },
   {
     "title": "Third-party risk management",
-    "description": "Know which suppliers matter and what to check with each. Most security questionnaires now ask how you manage your own suppliers.",
+    "description": "Third-party risk management: list your suppliers, decide which ones matter, review them in proportion to the risk and keep the reviews going.",
     "url": "third-party-risk-management.html"
   },
   {
@@ -46,7 +46,7 @@
   },
   {
     "title": "Contact",
-    "description": "Contact CIASecured about security, privacy, audit readiness and compliance support.",
+    "description": "Contact CIASecured about ISO/IEC 27001, SOC 2, GDPR, AI governance, audit readiness and other security and privacy compliance support. We reply by email.",
     "url": "contact.html"
   },
   {
@@ -56,27 +56,27 @@
   },
   {
     "title": "Security, AI and privacy compliance consultancy",
-    "description": "UK consultancy helping organisations implement and certify ISO/IEC 27001, ISO/IEC 42001, ISO/IEC 27701 and other security and privacy requirements, with free guides to each standard.",
+    "description": "UK-based consultancy helping organisations implement ISO/IEC 27001, 42001 and 27701, SOC 2 and GDPR, and prepare for certification.",
     "url": "index.html"
   },
   {
     "title": "Governance & risk",
-    "description": "Scope, a way to measure risk, and who decides what. Before any controls are built, someone has to agree the boundaries, how risk will be measured and who signs things off.",
+    "description": "Governance and risk set-up: an agreed scope, a risk method and register, and clear owners, so later security and compliance decisions are easier to defend.",
     "url": "governance-risk.html"
   },
   {
     "title": "Security implementation",
-    "description": "Controls and procedures your team can keep running. We turn requirements into practical changes: access reviews, change management, backups, logging and incident handling.",
+    "description": "Security controls your team can keep running: access reviews, change management, backups, logging and incident handling, with procedures that fit your systems.",
     "url": "security-implementation.html"
   },
   {
     "title": "Privacy programmes",
-    "description": "GDPR, UK GDPR and other privacy laws, put into practice. We map what personal data you hold, where it goes and why, then put in place the records, notices and procedures that GDPR, UK GDPR and similar laws expect.",
+    "description": "Privacy programmes for GDPR, UK GDPR and similar laws: map the personal data you hold, then put records of processing, notices and procedures in place.",
     "url": "privacy-programmes.html"
   },
   {
     "title": "Assurance preparation",
-    "description": "Evidence organised before the auditor arrives. If most of the work is done but the proof is scattered, we gather it, check it against each requirement and tell you plainly what is ready and what is not..",
+    "description": "Assurance preparation: we gather your scattered evidence, check it against each requirement and tell you plainly what is ready for the auditor and what is not.",
     "url": "assurance-preparation.html"
   },
   {
@@ -86,12 +86,12 @@
   },
   {
     "title": "About",
-    "description": "CIASecured Ltd is a UK-based consultancy helping organisations strengthen information security, privacy management and AI governance, with controls that work in practice.",
+    "description": "CIASecured Ltd is a UK-based consultancy helping organisations strengthen information security, privacy and AI governance with controls that work in practice.",
     "url": "about.html"
   },
   {
     "title": "Partnerships",
-    "description": "Partnerships with managed service providers, technology vendors and independent assessors.",
+    "description": "Partner with CIASecured: managed service providers, technology vendors and independent assessors working together on security and compliance projects.",
     "url": "partnerships.html"
   },
   {
@@ -101,122 +101,122 @@
   },
   {
     "title": "ISO/IEC 27001",
-    "description": "ISO/IEC 27001: what it involves, who needs it and how CIASecured helps. Often asked for by enterprise customers, public-sector buyers and partners outside the US.",
+    "description": "Consultancy for ISO/IEC 27001: what it involves, who needs it and how CIASecured helps you prepare.",
     "url": "framework-iso27001-2022.html"
   },
   {
     "title": "Cyber Essentials Plus",
-    "description": "Cyber Essentials Plus: what it involves, who needs it and how CIASecured helps. Asked for in UK public sector and defence supply chains, and by customers and insurers who want independent testing rather than a self-assessment alone.",
+    "description": "Consultancy for Cyber Essentials Plus: what it involves, who needs it and how CIASecured helps you prepare.",
     "url": "framework-cyber-essentials-plus.html"
   },
   {
     "title": "CCPA",
-    "description": "CCPA (California Consumer Privacy Act): what it involves, who needs it and how CIASecured helps. Relevant if you sell to, or hold data about, people in California.",
+    "description": "Consultancy for CCPA (California Consumer Privacy Act): what it involves, who needs it and how CIASecured helps you prepare.",
     "url": "framework-checkpoint-ccpa.html"
   },
   {
     "title": "CIS Controls",
-    "description": "CIS Controls (CIS Critical Security Controls): what it involves, who needs it and how CIASecured helps. A practical starting point if you have no formal standard yet, and a common reference in insurance and customer questionnaires.",
+    "description": "Consultancy for CIS Controls (CIS Critical Security Controls): what it involves, who needs it and how CIASecured helps you prepare.",
     "url": "framework-checkpoint-cis-v8.html"
   },
   {
     "title": "India DPDPA",
-    "description": "India DPDPA (Digital Personal Data Protection Act): what it involves, who needs it and how CIASecured helps. Relevant if you process personal data of people in India.",
+    "description": "Consultancy for India DPDPA (Digital Personal Data Protection Act): what it involves, who needs it and how CIASecured helps you prepare.",
     "url": "framework-checkpoint-dpdpa.html"
   },
   {
     "title": "GDPR",
-    "description": "GDPR (General Data Protection Regulation): what it involves, who needs it and how CIASecured helps. Relevant if you have customers, staff or users in the EU.",
+    "description": "Consultancy for GDPR (General Data Protection Regulation): what it involves, who needs it and how CIASecured helps you prepare.",
     "url": "framework-checkpoint-gdpr.html"
   },
   {
     "title": "HIPAA",
-    "description": "HIPAA (Health Insurance Portability and Accountability Act): what it involves, who needs it and how CIASecured helps. Healthcare providers, health plans and suppliers that handle US patient data.",
+    "description": "Consultancy for HIPAA (Health Insurance Portability and Accountability Act): what it involves, who needs it and how CIASecured helps you prepare.",
     "url": "framework-checkpoint-hipaa.html"
   },
   {
     "title": "NDPR",
-    "description": "NDPR (Nigeria Data Protection Regulation): what it involves, who needs it and how CIASecured helps. Relevant if you process personal data of people in Nigeria.",
+    "description": "Consultancy for NDPR (Nigeria Data Protection Regulation): what it involves, who needs it and how CIASecured helps you prepare.",
     "url": "framework-checkpoint-ndpr.html"
   },
   {
     "title": "PCI DSS",
-    "description": "PCI DSS (Payment Card Industry Data Security Standard): what it involves, who needs it and how CIASecured helps. Merchants and service providers that handle card payments.",
+    "description": "Consultancy for PCI DSS (Payment Card Industry Data Security Standard): what it involves, who needs it and how CIASecured helps you prepare.",
     "url": "framework-checkpoint-pcidss.html"
   },
   {
     "title": "POPIA",
-    "description": "POPIA (Protection of Personal Information Act): what it involves, who needs it and how CIASecured helps. Relevant if you process personal information in South Africa.",
+    "description": "Consultancy for POPIA (Protection of Personal Information Act): what it involves, who needs it and how CIASecured helps you prepare.",
     "url": "framework-checkpoint-popia.html"
   },
   {
     "title": "SAMA CSF",
-    "description": "SAMA CSF (SAMA Cyber Security Framework): what it involves, who needs it and how CIASecured helps. SAMA-regulated organisations in Saudi Arabia, and the suppliers they depend on.",
+    "description": "Consultancy for SAMA CSF (SAMA Cyber Security Framework): what it involves, who needs it and how CIASecured helps you prepare.",
     "url": "framework-checkpoint-sama-csf.html"
   },
   {
     "title": "SOC 2",
-    "description": "SOC 2 (SOC 2 — Service Organization Control 2): what it involves, who needs it and how CIASecured helps. Usually requested by US customers of software and service providers.",
+    "description": "Consultancy for SOC 2 (SOC 2 — Service Organization Control 2): what it involves, who needs it and how CIASecured helps you prepare.",
     "url": "framework-checkpoint-soc2.html"
   },
   {
     "title": "SOX ITGC",
-    "description": "SOX ITGC (Sarbanes-Oxley Act — IT General Controls): what it involves, who needs it and how CIASecured helps. US-listed companies, their subsidiaries and the service organisations that support them.",
+    "description": "Consultancy for SOX ITGC (Sarbanes-Oxley Act — IT General Controls): what it involves, who needs it and how CIASecured helps you prepare.",
     "url": "framework-checkpoint-sox.html"
   },
   {
     "title": "UAE PDPL",
-    "description": "UAE PDPL (UAE Personal Data Protection Law): what it involves, who needs it and how CIASecured helps. Organisations processing personal data in the United Arab Emirates.",
+    "description": "Consultancy for UAE PDPL (UAE Personal Data Protection Law): what it involves, who needs it and how CIASecured helps you prepare.",
     "url": "framework-checkpoint-uae-pdpl.html"
   },
   {
     "title": "UK GDPR",
-    "description": "UK GDPR (UK General Data Protection Regulation): what it involves, who needs it and how CIASecured helps. Any organisation processing personal data of people in the UK.",
+    "description": "Consultancy for UK GDPR (UK General Data Protection Regulation): what it involves, who needs it and how CIASecured helps you prepare.",
     "url": "framework-checkpoint-uk-gdpr.html"
   },
   {
     "title": "ISO 22301",
-    "description": "ISO 22301: what it involves, who needs it and how CIASecured helps. Organisations whose customers or regulators expect proof that critical services survive disruption.",
+    "description": "Consultancy for ISO 22301: what it involves, who needs it and how CIASecured helps you prepare.",
     "url": "framework-iso22301-2019.html"
   },
   {
     "title": "ISO/IEC 27701",
-    "description": "ISO/IEC 27701: what it involves, who needs it and how CIASecured helps. Organisations with an ISO/IEC 27001 programme that also need to show how they manage privacy.",
+    "description": "Consultancy for ISO/IEC 27701: what it involves, who needs it and how CIASecured helps you prepare.",
     "url": "framework-iso27701-2025.html"
   },
   {
     "title": "ISO/IEC 42001",
-    "description": "ISO/IEC 42001: what it involves, who needs it and how CIASecured helps. Organisations that develop, provide or rely heavily on AI systems.",
+    "description": "Consultancy for ISO/IEC 42001: what it involves, who needs it and how CIASecured helps you prepare.",
     "url": "framework-iso42001-2023.html"
   },
   {
     "title": "ISO 9001",
-    "description": "ISO 9001: what it involves, who needs it and how CIASecured helps. Organisations whose customers or tenders ask for a certified quality system.",
+    "description": "Consultancy for ISO 9001: what it involves, who needs it and how CIASecured helps you prepare.",
     "url": "framework-iso9001-2026.html"
   },
   {
     "title": "NIST CSF",
-    "description": "NIST CSF: what it involves, who needs it and how CIASecured helps. Any sector. Often used to report security to boards and to US partners.",
+    "description": "Consultancy for NIST CSF: what it involves, who needs it and how CIASecured helps you prepare. Any sector.",
     "url": "framework-nist-csf-2.html"
   },
   {
     "title": "NIST SSDF",
-    "description": "NIST SSDF: what it involves, who needs it and how CIASecured helps. Software producers, especially those selling to the US federal government.",
+    "description": "Consultancy for NIST SSDF: what it involves, who needs it and how CIASecured helps you prepare.",
     "url": "framework-nist-ssdf-1.1.html"
   },
   {
     "title": "NIST SP 800-171",
-    "description": "NIST SP 800-171: what it involves, who needs it and how CIASecured helps. US government and defence suppliers that handle Controlled Unclassified Information.",
+    "description": "Consultancy for NIST SP 800-171: what it involves, who needs it and how CIASecured helps you prepare.",
     "url": "framework-nist800171-r3.html"
   },
   {
     "title": "NIST SP 800-53",
-    "description": "NIST SP 800-53: what it involves, who needs it and how CIASecured helps. US federal systems and their contractors, and anyone who wants a detailed control catalogue.",
+    "description": "Consultancy for NIST SP 800-53: what it involves, who needs it and how CIASecured helps you prepare.",
     "url": "framework-nist80053-r5.html"
   },
   {
     "title": "OWASP ASVS",
-    "description": "OWASP ASVS: what it involves, who needs it and how CIASecured helps. Teams building or buying web applications that need a testable security standard.",
+    "description": "Consultancy for OWASP ASVS: what it involves, who needs it and how CIASecured helps you prepare.",
     "url": "framework-owasp-asvs-5.html"
   },
   {

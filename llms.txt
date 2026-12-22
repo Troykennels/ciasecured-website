@@ -1,0 +1,63 @@
+# CIASecured
+
+> UK-based consultancy helping organisations prepare for ISO/IEC 27001, ISO/IEC 42001, ISO/IEC 27701, SOC 2, GDPR and other security, AI and privacy requirements. CIASecured scopes, assesses, treats, documents and verifies security and privacy programmes, and prepares organisations for independent audits. It does not issue certificates or give legal advice.
+
+Contact: info@ciasecuredgrc.com or https://ciasecuredgrc.com/contact.html. Free introductory call: https://ciasecuredgrc.com/book-a-call.html.
+
+## Services
+
+- [Services](https://ciasecuredgrc.com/services.html): Audit and compliance, third-party risk, governance and risk, security implementation, privacy programmes and assurance preparation.
+- [Audit & compliance](https://ciasecuredgrc.com/audit-compliance.html): Audit readiness for ISO/IEC 27001, SOC 2, PCI DSS and more: gap assessment, remediation plan, policies and an evidence register your auditor can follow.
+- [Third-party risk management](https://ciasecuredgrc.com/third-party-risk-management.html): Third-party risk management: list your suppliers, decide which ones matter, review them in proportion to the risk and keep the reviews going.
+- [Governance & risk](https://ciasecuredgrc.com/governance-risk.html): Governance and risk set-up: an agreed scope, a risk method and register, and clear owners, so later security and compliance decisions are easier to defend.
+- [Security implementation](https://ciasecuredgrc.com/security-implementation.html): Security controls your team can keep running: access reviews, change management, backups, logging and incident handling, with procedures that fit your systems.
+- [Privacy programmes](https://ciasecuredgrc.com/privacy-programmes.html): Privacy programmes for GDPR, UK GDPR and similar laws: map the personal data you hold, then put records of processing, notices and procedures in place.
+- [Assurance preparation](https://ciasecuredgrc.com/assurance-preparation.html): Assurance preparation: we gather your scattered evidence, check it against each requirement and tell you plainly what is ready for the auditor and what is not.
+
+## Free guides
+
+- [Resources: ISO/IEC 27001, 42001 and 27701 guides](https://ciasecuredgrc.com/resources.html): Free, plain-English guides to ISO/IEC 27001, ISO/IEC 42001 and ISO/IEC 27701: implementation steps, techniques and the certification process.
+- [ISO/IEC 27001 guide: implementation steps and certification](https://ciasecuredgrc.com/iso-27001-guide.html): Information security management, explained clause by clause, with the steps to implement it and get certified. A practical guide from CIASecured.
+- [ISO/IEC 42001 guide: implementation steps and certification](https://ciasecuredgrc.com/iso-42001-guide.html): The management system standard for artificial intelligence: what it asks for, how to implement it and how certification works.
+- [ISO/IEC 27701 guide: implementation steps and certification](https://ciasecuredgrc.com/iso-27701-guide.html): Privacy information management: how to show you handle personal data properly, implement it step by step, and get certified. A practical guide from CIASecured.
+- [Implementation techniques for ISO/IEC 27001, 42001 and 27701](https://ciasecuredgrc.com/implementation-techniques.html): Practical ways to implement ISO/IEC 27001, 42001 and 27701 so the system works day to day and stands up at audit.
+- [The ISO certification process, step by step](https://ciasecuredgrc.com/certification-process.html): What happens from choosing a certification body to Stage 1, Stage 2, the certificate, surveillance and recertification.
+
+## Frameworks and regulations
+
+- [Frameworks](https://ciasecuredgrc.com/solutions.html): All 24 frameworks and regulations in the CIASecured library, with the coverage of each stated plainly.
+- [ISO/IEC 27001](https://ciasecuredgrc.com/framework-iso27001-2022.html): Consultancy for ISO/IEC 27001: what it involves, who needs it and how CIASecured helps you prepare.
+- [Cyber Essentials Plus](https://ciasecuredgrc.com/framework-cyber-essentials-plus.html): Consultancy for Cyber Essentials Plus: what it involves, who needs it and how CIASecured helps you prepare.
+- [CCPA](https://ciasecuredgrc.com/framework-checkpoint-ccpa.html): Consultancy for CCPA (California Consumer Privacy Act): what it involves, who needs it and how CIASecured helps you prepare.
+- [CIS Controls](https://ciasecuredgrc.com/framework-checkpoint-cis-v8.html): Consultancy for CIS Controls (CIS Critical Security Controls): what it involves, who needs it and how CIASecured helps you prepare.
+- [India DPDPA](https://ciasecuredgrc.com/framework-checkpoint-dpdpa.html): Consultancy for India DPDPA (Digital Personal Data Protection Act): what it involves, who needs it and how CIASecured helps you prepare.
+- [GDPR](https://ciasecuredgrc.com/framework-checkpoint-gdpr.html): Consultancy for GDPR (General Data Protection Regulation): what it involves, who needs it and how CIASecured helps you prepare.
+- [HIPAA](https://ciasecuredgrc.com/framework-checkpoint-hipaa.html): Consultancy for HIPAA (Health Insurance Portability and Accountability Act): what it involves, who needs it and how CIASecured helps you prepare.
+- [NDPR](https://ciasecuredgrc.com/framework-checkpoint-ndpr.html): Consultancy for NDPR (Nigeria Data Protection Regulation): what it involves, who needs it and how CIASecured helps you prepare.
+- [PCI DSS](https://ciasecuredgrc.com/framework-checkpoint-pcidss.html): Consultancy for PCI DSS (Payment Card Industry Data Security Standard): what it involves, who needs it and how CIASecured helps you prepare.
+- [POPIA](https://ciasecuredgrc.com/framework-checkpoint-popia.html): Consultancy for POPIA (Protection of Personal Information Act): what it involves, who needs it and how CIASecured helps you prepare.
+- [SAMA CSF](https://ciasecuredgrc.com/framework-checkpoint-sama-csf.html): Consultancy for SAMA CSF (SAMA Cyber Security Framework): what it involves, who needs it and how CIASecured helps you prepare.
+- [SOC 2](https://ciasecuredgrc.com/framework-checkpoint-soc2.html): Consultancy for SOC 2 (SOC 2 — Service Organization Control 2): what it involves, who needs it and how CIASecured helps you prepare.
+- [SOX ITGC](https://ciasecuredgrc.com/framework-checkpoint-sox.html): Consultancy for SOX ITGC (Sarbanes-Oxley Act — IT General Controls): what it involves, who needs it and how CIASecured helps you prepare.
+- [UAE PDPL](https://ciasecuredgrc.com/framework-checkpoint-uae-pdpl.html): Consultancy for UAE PDPL (UAE Personal Data Protection Law): what it involves, who needs it and how CIASecured helps you prepare.
+- [UK GDPR](https://ciasecuredgrc.com/framework-checkpoint-uk-gdpr.html): Consultancy for UK GDPR (UK General Data Protection Regulation): what it involves, who needs it and how CIASecured helps you prepare.
+- [ISO 22301](https://ciasecuredgrc.com/framework-iso22301-2019.html): Consultancy for ISO 22301: what it involves, who needs it and how CIASecured helps you prepare.
+- [ISO/IEC 27701](https://ciasecuredgrc.com/framework-iso27701-2025.html): Consultancy for ISO/IEC 27701: what it involves, who needs it and how CIASecured helps you prepare.
+- [ISO/IEC 42001](https://ciasecuredgrc.com/framework-iso42001-2023.html): Consultancy for ISO/IEC 42001: what it involves, who needs it and how CIASecured helps you prepare.
+- [ISO 9001](https://ciasecuredgrc.com/framework-iso9001-2026.html): Consultancy for ISO 9001: what it involves, who needs it and how CIASecured helps you prepare.
+- [NIST CSF](https://ciasecuredgrc.com/framework-nist-csf-2.html): Consultancy for NIST CSF: what it involves, who needs it and how CIASecured helps you prepare. Any sector.
+- [NIST SSDF](https://ciasecuredgrc.com/framework-nist-ssdf-1.1.html): Consultancy for NIST SSDF: what it involves, who needs it and how CIASecured helps you prepare.
+- [NIST SP 800-171](https://ciasecuredgrc.com/framework-nist800171-r3.html): Consultancy for NIST SP 800-171: what it involves, who needs it and how CIASecured helps you prepare.
+- [NIST SP 800-53](https://ciasecuredgrc.com/framework-nist80053-r5.html): Consultancy for NIST SP 800-53: what it involves, who needs it and how CIASecured helps you prepare.
+- [OWASP ASVS](https://ciasecuredgrc.com/framework-owasp-asvs-5.html): Consultancy for OWASP ASVS: what it involves, who needs it and how CIASecured helps you prepare.
+
+## Company
+
+- [Security, AI and privacy compliance consultancy](https://ciasecuredgrc.com/): UK-based consultancy helping organisations implement ISO/IEC 27001, 42001 and 27701, SOC 2 and GDPR, and prepare for certification.
+- [How we work](https://ciasecuredgrc.com/our-approach.html): How a CIASecured project runs: scope, assess, treat, document and verify, with what we do and what we need from you at each stage.
+- [About](https://ciasecuredgrc.com/about.html): CIASecured Ltd is a UK-based consultancy helping organisations strengthen information security, privacy and AI governance with controls that work in practice.
+- [Pricing](https://ciasecuredgrc.com/pricing.html): How CIASecured prices security and compliance work: a written proposal with a fixed scope, deliverables and fee after a first conversation.
+- [Contact](https://ciasecuredgrc.com/contact.html): Contact CIASecured about ISO/IEC 27001, SOC 2, GDPR, AI governance, audit readiness and other security and privacy compliance support. We reply by email.
+- [Partnerships](https://ciasecuredgrc.com/partnerships.html): Partner with CIASecured: managed service providers, technology vendors and independent assessors working together on security and compliance projects.
+- [How this website handles enquiries](https://ciasecuredgrc.com/website-information.html): What happens to the details you type into this website, and how to contact us about them.
+- [Book a free call](https://ciasecuredgrc.com/book-a-call.html): Book a free 30-minute introductory call with CIASecured. Pick a time that suits you and get a Google Meet link straight away.

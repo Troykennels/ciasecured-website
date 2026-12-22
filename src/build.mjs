@@ -147,28 +147,85 @@ function dialogs() {
 // The public address. Canonical links, share previews and the sitemap use it,
 // so www., *.vercel.app and preview copies never compete with the real site.
 const SITE_URL = 'https://ciasecuredgrc.com/';
+const today = new Date().toISOString().slice(0, 10);
 const urlFor = (file) => (file === 'index.html' ? SITE_URL : SITE_URL + file);
 const SHARE_IMAGE = SITE_URL + 'assets/og-image.png';
+const ORG_ID = SITE_URL + '#organisation';
+const SITE_ID = SITE_URL + '#website';
+const FOUNDER = { '@type': 'Person', '@id': SITE_URL + 'about.html#founder', name: 'Adeyemi Famojuro', jobTitle: 'Founder', worksFor: { '@id': ORG_ID }, url: SITE_URL + 'about.html' };
 const ORGANISATION = {
-  '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
+  '@id': ORG_ID,
   name: 'CIASecured',
+  legalName: 'CIASecured Ltd',
   url: SITE_URL,
-  logo: SITE_URL + 'assets/logo.png',
+  logo: { '@type': 'ImageObject', url: SITE_URL + 'assets/logo.png' },
   image: SHARE_IMAGE,
-  description: 'UK consultancy helping organisations prepare for ISO/IEC 27001, SOC 2, GDPR and other security and privacy requirements.',
+  description: 'UK-based consultancy helping organisations prepare for ISO/IEC 27001, ISO/IEC 42001, ISO/IEC 27701, SOC 2, GDPR and other security, AI and privacy requirements.',
   email: SITE.email,
   address: { '@type': 'PostalAddress', addressCountry: 'GB' },
+  founder: { '@id': FOUNDER['@id'] },
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: SITE.email, availableLanguage: ['English'], url: SITE_URL + 'contact.html' },
+  knowsAbout: ['Information security', 'Governance, risk and compliance', 'AI governance', 'Data protection and privacy', 'Third-party risk management', ...FW.map((f) => f.name)],
+};
+const WEBSITE = { '@type': 'WebSite', '@id': SITE_ID, url: SITE_URL, name: 'CIASecured', publisher: { '@id': ORG_ID }, inLanguage: 'en-GB' };
+const plain = (html) => String(html).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const faqData = (items) => ({ '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) });
+const serviceData = (name, description, url, about) => ({ '@type': 'Service', name, serviceType: name, description, url, provider: { '@id': ORG_ID }, ...(about ? { about } : {}) });
+
+// Width and height of a local JPEG or PNG, so browsers reserve the space before it loads.
+const imageSizes = new Map();
+function imageSize(src) {
+  if (imageSizes.has(src)) return imageSizes.get(src);
+  let size = null;
+  try {
+    const b = readFileSync(join(ROOT, src));
+    if (b[0] === 0x89 && b[1] === 0x50) size = [b.readUInt32BE(16), b.readUInt32BE(20)];
+    else if (b[0] === 0xff && b[1] === 0xd8) {
+      for (let i = 2; i < b.length - 9;) {
+        if (b[i] !== 0xff) { i++; continue; }
+        const m = b[i + 1];
+        if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) { size = [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; break; }
+        i += 2 + b.readUInt16BE(i + 2);
+      }
+    }
+  } catch { size = null; }
+  imageSizes.set(src, size);
+  return size;
+}
+const sizeImages = (html) => html.replace(/<img (?![^>]*\bwidth=)([^>]*?)src="(assets\/[^"]+\.(?:jpe?g|png))"([^>]*)>/g, (all, before, src, after) => {
+  const size = imageSize(src);
+  return size ? `<img ${before}src="${src}" width="${size[0]}" height="${size[1]}"${after}>` : all;
+});
+
+// Search titles: what Google shows. The site's own search keeps the short page names.
+const TITLE_MAX = 66, DESCRIPTION_MAX = 160;
+const fit = (text, max = DESCRIPTION_MAX) => {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const sentence = cut.lastIndexOf('. ');
+  return sentence > 40 ? cut.slice(0, sentence + 1) : cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:]$/, '') + '…';
 };
 
+// Phones get the 1280px copy of a photo (see the hero <picture>), so preload the matching one only.
+const preloadTags = (src) => {
+  if (!src) return '';
+  const small = src.replace(/\.jpg$/, '-1280.jpg');
+  return small !== src && existsSync(join(ROOT, small))
+    ? `<link rel="preload" href="${small}" as="image" fetchpriority="high" media="(max-width: 900px)">\n<link rel="preload" href="${src}" as="image" fetchpriority="high" media="(min-width: 901px)">\n`
+    : `<link rel="preload" href="${src}" as="image" fetchpriority="high">\n`;
+};
 const pages = [];
-function page({ file, title, description, current, body, interest, closingBand = true, canonical, index = true, preload, scripts = [] }) {
+function page({ file, title, seoTitle, description, current, body, interest, closingBand = true, canonical, index = true, preload, scripts = [], pageType = 'WebPage', schema = [], ogType = 'website' }) {
   const url = urlFor(canonical || file);
+  const headTitle = seoTitle || title;
+  description = fit(description);
+  if (index && headTitle.length > TITLE_MAX) console.warn(`Long search title (${headTitle.length}): ${file}`);
   const share = index ? `<link rel="canonical" href="${url}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="CIASecured">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="${esc(title)}">
+<meta property="og:title" content="${esc(headTitle)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SHARE_IMAGE}">
@@ -177,19 +234,30 @@ function page({ file, title, description, current, body, interest, closingBand =
 <meta property="og:image:alt" content="CIASecured: security and privacy compliance consultancy">
 <meta name="twitter:card" content="summary_large_image">
 ` : '';
-  const orgData = file === 'index.html' ? `<script type="application/ld+json">${JSON.stringify(ORGANISATION)}</script>\n` : '';
+  // Structured data: who we are, what this page is, where it sits, plus page extras.
+  const trail = [];
+  const crumbHtml = (body.match(/<ol class="crumbs">([\s\S]*?)<\/ol>/) || [])[1];
+  if (crumbHtml) for (const m of crumbHtml.matchAll(/<li>(?:<a href="([^"]+)">([^<]*)<\/a>|<span aria-current="page">([^<]*)<\/span>)<\/li>/g)) {
+    trail.push({ name: (m[2] ?? m[3]).replace(/&amp;/g, '&'), item: m[1] ? urlFor(m[1].split('#')[0]) : url });
+  }
+  const webPage = { '@type': pageType, '@id': url + '#webpage', url, name: headTitle, description, isPartOf: { '@id': SITE_ID }, about: { '@id': ORG_ID }, inLanguage: 'en-GB',
+    primaryImageOfPage: { '@type': 'ImageObject', url: SHARE_IMAGE }, ...(trail.length > 1 ? { breadcrumb: { '@id': url + '#breadcrumb' } } : {}) };
+  const graph = [ORGANISATION, WEBSITE, webPage, ...(file === 'about.html' || file === 'index.html' ? [FOUNDER] : []),
+    ...(trail.length > 1 ? [{ '@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: trail.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, item: t.item })) }] : []),
+    ...schema.map((x) => ({ ...x, mainEntityOfPage: x.mainEntityOfPage ?? { '@id': url + '#webpage' } }))];
+  const orgData = index ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>\n` : '';
   const html = `<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f2230">
-<meta name="robots" content="${index ? 'index,follow' : 'noindex,follow'}">
-<title>${esc(title)}</title>
+<meta name="robots" content="${index ? 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1' : 'noindex,follow'}">
+<title>${esc(headTitle)}</title>
 <meta name="description" content="${esc(description)}">
 ${share}${orgData}<link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-${preload ? `<link rel="preload" href="${preload}" as="image" fetchpriority="high">\n` : ''}<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+${preloadTags(preload)}<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <script src="site.js" defer></script>
@@ -198,7 +266,7 @@ ${scripts.map((src) => `<script src="${src}" defer></script>
 <body>
 ${header(current ?? file)}
 <main id="main">
-${body}
+${sizeImages(body)}
 </main>
 ${closingBand ? closing(interest) : ''}
 ${footer()}
@@ -373,7 +441,9 @@ const stripLinks = (hidden) => FW.map((f) => `<li><a href="${f.href}"${hidden ? 
 page({
   file: 'index.html',
   title: 'CIASecured | Security, AI and privacy compliance consultancy',
-  description: 'UK consultancy helping organisations implement and certify ISO/IEC 27001, ISO/IEC 42001, ISO/IEC 27701 and other security and privacy requirements, with free guides to each standard.',
+  seoTitle: 'CIASecured | ISO 27001, AI & Privacy Compliance Consultancy',
+  description: 'UK-based consultancy helping organisations implement ISO/IEC 27001, 42001 and 27701, SOC 2 and GDPR, and prepare for certification. Free guides to each standard.',
+  schema: [faqData(HOME_FAQ)],
   closingBand: false,
   preload: photo(SLIDES[0].photo),
   body: `${slider}
@@ -464,6 +534,8 @@ ${enquiryForm({ kind: 'contact', heading: 'Send us an enquiry', intro: 'It takes
 page({
   file: 'services.html',
   title: 'Services | CIASecured',
+  seoTitle: 'Security, Privacy & Compliance Consulting Services | CIASecured',
+  pageType: 'CollectionPage',
   description: 'Audit and compliance, third-party risk, governance and risk, security implementation, privacy programmes and assurance preparation.',
   interest: 'Services',
   body: `${pageHead({ bg: 'technology-infrastructure', crumbItems: [['services.html', 'Services']], h1: 'Services', lead: 'Six kinds of work, usually combined. Each one is scoped to what you already have, so you only pay for what is missing.', actions: `<a class="btn btn-light" href="contact.html">Describe your situation</a><a class="btn btn-line" href="our-approach.html">How a project runs</a>` })}
@@ -474,12 +546,35 @@ page({
 });
 
 /* ---------------- Service pages ---------------- */
+const SERVICE_TITLES = {
+  'audit-compliance': 'Audit & Compliance Readiness Consultancy | CIASecured',
+  'third-party-risk-management': 'Third-Party Risk Management (TPRM) Consultancy | CIASecured',
+  'governance-risk': 'Governance, Risk & Compliance (GRC) Consultancy | CIASecured',
+  'security-implementation': 'Security Controls Implementation Consultancy | CIASecured',
+  'privacy-programmes': 'Privacy Programme & GDPR Compliance Consultancy | CIASecured',
+  'assurance-preparation': 'Audit Evidence & Assurance Preparation | CIASecured',
+};
+// Written from each service's own page copy; at most 160 characters.
+const SERVICE_DESCRIPTIONS = {
+  'audit-compliance': 'Audit readiness for ISO/IEC 27001, SOC 2, PCI DSS and more: gap assessment, remediation plan, policies and an evidence register your auditor can follow.',
+  'third-party-risk-management': 'Third-party risk management: list your suppliers, decide which ones matter, review them in proportion to the risk and keep the reviews going.',
+  'governance-risk': 'Governance and risk set-up: an agreed scope, a risk method and register, and clear owners, so later security and compliance decisions are easier to defend.',
+  'security-implementation': 'Security controls your team can keep running: access reviews, change management, backups, logging and incident handling, with procedures that fit your systems.',
+  'privacy-programmes': 'Privacy programmes for GDPR, UK GDPR and similar laws: map the personal data you hold, then put records of processing, notices and procedures in place.',
+  'assurance-preparation': 'Assurance preparation: we gather your scattered evidence, check it against each requirement and tell you plainly what is ready for the auditor and what is not.',
+};
+for (const s of SERVICES) {
+  if (!SERVICE_TITLES[s.slug]) throw new Error('No search title for service ' + s.slug);
+  if (!SERVICE_DESCRIPTIONS[s.slug] || SERVICE_DESCRIPTIONS[s.slug].length > 160) throw new Error('Search description missing or too long for ' + s.slug);
+}
 for (const s of SERVICES) {
   const related = SERVICES.filter((o) => o.slug !== s.slug).slice(0, 3);
   page({
     file: `${s.slug}.html`,
     title: `${s.title} | CIASecured`,
-    description: s.short + ' ' + s.lead.split('. ')[0] + '.',
+    seoTitle: SERVICE_TITLES[s.slug],
+    description: SERVICE_DESCRIPTIONS[s.slug],
+    schema: [serviceData(s.title, SERVICE_DESCRIPTIONS[s.slug], urlFor(`${s.slug}.html`))],
     interest: s.title,
     body: `${pageHead({ bg: s.photo, crumbItems: [['services.html', 'Services'], [`${s.slug}.html`, s.title]], h1: s.h1, lead: s.lead,
       actions: `<a class="btn btn-light" href="${interestHref(s.title)}">Talk to us about this</a><a class="btn btn-line" href="pricing.html">How we price</a>`,
@@ -505,6 +600,7 @@ for (const s of SERVICES) {
 page({
   file: 'our-approach.html',
   title: 'How we work | CIASecured',
+  seoTitle: 'How We Work: Scope, Assess, Treat, Document, Verify | CIASecured',
   description: 'How a CIASecured project runs: scope, assess, treat, document and verify, with what we do and what we need from you at each stage.',
   interest: 'How we work',
   body: `${pageHead({ bg: 'implementation-engineer', crumbItems: [['our-approach.html', 'How we work']], h1: 'How a project runs, from the first call to handover', lead: 'The same five stages for every framework. Here is what happens in each one, what we need from you, and what you will have at the end.', actions: `<a class="btn btn-light" href="contact.html">Start with a conversation</a><a class="btn btn-line" href="pricing.html">How we price</a>` })}
@@ -542,7 +638,9 @@ const FOUNDER_CREDENTIALS = ['ISO/IEC 27001 Lead Auditor', 'ISO/IEC 27701 Lead A
 page({
   file: 'about.html',
   title: 'About | CIASecured',
-  description: 'CIASecured Ltd is a UK-based consultancy helping organisations strengthen information security, privacy management and AI governance, with controls that work in practice.',
+  seoTitle: 'About CIASecured | Security & Privacy Compliance Consultancy',
+  pageType: 'AboutPage',
+  description: 'CIASecured Ltd is a UK-based consultancy helping organisations strengthen information security, privacy and AI governance with controls that work in practice.',
   closingBand: false,
   body: `<div class="about-page">${pageHead({ bg: 'team-table', crumbItems: [['about.html', 'About']], h1: 'Security embedded in everyday work.', lead: 'Evidence that it operates in practice. CIASecured Ltd is a UK-based consultancy helping organisations strengthen information security, privacy management and AI governance.' })}
 
@@ -630,6 +728,8 @@ const OFFERS = [
 page({
   file: 'pricing.html',
   title: 'Pricing | CIASecured',
+  seoTitle: 'Pricing: Fixed-Scope Compliance Proposals | CIASecured',
+  schema: [faqData(PRICING_FAQ)],
   description: 'How CIASecured prices security and compliance work: a written proposal with a fixed scope, deliverables and fee after a first conversation.',
   closingBand: false,
   body: `${pageHead({ bg: 'team-review', crumbItems: [['pricing.html', 'Pricing']], h1: 'Pricing', lead: 'We do not publish package prices, because two projects for the same framework rarely need the same work. After a first conversation we send a written proposal with a fixed scope, deliverables and fee.', actions: `<a class="btn btn-light" href="#enquiry">Ask for a proposal</a>`, aside: asideBox('What affects the fee', ['How many services, sites and systems are in scope', 'What is already in place', 'How much your own team does', 'Whether you want support afterwards']) })}
@@ -652,7 +752,9 @@ ${enquiryForm({ kind: 'pricing', heading: 'Your details', intro: 'Send your deta
 page({
   file: 'contact.html',
   title: 'Contact | CIASecured',
-  description: 'Contact CIASecured about security, privacy, audit readiness and compliance support.',
+  seoTitle: 'Contact CIASecured | Security & Compliance Enquiries',
+  pageType: 'ContactPage',
+  description: 'Contact CIASecured about ISO/IEC 27001, SOC 2, GDPR, AI governance, audit readiness and other security and privacy compliance support. We reply by email.',
   closingBand: false,
   body: `${pageHead({ bg: 'code-review', crumbItems: [['contact.html', 'Contact']], h1: 'Get in touch', lead: 'Tell us what you are working on. Your enquiry comes straight to our inbox, and we reply by email.' })}
 <section class="section bg-ivory"><div class="wrap form-layout">
@@ -673,7 +775,8 @@ const PARTNERS = [
 page({
   file: 'partnerships.html',
   title: 'Partnerships | CIASecured',
-  description: 'Partnerships with managed service providers, technology vendors and independent assessors.',
+  seoTitle: 'Partnerships for MSPs, Vendors & Assessors | CIASecured',
+  description: 'Partner with CIASecured: managed service providers, technology vendors and independent assessors working together on security and compliance projects.',
   current: 'about.html',
   closingBand: false,
   body: `${pageHead({ bg: 'agreement', crumbItems: [['about.html', 'About'], ['partnerships.html', 'Partnerships']], h1: 'Working with other firms', lead: 'We partner with firms whose work complements ours. If that sounds like you, tell us how you work and what your clients need.' })}
@@ -700,6 +803,9 @@ ${enquiryForm({ kind: 'partnership', heading: 'Partnership enquiry', intro: 'You
 function directory({ file, title, h1, lead, crumb, canonical }) {
   page({
     file, title, canonical,
+    seoTitle: file === 'solutions.html' ? 'Security, Privacy & AI Frameworks We Support | CIASecured' : undefined,
+    pageType: 'CollectionPage',
+    schema: [{ '@type': 'ItemList', name: 'Frameworks and regulations', numberOfItems: FW.length, itemListElement: FW.map((f, i) => ({ '@type': 'ListItem', position: i + 1, name: f.name, url: urlFor(f.href) })) }],
     description: `All ${FW.length} frameworks and regulations in the CIASecured library, with the coverage of each stated plainly.`,
     current: 'solutions.html',
     interest: 'Choosing a framework',
@@ -724,6 +830,8 @@ directory({ file: 'solutions.html', title: 'Frameworks | CIASecured', h1: 'Frame
 directory({ file: 'standards.html', title: 'Standards and regulations | CIASecured', h1: 'Standards and regulations', crumb: 'Standards', canonical: 'solutions.html', lead: 'The standards and regulations we work with, and how deeply we cover each. This is the same list as our frameworks page.' });
 
 /* ---------------- Framework pages ---------------- */
+// Honest search wording: ISO standards are implemented, attestations prepared for, laws complied with.
+const fwKind = (f) => /^ISO/.test(f.label) ? 'Implementation Consultancy' : ['SOC 2', 'SOX ITGC', 'Cyber Essentials Plus'].includes(f.label) ? 'Readiness Consultancy' : 'Compliance Consultancy';
 for (const f of FW) {
   const copy = FRAMEWORK_COPY[f.key];
   const cov = COVERAGE[f.coverage];
@@ -734,7 +842,9 @@ for (const f of FW) {
   page({
     file: f.href,
     title: `${f.label} | CIASecured`,
-    description: `${f.label}${nameLine ? ` (${f.name})` : ''}: what it involves, who needs it and how CIASecured helps. ${copy.who}`,
+    seoTitle: `${f.label} ${fwKind(f)} | CIASecured`,
+    description: `Consultancy for ${f.label}${nameLine ? ` (${f.name})` : ''}: what it involves, who needs it and how CIASecured helps you prepare. ${copy.who}`,
+    schema: [serviceData(`${f.label} ${fwKind(f).toLowerCase()}`, `${copy.about}`.slice(0, 300), urlFor(f.href), { '@type': 'Thing', name: f.name })],
     current: 'solutions.html',
     interest: f.label,
     body: `${pageHead({ bg: GROUP_PHOTO[f.group], crumbItems: [['solutions.html', 'Frameworks'], [f.href, f.label]], h1: f.label, lead: nameLine,
@@ -799,6 +909,9 @@ page({
 
 /* ---------------- Resources ---------------- */
 const RES_NAV = [['resources.html', 'Resources']];
+// The guides were first published on 9 December 2026.
+const articleData = (headline, description, about) => ({ '@type': 'Article', headline: fit(headline, 110), description: fit(description), author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID },
+  datePublished: '2026-12-09', dateModified: today, image: SHARE_IMAGE, inLanguage: 'en-GB', ...(about ? { about: { '@type': 'Thing', name: about } } : {}) });
 const factsBox = (facts) => `<aside class="aside-box facts" aria-label="Key facts"><h2>Key facts</h2><dl>${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></aside>`;
 const otherGuides = (exceptHref) => `<div class="res-grid">${RES_CARDS.filter((c) => c.href !== exceptHref).map((c) => `<a class="res-card" href="${c.href}"><div class="img"><img src="${photo(c.photo)}" alt="" loading="lazy" width="1920" height="1280"></div><div class="body"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><span class="more">Read the guide</span></div></a>`).join('')}</div>`;
 const certSummary = `<ol class="cert-mini">
@@ -811,6 +924,8 @@ const certSummary = `<ol class="cert-mini">
 page({
   file: 'resources.html',
   title: 'Resources: ISO/IEC 27001, 42001 and 27701 guides | CIASecured',
+  seoTitle: 'Free ISO 27001, ISO 42001 & ISO 27701 Guides | CIASecured',
+  pageType: 'CollectionPage',
   description: 'Free, plain-English guides to ISO/IEC 27001, ISO/IEC 42001 and ISO/IEC 27701: implementation steps, techniques and the certification process.',
   interest: 'Resources',
   body: `${pageHead({ bg: 'slide-review', crumbItems: RES_NAV, h1: 'Resources', lead: 'Plain-English guides to the standards our clients ask about most: what each one requires, how to implement it step by step, and how certification works.' })}
@@ -833,7 +948,10 @@ for (const g of RESOURCE_GUIDES) {
   page({
     file: `${g.slug}.html`,
     title: `${g.code} guide: implementation steps and certification | CIASecured`,
+    seoTitle: `${g.code} Implementation Guide, Step by Step | CIASecured`,
     description: `${g.short} A practical guide from CIASecured.`,
+    ogType: 'article',
+    schema: [articleData(g.title, `${g.short} A practical guide from CIASecured.`, g.code)],
     current: 'resources.html',
     interest: g.code,
     body: `${pageHead({ bg: g.photo, crumbItems: [...RES_NAV, [`${g.slug}.html`, `${g.code} guide`]], h1: g.title, lead: g.lead,
@@ -877,7 +995,10 @@ ${otherGuides(`${g.slug}.html`)}
 page({
   file: `${TECHNIQUES.slug}.html`,
   title: 'Implementation techniques for ISO/IEC 27001, 42001 and 27701 | CIASecured',
+  seoTitle: 'ISO 27001, 42001 & 27701 Implementation Techniques | CIASecured',
   description: TECHNIQUES.short,
+  ogType: 'article',
+  schema: [articleData('Implementation techniques for ISO/IEC 27001, 42001 and 27701', TECHNIQUES.short)],
   current: 'resources.html',
   interest: 'Implementation support',
   body: `${pageHead({ bg: 'team-table', crumbItems: [...RES_NAV, [`${TECHNIQUES.slug}.html`, 'Implementation techniques']], h1: TECHNIQUES.title, lead: TECHNIQUES.lead })}
@@ -898,7 +1019,10 @@ ${otherGuides(`${TECHNIQUES.slug}.html`)}
 page({
   file: `${CERTIFICATION.slug}.html`,
   title: 'The ISO certification process, step by step | CIASecured',
+  seoTitle: 'ISO Certification Process, Step by Step | CIASecured',
   description: CERTIFICATION.short,
+  ogType: 'article',
+  schema: [articleData('The ISO certification process, step by step', CERTIFICATION.short, 'ISO certification')],
   current: 'resources.html',
   interest: 'Preparing for certification',
   body: `${pageHead({ bg: 'agreement', crumbItems: [...RES_NAV, [`${CERTIFICATION.slug}.html`, 'Certification process']], h1: CERTIFICATION.title, lead: CERTIFICATION.lead })}
@@ -929,6 +1053,8 @@ const BOOKING_FAQ = [
 page({
   file: 'book-a-call.html',
   title: 'Book a free call | CIASecured',
+  seoTitle: 'Book a Free 30-Minute Compliance Call | CIASecured',
+  pageType: 'ContactPage',
   description: 'Book a free 30-minute introductory call with CIASecured. Pick a time that suits you and get a Google Meet link straight away.',
   closingBand: false,
   scripts: ['booking.js'],
@@ -1083,7 +1209,6 @@ writeFileSync(join(ROOT, 'assets', 'site-index.json'), JSON.stringify(searchInde
 
 // Search engines: every public page except duplicates (standards.html points
 // at solutions.html) and the 404 page.
-const today = new Date().toISOString().slice(0, 10);
 const canonicalOf = (p) => (p.html.match(/rel="canonical" href="([^"]+)"/) || [])[1];
 const listed = pages.filter((p) => p.index && canonicalOf(p) === urlFor(p.file));
 const priority = (f) => (f === 'index.html' ? '1.0' : SERVICES.some((s) => `${s.slug}.html` === f) || ['services.html', 'solutions.html', 'contact.html', 'book-a-call.html', 'pricing.html', 'resources.html', 'iso-27001-guide.html', 'iso-42001-guide.html', 'iso-27701-guide.html', 'certification-process.html', 'implementation-techniques.html'].includes(f) ? '0.8' : '0.6');
@@ -1092,6 +1217,27 @@ writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 ${listed.map((p) => `  <url><loc>${urlFor(p.file)}</loc><lastmod>${today}</lastmod><priority>${priority(p.file)}</priority></url>`).join('\n')}
 </urlset>
 `, 'utf8');
+// llms.txt: a plain summary for AI assistants and answer engines (llmstxt.org).
+const llmsGroups = [
+  ['Services', (f) => SERVICES.some((s) => `${s.slug}.html` === f) || f === 'services.html'],
+  ['Free guides', (f) => /guide|resources|techniques|certification-process/.test(f)],
+  ['Frameworks and regulations', (f) => f.startsWith('framework-') || f === 'solutions.html'],
+  ['Company', () => true],
+];
+const llmsSeen = new Set();
+const llmsLines = llmsGroups.map(([name, match]) => {
+  const rows = listed.filter((p) => !llmsSeen.has(p.file) && match(p.file));
+  rows.forEach((p) => llmsSeen.add(p.file));
+  return rows.length ? `## ${name}\n\n${rows.map((p) => `- [${p.title.replace(/ \| CIASecured$/, '').replace(/^CIASecured \| /, '')}](${urlFor(p.file)}): ${p.description}`).join('\n')}\n` : '';
+}).join('\n');
+writeFileSync(join(ROOT, 'llms.txt'), `# CIASecured
+
+> ${ORGANISATION.description} CIASecured scopes, assesses, treats, documents and verifies security and privacy programmes, and prepares organisations for independent audits. It does not issue certificates or give legal advice.
+
+Contact: ${SITE.email} or ${SITE_URL}contact.html. Free introductory call: ${SITE_URL}book-a-call.html.
+
+${llmsLines}`);
+
 writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *
 Allow: /
 Disallow: /business-hub
